@@ -1,15 +1,16 @@
 "use client";
 
-import { HiBriefcase, HiCode, HiTrendingUp, HiClock } from "react-icons/hi";
+import { HiBriefcase, HiCode, HiShieldCheck, HiClock } from "react-icons/hi";
 import { HiLanguage, HiRocketLaunch, HiUserGroup, HiPaintBrush } from "react-icons/hi2";
 import { IconType } from "react-icons";
 import { useTranslation } from "@/context/LanguageContext";
+import { RobotSlot, StepLabel } from "@/components/Robot/Robot";
 
 interface AboutProps {
   id: string;
 }
 
-const metricIcons: IconType[] = [HiClock, HiTrendingUp, HiCode, HiBriefcase];
+const metricIcons: IconType[] = [HiClock, HiShieldCheck, HiCode, HiBriefcase];
 const highlightIcons: IconType[] = [HiPaintBrush, HiRocketLaunch, HiUserGroup, HiLanguage];
 
 const About = ({ id }: AboutProps) => {
@@ -18,11 +19,12 @@ const About = ({ id }: AboutProps) => {
   const highlights: { title: string; desc: string }[] = t("about.highlights");
 
   return (
-    <section id={id} className="flex items-center min-h-screen py-10 sm:py-20">
+    <section id={id} className="flex items-center min-h-screen py-10 sm:py-20 blueprint-grid">
       <div className="container mx-auto">
         <div className="grid grid-cols-5 md:gap-4 gap-0 items-center">
           <div className="md:col-span-3 col-span-5 text-center md:text-left">
             <div className="md:pr-8 sm:p-0 p-5">
+              <StepLabel index={0} />
               {/* Role badge */}
               <span className="inline-block px-4 py-1.5 rounded-full text-xs font-medium tracking-wide uppercase bg-[#FFF170]/10 text-[#FFF170] border border-[#FFF170]/20 mb-5">
                 {t("about.badge")}
@@ -69,7 +71,7 @@ const About = ({ id }: AboutProps) => {
                       key={h.title}
                       className="flex items-start gap-3 group"
                     >
-                      <div className="flex-shrink-0 w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-[#FFF170]/30 group-hover:bg-white/[0.08] transition-all duration-300">
+                      <div className="shrink-0 w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-[#FFF170]/30 group-hover:bg-white/8 transition-all duration-300">
                         <Icon className="text-sm text-gray-400 group-hover:text-[#FFF170] transition-colors duration-300" />
                       </div>
                       <div>
@@ -86,18 +88,7 @@ const About = ({ id }: AboutProps) => {
               </div>
             </div>
           </div>
-          <div className="md:col-span-2 sm:col-span-5 sm:mt-10 relative sm:flex items-center hidden">
-            <div className="w-full flex justify-center">
-              <object
-                aria-label="Robot - sketch"
-                type="image/svg+xml"
-                data="/r-1s.svg"
-                className="md:max-h-[550px] sm:max-h-[350px] h-full w-full"
-              >
-                Robot sketch
-              </object>
-            </div>
-          </div>
+          <RobotSlot />
         </div>
       </div>
     </section>

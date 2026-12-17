@@ -33,7 +33,7 @@ const Footer = () => {
   const copyright = t("footer.copyright").replace("{year}", new Date().getFullYear().toString());
 
   return (
-    <footer className="border-t border-white/5 bg-[#020c1f]/80 backdrop-blur-sm">
+    <footer className="border-t border-white/5 bg-[#020c1f]/80 backdrop-blur-xs">
       <div className="container mx-auto px-5 sm:px-0 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
         {/* Left: brand */}
         <span className="accent-serif text-lg text-white/40">
@@ -41,7 +41,7 @@ const Footer = () => {
         </span>
 
         {/* Center: copyright */}
-        <p className="text-xs text-gray-600 order-last sm:order-none">
+        <p className="text-xs text-gray-600 order-last sm:order-0">
           {copyright}
         </p>
 

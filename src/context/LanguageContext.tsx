@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { createContext, useContext, useEffect, useSyncExternalStore, ReactNode } from "react";
 import en from "@/locales/en.json";
 import es from "@/locales/es.json";
 
@@ -24,22 +24,37 @@ function getNestedValue(obj: any, key: string): any {
   return key.split(".").reduce((acc, k) => acc?.[k], obj);
 }
 
+const LANG_EVENT = "langchange";
+
+function subscribe(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(LANG_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(LANG_EVENT, callback);
+  };
+}
+
+function getSnapshot(): Lang {
+  const saved = localStorage.getItem("lang");
+  if (saved === "en" || saved === "es") return saved;
+  return navigator.language.startsWith("es") ? "es" : "en";
+}
+
+function getServerSnapshot(): Lang {
+  return "en";
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
+  const lang = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
-    const saved = localStorage.getItem("lang") as Lang | null;
-    if (saved === "en" || saved === "es") {
-      setLangState(saved);
-    } else {
-      const browserLang = navigator.language.startsWith("es") ? "es" : "en";
-      setLangState(browserLang);
-    }
-  }, []);
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   const setLang = (newLang: Lang) => {
-    setLangState(newLang);
     localStorage.setItem("lang", newLang);
+    window.dispatchEvent(new Event(LANG_EVENT));
   };
 
   const t = (key: string) => getNestedValue(translations[lang], key);

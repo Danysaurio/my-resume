@@ -3,6 +3,7 @@
 import ServiceElement from "./ServiceElement";
 import { getServices } from "./Values";
 import { useTranslation } from "@/context/LanguageContext";
+import { RobotSlot, StepLabel } from "@/components/Robot/Robot";
 
 interface ServicesProps {
   id: string;
@@ -18,6 +19,7 @@ const Services = ({ id }: ServicesProps) => {
         <div className="grid grid-cols-5 gap-4">
           <div className="md:col-span-3 col-span-5 lg:h-screen md:h-auto flex items-center">
             <div className="text-center md:text-left px-5 sm:py-0">
+              <StepLabel index={1} />
               <h2 className="accent-serif lg:text-5xl md:text-5xl text-3xl mb-2">
                 {t("services.heading")}
               </h2>
@@ -31,18 +33,7 @@ const Services = ({ id }: ServicesProps) => {
               </div>
             </div>
           </div>
-          <div className="md:col-span-2 col-span-5 relative sm:flex items-center hidden">
-            <div className="min-w-full flex justify-center ">
-              <object
-                aria-label="Robot - parts"
-                type="image/svg+xml"
-                data="/r-2as.svg"
-                className="md:max-h-[500px] sm:max-h-[350px] h-full w-full"
-              >
-                Robot parts
-              </object>
-            </div>
-          </div>
+          <RobotSlot />
         </div>
       </div>
     </section>

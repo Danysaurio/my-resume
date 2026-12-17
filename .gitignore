@@ -41,3 +41,7 @@ next-env.d.ts
 .playwright-mcp/
 
 plan/
+
+# dev.sh
+.dev.pid
+.dev.log

@@ -1,0 +1,204 @@
+{
+  "es": {
+    "role": "Senior UI Engineer",
+    "work": "Proyectos",
+    "experience": "Experiencia",
+    "contact": "Contacto",
+    "cv": "Descargar CV",
+    "location": "Guadalajara, México · Remoto · Inglés B2",
+    "open": "Abierto a nuevos roles",
+    "summary": "Soy diseñador de formación y llevo 10 años desarrollando interfaces. Trabajo con React y TypeScript, desde el primer prototipo hasta producción.",
+    "projects": "Productos que construí",
+    "caseStudy": "Ver caso de estudio",
+    "caseLabel": "Ver caso de estudio de {project}",
+    "visit": "Visitar sitio",
+    "recent": "Experiencia",
+    "more": "Trayectoria anterior",
+    "talk": "Hablemos",
+    "reach": "Busco un rol de Senior UI Engineer o Frontend Engineer, en remoto o en Guadalajara.",
+    "videos": "En mis videos cuento qué construyo y qué aprendo en el camino.",
+    "skills": "Especialidades",
+    "edu": "Formación",
+    "choice": "Elegir proyecto",
+    "mail": "Copiar correo",
+    "done": "Correo copiado",
+    "lang": "Switch to English",
+    "details": [
+      "Diseñé el recorrido para que un comensal escanee un QR y haga su pedido. Para los restaurantes, construí interfaces de gestión en web, iOS y Android.",
+      "Diseñé una agenda para clínicas dentales que conecta citas, expedientes y cobros con recordatorios por WhatsApp.",
+      "Desarrollé un punto de venta que conecta inventario y pagos con una aplicación de escritorio para imprimir tickets.",
+      "Creé invitaciones digitales con confirmaciones en tiempo real y un panel donde los anfitriones gestionan la asistencia.",
+      "Diseñé y desarrollé la web de mi estudio de software y marketing en Guadalajara."
+    ],
+    "jobs": [
+      {
+        "date": "May 2026 - Actualidad",
+        "type": "Work",
+        "position": "Fundador",
+        "title": "Ingen",
+        "text": "Fundé un estudio de software en Guadalajara. Diseño y desarrollo productos como MenúDigitales, con menús QR y pedidos en web y aplicaciones nativas para iOS y Android."
+      },
+      {
+        "date": "Dic 2025 - Jun 2026",
+        "type": "Work",
+        "position": "Frontend Engineer (Full-stack)",
+        "title": "servis.ai",
+        "text": "Diseñé y programé flujos en React para un producto con IA, desde los prototipos interactivos hasta los componentes en producción."
+      },
+      {
+        "date": "Ago 2021 - Dic 2025",
+        "type": "Work",
+        "position": "Senior Software Engineer",
+        "title": "EPAM Systems",
+        "text": "Desarrollé una aplicación modular en Angular para una plataforma en la nube. Integré servicios con actualizaciones en tiempo real y acompañé a otros ingenieros del equipo."
+      },
+      {
+        "date": "Jul 2019 - Sep 2021",
+        "type": "Work",
+        "position": "UI Engineer (React)",
+        "title": "FreeAgent CRM",
+        "text": "Creé componentes compartidos en React para un CRM. Con el equipo de UX, probé la interfaz con usuarios y ajusté los flujos a partir de los resultados."
+      },
+      {
+        "date": "Ene 2018 - Jun 2018",
+        "type": "Teaching",
+        "position": "Profesor de programación",
+        "title": "Universidad Unisite",
+        "text": "Llevé a un grupo de cero JavaScript a construir y publicar su propia página web."
+      },
+      {
+        "date": "Abr 2016 - Jul 2019",
+        "type": "Work",
+        "position": "Front-end → Team Lead (Innovación)",
+        "title": "NEUBOX",
+        "text": "Lideré el equipo de innovación y desarrollé un creador de sitios sin código en Vue.js. También rediseñé la página principal de NEUBOX."
+      },
+      {
+        "date": "2015 - 2016",
+        "type": "Education",
+        "position": "Desarrollo de aplicaciones web",
+        "title": "Acamica",
+        "text": "Formación en desarrollo front-end, seguida de formación continua en Frontend Masters, Platzi y Domestika."
+      },
+      {
+        "date": "Ago 2015 - Abr 2016",
+        "type": "Work",
+        "position": "Desarrollador web",
+        "title": "ArtWeb",
+        "text": "Diseñé y desarrollé sitios web y tiendas en línea, desde la identidad gráfica hasta la interfaz."
+      },
+      {
+        "date": "2013 - 2017",
+        "type": "Education",
+        "position": "Lic. en Diseño, Animación y Web",
+        "title": "Centro Superior en Tecnologías de la Información",
+        "text": "Diseño gráfico, animación y desarrollo web. La base que sigo usando para leer y construir interfaces."
+      }
+    ],
+    "focus": "Sistemas de diseño · Accesibilidad web · Prototipado en Figma",
+    "accessibility": "En este portafolio separé las animaciones de la navegación. Puedes pausar el robot y recorrer los proyectos con el teclado. Si desactivas JavaScript, puedes leer todas las vistas y abrir sus capturas.",
+    "print": "Desarrollo frontend · React, TypeScript, Next.js, Angular y Vue.js",
+    "show": "Ver proyectos"
+  },
+  "en": {
+    "role": "Senior UI Engineer",
+    "work": "Projects",
+    "experience": "Experience",
+    "contact": "Contact",
+    "cv": "Download résumé",
+    "location": "Guadalajara, Mexico · Remote · B2 English",
+    "open": "Open to new roles",
+    "summary": "I trained as a designer and have spent 10 years building interfaces. I work with React and TypeScript, from the first prototype to production.",
+    "projects": "Products I’ve built",
+    "caseStudy": "View case study",
+    "caseLabel": "View case study for {project}",
+    "visit": "Visit website",
+    "recent": "Experience",
+    "more": "Earlier work",
+    "talk": "Let’s talk",
+    "reach": "I’m looking for a Senior UI Engineer or Frontend Engineer role, remotely or in Guadalajara.",
+    "videos": "In my videos, I share what I’m building and what I learn along the way.",
+    "skills": "Expertise",
+    "edu": "Education",
+    "choice": "Select project",
+    "mail": "Copy email",
+    "done": "Email copied",
+    "lang": "Cambiar a español",
+    "details": [
+      "I designed the flow from scanning a QR code to placing an order. For restaurant owners, I built management interfaces for the web, iOS and Android.",
+      "I designed a scheduling tool that connects dental appointments, patient records and billing with WhatsApp reminders.",
+      "I built a point-of-sale system that connects inventory and payments to a desktop app for printing receipts.",
+      "I built digital invitations with live RSVPs and a dashboard where hosts can manage their guest lists.",
+      "I designed and built the website for my software and marketing studio in Guadalajara."
+    ],
+    "jobs": [
+      {
+        "date": "May 2026 - Present",
+        "type": "Work",
+        "position": "Founder",
+        "title": "Ingen",
+        "text": "I founded a software studio in Guadalajara. I design and develop products including MenúDigitales, a QR menu and ordering platform with web and native iOS and Android apps."
+      },
+      {
+        "date": "Dec 2025 - Jun 2026",
+        "type": "Work",
+        "position": "Frontend Engineer (Full-stack)",
+        "title": "servis.ai",
+        "text": "I designed and shipped React workflows for an AI product, from interactive prototypes to production components."
+      },
+      {
+        "date": "Aug 2021 - Dec 2025",
+        "type": "Work",
+        "position": "Senior Software Engineer",
+        "title": "EPAM Systems",
+        "text": "I built a modular Angular app for a cloud platform, integrated third-party services for real-time updates and mentored teammates."
+      },
+      {
+        "date": "Jul 2019 - Sep 2021",
+        "type": "Work",
+        "position": "UI Engineer (React)",
+        "title": "FreeAgent CRM",
+        "text": "I built shared React components for a CRM. I worked with UX researchers to test the interface with users and refine workflows based on their feedback."
+      },
+      {
+        "date": "Jan 2018 - Jun 2018",
+        "type": "Teaching",
+        "position": "Programming Teacher",
+        "title": "Universidad Unisite",
+        "text": "Taught a group from zero JavaScript to building and hosting their own web page."
+      },
+      {
+        "date": "Apr 2016 - Jul 2019",
+        "type": "Work",
+        "position": "Front-end Developer → Team Lead (Innovation)",
+        "title": "NEUBOX",
+        "text": "I led the innovation team and built a no-code website builder in Vue.js. I also redesigned the NEUBOX home page."
+      },
+      {
+        "date": "2015 - 2016",
+        "type": "Education",
+        "position": "Web Application Development",
+        "title": "Acamica",
+        "text": "Front-end development training, followed by continuous learning on Frontend Masters, Platzi and Domestika."
+      },
+      {
+        "date": "Aug 2015 - Apr 2016",
+        "type": "Work",
+        "position": "Web Developer",
+        "title": "ArtWeb",
+        "text": "I designed and developed websites and online stores, from brand identity to user interfaces."
+      },
+      {
+        "date": "2013 - 2017",
+        "type": "Education",
+        "position": "BA in Design, Animation & Web",
+        "title": "Centro Superior en Tecnologías de la Información",
+        "text": "Graphic design, animation and web development. The foundation I still use to read and build interfaces."
+      }
+    ],
+    "focus": "Design systems · Web accessibility · Figma prototyping",
+    "accessibility": "I separated animation from navigation in this portfolio. You can pause the robot and explore the projects with a keyboard. With JavaScript disabled, you can still read about every screen and open its screenshot.",
+    "print": "Frontend development · React, TypeScript, Next.js, Angular and Vue.js",
+    "show": "View projects"
+  }
+}

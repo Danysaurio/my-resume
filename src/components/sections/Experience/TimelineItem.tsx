@@ -65,6 +65,7 @@ const TimelineItem = ({
 
   return (
     <motion.li
+      data-robot-job={title}
       className="flex timelineItem"
       initial={{ opacity: 0, y: -14 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -82,7 +83,7 @@ const TimelineItem = ({
             role="button"
             tabIndex={0}
             aria-expanded={expanded}
-            className="group rounded-xl bg-white/[0.03] border border-white/10 hover:border-[#FFF170]/25 hover:bg-white/[0.06] transition-all duration-300 cursor-pointer overflow-hidden"
+            className="group rounded-xl bg-white/3 border border-white/10 hover:border-[#FFF170]/25 hover:bg-white/6 transition-all duration-300 cursor-pointer overflow-hidden"
             onClick={() => setExpanded(!expanded)}
             onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setExpanded(!expanded); } }}
           >
@@ -90,17 +91,17 @@ const TimelineItem = ({
             <div className="p-4 flex items-start gap-3">
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap mb-0.5">
-                  <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${typeStyle.badgeCls}`}>
+                  <span className={`text-xs font-medium px-2 py-0.5 rounded-full border ${typeStyle.badgeCls}`}>
                     {badgeLabel}
                   </span>
-                  <span className="text-[11px] text-gray-500">{date}</span>
+                  <span className="text-xs text-gray-500">{date}</span>
                 </div>
                 <h3 className="text-base font-semibold text-white leading-snug">{title}</h3>
                 <span className="text-xs text-[#FFF170]/70 font-medium">{position}</span>
               </div>
               <HiChevronDown
                 size={16}
-                className={`text-gray-500 flex-shrink-0 mt-1 transition-transform duration-300 ${
+                className={`text-gray-500 shrink-0 mt-1 transition-transform duration-300 ${
                   expanded ? "rotate-180 text-[#FFF170]/60" : ""
                 }`}
               />

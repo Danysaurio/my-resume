@@ -5,8 +5,9 @@ import { HiMail, HiClipboardCopy, HiCheck } from "react-icons/hi";
 import { useState } from "react";
 import { socialMedia, socialMediaItem } from "../Skills/utils";
 import { useTranslation } from "@/context/LanguageContext";
+import { RobotSlot, StepLabel, robotReact } from "@/components/Robot/Robot";
 
-const CONTACT_EMAIL = "danyzavala@gmail.com";
+const CONTACT_EMAIL = "danyzavala94@gmail.com";
 
 // Brand glow colors that match each platform's hoverClass
 const glowMap: Record<string, string> = {
@@ -40,6 +41,7 @@ const iconBgMap: Record<string, string> = {
   Linkedin: "group-hover:bg-[#0073b1]/10 group-hover:border-[#0073b1]/20",
 };
 
+// The robot is the motion here (it talks); content renders in place, no entrance (initial={false}).
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0 },
@@ -57,9 +59,9 @@ const SocialCard = ({ title, url, icon: Icon }: socialMediaItem) => {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={title}
-      className={`group flex items-center gap-4 px-5 py-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm transition-all duration-300 hover:bg-white/[0.08] hover:translate-y-[-2px] ${glow}`}
+      className={`group flex items-center gap-4 px-5 py-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs transition-all duration-300 hover:bg-white/8 hover:translate-y-[-2px] ${glow}`}
     >
-      <div className={`flex-shrink-0 w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center transition-all duration-300 ${iconBg}`}>
+      <div className={`shrink-0 w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center transition-all duration-300 ${iconBg}`}>
         <Icon
           className={`text-2xl transition-colors duration-300 ${iconColor}`}
         />
@@ -73,7 +75,7 @@ const SocialCard = ({ title, url, icon: Icon }: socialMediaItem) => {
         </span>
       </div>
       <svg
-        className="ml-auto flex-shrink-0 w-4 h-4 text-gray-600 group-hover:text-gray-300 group-hover:translate-x-0.5 transition-all duration-300"
+        className="ml-auto shrink-0 w-4 h-4 text-gray-600 group-hover:text-gray-300 group-hover:translate-x-0.5 transition-all duration-300"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -94,6 +96,7 @@ const EmailBlock = () => {
     try {
       await navigator.clipboard.writeText(CONTACT_EMAIL);
       setCopied(true);
+      robotReact("✓");
       setTimeout(() => setCopied(false), 2000);
     } catch {
       // Fallback: silently fail — the mailto link still works
@@ -103,11 +106,12 @@ const EmailBlock = () => {
   return (
     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
       <a
+        data-robot-cta
         href={`mailto:${CONTACT_EMAIL}`}
-        className="group inline-flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-[#FFF170]/5 border border-[#FFF170]/20 backdrop-blur-sm hover:bg-[#FFF170]/10 hover:border-[#FFF170]/40 hover:shadow-[0_0_24px_rgba(255,241,112,0.12)] transition-all duration-300"
+        className="group inline-flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-[#FFF170]/5 border border-[#FFF170]/20 backdrop-blur-xs hover:bg-[#FFF170]/10 hover:border-[#FFF170]/40 hover:shadow-[0_0_24px_rgba(255,241,112,0.12)] transition-all duration-300"
         aria-label={`Send email to ${CONTACT_EMAIL}`}
       >
-        <HiMail className="flex-shrink-0 text-xl text-[#FFF170]/70 group-hover:text-[#FFF170] transition-colors duration-300" />
+        <HiMail className="shrink-0 text-xl text-[#FFF170]/70 group-hover:text-[#FFF170] transition-colors duration-300" />
         <span className="text-base font-medium text-white/80 group-hover:text-white transition-colors duration-300 break-all">
           {CONTACT_EMAIL}
         </span>
@@ -117,10 +121,10 @@ const EmailBlock = () => {
         type="button"
         onClick={handleCopy}
         aria-label="Copy email to clipboard"
-        className={`flex-shrink-0 flex items-center gap-2 px-4 py-3.5 rounded-2xl border backdrop-blur-sm text-sm font-medium transition-all duration-300 ${
+        className={`shrink-0 flex items-center gap-2 px-4 py-3.5 rounded-2xl border backdrop-blur-xs text-sm font-medium transition-all duration-300 ${
           copied
             ? "bg-[#FFF170]/10 border-[#FFF170]/40 text-[#FFF170]"
-            : "bg-white/5 border-white/10 text-gray-400 hover:bg-white/[0.08] hover:border-white/20 hover:text-white"
+            : "bg-white/5 border-white/10 text-gray-400 hover:bg-white/8 hover:border-white/20 hover:text-white"
         }`}
       >
         {copied ? (
@@ -151,10 +155,11 @@ const Contact = ({ id }: { id: string }) => {
         <div className="grid grid-cols-5 gap-4 px-5 sm:px-0 items-center py-20">
           {/* Left column */}
           <div className="col-span-5 md:col-span-3">
+            <StepLabel index={5} />
             {/* Badge */}
             <motion.div
               variants={fadeUp}
-              initial="hidden"
+              initial={false}
               whileInView="visible"
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
@@ -166,9 +171,9 @@ const Contact = ({ id }: { id: string }) => {
 
             {/* Heading */}
             <motion.h2
-              className="accent-serif text-3xl md:text-5xl mb-4 leading-tight"
+              className="accent-serif text-3xl md:text-5xl mb-4 leading-tight md:leading-none"
               variants={fadeUp}
-              initial="hidden"
+              initial={false}
               whileInView="visible"
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.05 }}
@@ -178,9 +183,9 @@ const Contact = ({ id }: { id: string }) => {
 
             {/* Tagline */}
             <motion.p
-              className="text-gray-400 text-sm md:text-base mb-8 max-w-md leading-relaxed"
+              className="text-gray-400 text-sm md:text-base mb-8 max-w-md leading-relaxed md:leading-6"
               variants={fadeUp}
-              initial="hidden"
+              initial={false}
               whileInView="visible"
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
@@ -192,7 +197,7 @@ const Contact = ({ id }: { id: string }) => {
             <motion.div
               className="mb-8"
               variants={fadeUp}
-              initial="hidden"
+              initial={false}
               whileInView="visible"
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.15 }}
@@ -206,7 +211,7 @@ const Contact = ({ id }: { id: string }) => {
             {/* Social cards */}
             <motion.div
               variants={fadeUp}
-              initial="hidden"
+              initial={false}
               whileInView="visible"
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
@@ -221,7 +226,7 @@ const Contact = ({ id }: { id: string }) => {
                 <motion.div
                   key={`contact-social-${i}`}
                   variants={fadeUp}
-                  initial="hidden"
+                  initial={false}
                   whileInView="visible"
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: 0.25 + i * 0.07 }}
@@ -235,7 +240,7 @@ const Contact = ({ id }: { id: string }) => {
             <motion.div
               className="mt-10 pt-8 border-t border-white/5"
               variants={fadeUp}
-              initial="hidden"
+              initial={false}
               whileInView="visible"
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.55 }}
@@ -246,17 +251,8 @@ const Contact = ({ id }: { id: string }) => {
             </motion.div>
           </div>
 
-          {/* Right column — sticky robot */}
-          <div className="col-span-5 md:col-span-2 relative hidden sm:flex items-center justify-center">
-            <object
-              aria-label="Robot - Contact me now"
-              type="image/svg+xml"
-              data="/r-6.svg"
-              className="sticky top-10 md:max-h-[550px] sm:max-h-[350px] h-full w-full"
-            >
-              Robot - Contact me now
-            </object>
-          </div>
+          {/* Right column — reserved for the fixed robot */}
+          <RobotSlot />
         </div>
       </div>
     </section>

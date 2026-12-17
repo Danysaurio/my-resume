@@ -7,12 +7,8 @@ const imgUrls = [
   "/icons/icon-4.svg",
 ];
 
-const imgAlts = [
-  "Web dev icon",
-  "Web dev icon",
-  "Web dev icon",
-  "Experience Design",
-];
+// Decorative: the card title already names the strength.
+const imgAlts = ["", "", "", ""];
 
 export function getServices(t: (key: string) => any): ServiceItem[] {
   const items: { title: string; text: string }[] = t("services.items");

@@ -5,6 +5,7 @@ import { getTimeline } from "./Values";
 import { MdSchool, MdOutlineWork } from "react-icons/md";
 import { GrWorkshop } from "react-icons/gr";
 import { useTranslation } from "@/context/LanguageContext";
+import { RobotSlot, StepLabel } from "@/components/Robot/Robot";
 
 const Experience = ({ id }: { id: string }) => {
   const { t } = useTranslation();
@@ -21,6 +22,7 @@ const Experience = ({ id }: { id: string }) => {
           <div className="md:col-span-3 col-span-5">
             {/* Heading */}
             <section className="mb-8 text-center md:text-left">
+              <StepLabel index={4} />
               <h2 className="accent-serif text-3xl md:text-5xl mb-2">
                 {t("experience.heading")}
               </h2>
@@ -43,7 +45,7 @@ const Experience = ({ id }: { id: string }) => {
                   <span className="text-gray-400">{teachCount} {t("experience.types.Teaching").toLowerCase()}</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm">
-                  <span className="text-[#FFF170]/60">~10 years</span>
+                  <span className="text-[#FFF170]/60">{t("experience.years")}</span>
                 </div>
               </div>
             </section>
@@ -53,18 +55,7 @@ const Experience = ({ id }: { id: string }) => {
               <Timeline />
             </section>
           </div>
-          <div className="md:col-span-2 col-span-5 relative hidden sm:flex md:block justify-center h-full">
-            <div className="sticky top-20">
-              <object
-                aria-label="Robot - waving"
-                type="image/svg+xml"
-                data="/r-5A.svg"
-                className="md:max-h-[550px] sm:max-h-[350px]"
-              >
-                Robot waving
-              </object>
-            </div>
-          </div>
+          <RobotSlot />
         </div>
       </div>
     </section>

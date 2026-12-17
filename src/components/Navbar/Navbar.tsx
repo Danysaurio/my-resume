@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  HiBriefcase,
   HiChatBubbleBottomCenterText,
   HiEnvelope,
   HiHome,
@@ -10,6 +11,7 @@ import {
 } from "react-icons/hi2";
 import { IconType } from "react-icons";
 import Link from "next/link";
+import Image from "next/image";
 import { ResponsiveNav } from "./ResponsiveNav";
 import { useState, useEffect } from "react";
 import { IoMdMenu } from "react-icons/io";
@@ -26,12 +28,13 @@ const navIcons: { path: string; icon: IconType }[] = [
   { path: "#home", icon: HiHome },
   { path: "#about", icon: HiUser },
   { path: "#services", icon: HiRectangleGroup },
+  { path: "#work", icon: HiBriefcase },
   { path: "#skills", icon: HiViewColumns },
   { path: "#experience", icon: HiChatBubbleBottomCenterText },
   { path: "#contact", icon: HiEnvelope },
 ];
 
-const navKeys = ["home", "about", "services", "skills", "experience", "contact"] as const;
+const navKeys = ["home", "about", "services", "work", "skills", "experience", "contact"] as const;
 
 export const useNavData = (): NavItem[] => {
   const { t } = useTranslation();
@@ -109,7 +112,7 @@ const Navbar = () => {
           className="flex items-center gap-2 group"
         >
           {/* "DZ" badge — visible on all sizes, complements the full name on md+ */}
-          <img src="/head.svg" alt="DZ" className="w-7 h-7 shrink-0 select-none" />
+          <Image id="robot-badge" width={28} height={28} unoptimized src="/head.svg" alt="DZ" className="w-7 h-7 shrink-0 select-none" />
           <span className=" text-xl text-white/80 group-hover:text-white transition-colors duration-200 hidden sm:block">
             Daniel Zavala
           </span>

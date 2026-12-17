@@ -48,7 +48,7 @@ export const ResponsiveNav = ({ showMenu, onClose }: ResponsiveNavProps) => {
 
       {/* Drawer */}
       <div
-        className={`fixed top-14 right-0 bottom-0 z-40 w-[70vw] max-w-xs bg-[#02091a] border-l border-white/[0.06] transition-transform duration-300 ${
+        className={`fixed top-14 right-0 bottom-0 z-40 w-[70vw] max-w-xs bg-[#02091a] border-l border-white/6 transition-transform duration-300 ${
           showMenu ? "translate-x-0" : "translate-x-full"
         }`}
       >

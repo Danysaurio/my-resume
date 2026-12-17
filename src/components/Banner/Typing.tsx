@@ -6,7 +6,8 @@ import { useTranslation } from "@/context/LanguageContext";
 const Typing = () => {
   const { t } = useTranslation();
   const textLines: string[] = t("banner.typing");
-  return <ReactTyped backSpeed={80} loop strings={textLines} typeSpeed={80} />;
+  // starts once the hero blueprint has printed, types the list once and rests on the last word
+  return <ReactTyped backSpeed={60} startDelay={2400} backDelay={900} strings={textLines} typeSpeed={70} />;
 };
 
 export default Typing;

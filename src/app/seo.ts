@@ -1,0 +1,199 @@
+import type { Metadata } from "next";
+import {
+  names,
+  productUrl,
+  reviewed,
+  ingenArticle,
+  projectSlugs,
+  pagePath,
+  type Language,
+  type ProjectSlug,
+} from "@/arcade/projects";
+import { siteOrigin } from "@/arcade/site.mjs";
+
+export const personId = siteOrigin + "/#daniel";
+
+const home = {
+  es: [
+    "Daniel Zavala · Senior UI y Frontend Engineer con React",
+    "Soy Daniel Zavala, Senior UI Engineer en Guadalajara. Llevo 10 años creando interfaces. Trabajo con React y TypeScript desde el prototipo hasta producción.",
+  ],
+  en: [
+    "Daniel Zavala · Senior UI Engineer and React Developer",
+    "I’m Daniel Zavala, a Senior UI Engineer in Guadalajara, Mexico. I’ve spent 10 years building interfaces. I work with React and TypeScript from prototype to launch.",
+  ],
+};
+
+const cases = {
+  menudigitales: {
+    es: [
+      "Pedidos QR y apps nativas",
+      "Diseñé y desarrollé interfaces en React, SwiftUI y Kotlin para MenúDigitales. Así gestionó un restaurante 642 pedidos en 30 días.",
+    ],
+    en: [
+      "QR ordering and native apps",
+      "I designed and built ordering interfaces with React, SwiftUI and Kotlin for MenúDigitales. See how one restaurant handled 642 orders in 30 days.",
+    ],
+  },
+  denticita: {
+    es: [
+      "Agenda dental con React y Next.js",
+      "Diseñé la agenda de Denticita y desarrollé interfaces con React y Next.js para conectar citas, expedientes y cobros en clínicas dentales.",
+    ],
+    en: [
+      "Dental scheduling with React and Next.js",
+      "I designed Denticita’s calendar and built React and Next.js interfaces that connect appointments, patient records and payments in dental clinics.",
+    ],
+  },
+  merkurio: {
+    es: [
+      "Punto de venta con React y Tauri",
+      "Así desarrollé el punto de venta de Merkurio en React y Next.js, desde el cobro en celular hasta la impresión de tickets con Tauri.",
+    ],
+    en: [
+      "Point of sale with React and Tauri",
+      "See how I built Merkurio’s point of sale in React and Next.js, from taking a payment on a phone to printing a receipt with Tauri.",
+    ],
+  },
+  vicoria: {
+    es: [
+      "Invitaciones con Next.js y Supabase",
+      "Así diseñé y desarrollé las invitaciones móviles de Vicoria, las confirmaciones en tiempo real y el panel de asistencia con Next.js y Supabase.",
+    ],
+    en: [
+      "Invitations with Next.js and Supabase",
+      "How I designed and built Vicoria’s mobile invitations, real-time RSVPs and guest dashboard with Next.js and Supabase.",
+    ],
+  },
+  ingen: {
+    es: [
+      "Portafolio y sistema editorial en Next.js",
+      "Fundé INGEN en Guadalajara. Así diseñé y desarrollé el sitio del estudio, su portafolio y su sistema editorial con Next.js, React y Markdown.",
+    ],
+    en: [
+      "Portfolio and publishing with Next.js",
+      "I founded INGEN in Guadalajara. See how I designed and built the studio’s portfolio and publishing workflow with Next.js, React and Markdown.",
+    ],
+  },
+} satisfies Record<ProjectSlug, Record<Language, [string, string]>>;
+
+export function languageUrls(slug?: ProjectSlug) {
+  const es = siteOrigin + pagePath("es", slug);
+  return { es, en: siteOrigin + pagePath("en", slug), "x-default": es };
+}
+
+export function pageMetadata(lang: Language, slug?: ProjectSlug): Metadata {
+  const languages = languageUrls(slug);
+  const url = languages[lang];
+  const english = lang === "en";
+  const [subject, description] = slug ? cases[slug][lang] : home[lang];
+  const name = slug && names[projectSlugs.indexOf(slug)];
+  const title = name ? name + " · " + subject + " | Daniel Zavala" : subject;
+  const image = slug
+    ? {
+        url: siteOrigin + "/work/" + slug + "/preview.png",
+        width: 1200,
+        height: 630,
+        alt:
+          name +
+          (english
+            ? ", a project by Daniel Zavala with DZ-01"
+            : ", proyecto de Daniel Zavala con el robot DZ-01"),
+      }
+    : {
+        url: siteOrigin + "/og-reference.png",
+        width: 1502,
+        height: 624,
+        alt: english
+          ? "Daniel Zavala’s portfolio"
+          : "Portafolio de Daniel Zavala",
+      };
+  return {
+    title,
+    description,
+    alternates: { canonical: url, languages },
+    openGraph: {
+      ...(slug
+        ? { type: "article" as const, modifiedTime: reviewed[slug] }
+        : { type: "website" as const }),
+      url,
+      title,
+      description,
+      siteName: "Daniel Zavala",
+      locale: english ? "en_US" : "es_MX",
+      alternateLocale: [english ? "es_MX" : "en_US"],
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
+  };
+}
+
+export function profileSchema(lang: Language) {
+  const url = languageUrls()[lang];
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": url + "#profile",
+    url,
+    name: home[lang][0],
+    description: home[lang][1],
+    inLanguage: lang === "en" ? "en" : "es-MX",
+    dateModified: reviewed.home,
+    mainEntity: { "@id": personId },
+    hasPart: projectSlugs.map((slug) => ({
+      "@id": languageUrls(slug)[lang] + "#case-study",
+    })),
+  };
+}
+
+export function articleSchema(lang: Language, slug: ProjectSlug) {
+  const index = projectSlugs.indexOf(slug);
+  const url = languageUrls(slug)[lang];
+  const [subject, description] = cases[slug][lang];
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": url + "#case-study",
+    dateModified: reviewed[slug],
+    mainEntityOfPage: url,
+    headline: names[index] + " · " + subject,
+    description,
+    inLanguage: lang === "en" ? "en" : "es-MX",
+    image: siteOrigin + "/work/" + slug + "/preview.png",
+    author: {
+      "@type": "Person",
+      "@id": personId,
+      name: "Daniel Zavala",
+      url: languageUrls()[lang],
+    },
+    ...(slug === "ingen" && { citation: ingenArticle }),
+    about: {
+      name: names[index],
+      url: productUrl(slug),
+      ...(slug === "ingen"
+        ? { "@type": "WebSite" }
+        : {
+            "@type": "SoftwareApplication",
+            ...(slug === "merkurio"
+              ? {
+                  applicationCategory: "BusinessApplication",
+                  featureList:
+                    lang === "en"
+                      ? "Web point of sale connected to a Tauri desktop app for thermal receipt printing."
+                      : "Punto de venta web conectado a una aplicación de escritorio en Tauri para imprimir tickets en una impresora térmica.",
+                }
+              : {
+                  operatingSystem:
+                    slug === "menudigitales"
+                      ? ["Web", "iOS", "Android"]
+                      : ["Web"],
+                }),
+          }),
+    },
+  };
+}

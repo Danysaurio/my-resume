@@ -1,6 +1,27 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+/*
+  Tailwind v4 compatibility: v3 defaulted borders to gray-200 and gave
+  buttons a pointer cursor. Keep both so the site looks and behaves as before.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
 
 :root {
   --foreground-rgb: 0, 0, 0;
@@ -18,13 +39,6 @@ section[id] {
 @media (prefers-color-scheme: dark) {
   :root {
     --foreground-rgb: 255, 255, 255;
-  }
-}
-
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
   }
 }
 
@@ -59,4 +73,27 @@ body {
       background-color: rgba(255, 255, 255, 0.2);
       border-radius: 3px;
     }
+}
+
+/* Blueprint paper for the robot's drawing board (hero + About): major and minor grid lines. */
+.blueprint-grid {
+  background-color: #002345;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(rgb(255 255 255 / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.03) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+}
+
+@keyframes hint-drift {
+  50% { transform: translateY(6px); }
+}
+
+/* The 3D robot takes the place of the mark while keeping the Home link. */
+@media (max-width: 767px) {
+  body:has([data-robot-view="3d"]) #robot-badge {
+    visibility: hidden;
+  }
 }

@@ -2,142 +2,251 @@
   "nav": {
     "home": "Inicio",
     "about": "Sobre mí",
-    "services": "Servicios",
-    "skills": "Habilidades",
+    "work": "Proyectos",
+    "services": "Fortalezas",
+    "skills": "Skills",
     "experience": "Experiencia",
     "contact": "Contacto",
     "hire": "Contrátame"
   },
   "banner": {
-    "typing": ["Ingeniero UI", "Desarrollador", "Diseñador", "Frontend", "UX/UI"],
+    "role": "Senior UI Engineer",
+    "typing": [
+      "React",
+      "TypeScript",
+      "Design Systems",
+      "Accesibilidad"
+    ],
+    "tagline": "10 años convirtiendo diseños en interfaces rápidas y accesibles. Diseñador de formación.",
     "aboutBtn": "Sobre mí",
-    "contactBtn": "Contáctame"
+    "contactBtn": "Contáctame",
+    "workBtn": "Ver proyectos",
+    "stamp": "Plano DZ-01 · rev. 2026"
   },
   "about": {
-    "badge": "Desarrollador de Software & Diseñador",
+    "badge": "Senior UI Engineer",
     "heading": "Hola, soy Daniel Zavala",
-    "paragraph": "Combino habilidades técnicas con visión creativa para construir interfaces que se ven increíbles y funcionan aún mejor. Apasionado por crear experiencias digitales desde el concepto hasta el código.",
+    "paragraph": "Senior UI Engineer con 10 años construyendo interfaces web, y diseñador de formación (Lic. en Diseño, Animación y Web). Trabajo donde el diseño se encuentra con la ingeniería: convierto ideas de producto en interfaces pulidas, accesibles y rápidas, y las llevo de Figma a producción.",
     "metrics": [
-      { "value": "5+", "label": "Años de exp." },
-      { "value": "+30%", "label": "Engagement" },
-      { "value": "10+", "label": "Tecnologías" },
-      { "value": "3", "label": "Empresas" }
+      {
+        "value": "10",
+        "label": "Años creando interfaces"
+      },
+      {
+        "value": "AA",
+        "label": "WCAG 2.2 en producción"
+      },
+      {
+        "value": "3",
+        "label": "React · Angular · Vue"
+      },
+      {
+        "value": "6",
+        "label": "Empresas"
+      }
     ],
     "highlights": [
-      { "title": "Base en Diseño", "desc": "Estudié diseño gráfico, animación y web — veo la UI con ojos de diseñador." },
-      { "title": "Orientado al Rendimiento", "desc": "Mejoré el rendimiento un 50% y el engagement un 30% en FreeAgent." },
-      { "title": "Liderazgo de Equipos", "desc": "Lideré equipos frontend y mentoreé devs — incluso enseñé JavaScript en universidad." },
-      { "title": "Bilingüe", "desc": "Fluido en inglés y español — cómodo en equipos internacionales." }
+      {
+        "title": "Formación en diseño",
+        "desc": "Lic. en Diseño, Animación y Web. Veo la interfaz con ojos de diseñador."
+      },
+      {
+        "title": "De Figma a producción",
+        "desc": "Design systems, tokens y componentes accesibles, hechos para mantenerse consistentes mientras el producto crece."
+      },
+      {
+        "title": "Liderazgo",
+        "desc": "Lideré el equipo de innovación de NEUBOX, guié compañeros en EPAM y enseñé JavaScript en la universidad."
+      },
+      {
+        "title": "Inglés B2",
+        "desc": "Trabajo a diario en inglés con equipos de EE.UU."
+      }
+    ]
+  },
+  "work": {
+    "heading": "Productos que diseñé y construí",
+    "tagline": "Productos de Ingen en vivo, diseñados y desarrollados de punta a punta.",
+    "liveBtn": "Ver sitio",
+    "items": [
+      {
+        "label": "SaaS de menús QR · En producción",
+        "title": "Menú Digitales",
+        "desc": "Menús QR y pedidos para restaurantes. App web, landing con 5 temas y apps nativas de iOS y Android para los dueños.",
+        "stats": [
+          {
+            "value": "WCAG 2.2 AA",
+            "label": "Accesibilidad"
+          },
+          {
+            "value": "115",
+            "label": "Archivos de test"
+          }
+        ]
+      },
+      {
+        "label": "SaaS para clínicas dentales · En producción",
+        "title": "Denticita",
+        "desc": "Agenda, expedientes, cobros y recordatorios por WhatsApp, en uso por clínicas dentales en México."
+      },
+      {
+        "label": "Punto de venta · PyMEs",
+        "title": "Merkurio",
+        "desc": "Punto de venta con inventario, pagos y un puente de impresión de escritorio, probado de punta a punta."
+      },
+      {
+        "label": "Invitaciones digitales",
+        "title": "Vicoria",
+        "desc": "Invitaciones para eventos con RSVP en tiempo real y panel para los anfitriones."
+      },
+      {
+        "label": "Sitio del estudio",
+        "title": "Ingen",
+        "desc": "Sitio de estilo editorial para mi estudio de software y marketing digital en Guadalajara."
+      }
     ]
   },
   "services": {
-    "heading": "Qué hago",
-    "tagline": "Creando experiencias digitales desde el concepto hasta el código.",
+    "heading": "Lo que aporto",
+    "tagline": "Donde el diseño se encuentra con la ingeniería.",
     "items": [
       {
-        "title": "Desarrollo",
-        "text": "Impulso proyectos usando herramientas de vanguardia para crear interfaces web dinámicas y altamente responsivas. Me especializo en construir experiencias de usuario excepcionales, enfocándome en la usabilidad y el rendimiento óptimo."
+        "title": "UI Engineering",
+        "text": "React, TypeScript, Next.js, Angular y Vue. Llevo ideas de producto de Figma a componentes de producción rápidos, probados y mantenibles."
       },
       {
-        "title": "Diseño web responsivo",
-        "text": "Me especializo en diseño web responsivo, asegurando que los sitios web se adapten perfectamente a distintos dispositivos y tamaños de pantalla. Mi enfoque es crear interfaces de usuario intuitivas y visualmente atractivas que ofrezcan una experiencia óptima en todas las plataformas."
+        "title": "Design Systems",
+        "text": "Tipografía, layout, tokens y componentes reutilizables que mantienen un producto visualmente consistente mientras crece."
       },
       {
-        "title": "Diseño de interfaces",
-        "text": "Sobresalgo en el diseño de interfaces de usuario, creando interfaces visualmente impresionantes e intuitivas que cautivan a los usuarios. Mis diseños priorizan la experiencia del usuario, garantizando facilidad de navegación e interacción."
+        "title": "Accesibilidad",
+        "text": "WCAG 2.2 AA, navegación con teclado, movimiento reducido y temas claro/oscuro, en producción."
       },
       {
-        "title": "Diseño de experiencias",
-        "text": "Mi experiencia se extiende al diseño de experiencias, donde creo experiencias digitales inmersivas y atractivas. Combinando investigación de usuarios, prototipado y pruebas."
+        "title": "Desarrollo con IA",
+        "text": "Uso agentes de IA (Claude Code, Codex) a diario para prototipar, implementar y depurar, y entregar más rápido sin bajar la calidad."
       }
     ]
   },
   "skills": {
-    "heading": "Habilidades",
-    "tagline": "Tecnologías y herramientas con las que trabajo diariamente.",
+    "heading": "Skills",
+    "tagline": "Tecnologías y herramientas que uso a diario.",
     "devLabel": "Desarrollo",
     "designLabel": "Diseño",
     "toolsLabel": "Herramientas y flujo"
   },
   "experience": {
     "heading": "Experiencia",
-    "tagline": "Mi camino desde estudiante de diseño hasta ingeniero senior.",
+    "tagline": "De estudiante de diseño a senior UI engineer.",
+    "years": "~10 años",
     "types": {
       "Education": "Educación",
       "Teaching": "Docencia",
       "Work": "Trabajo"
     },
-    "continued": "...Continuará",
+    "continued": "Abierto a roles de Senior UI Engineer / Frontend",
     "items": [
       {
-        "date": "2013 - 2018",
+        "date": "2013 - 2017",
         "type": "Education",
-        "position": "Estudiante",
-        "title": "UNISITE",
-        "text": "Como estudiante de Diseño, Animación y Web, adquirí habilidades en diseño gráfico, animación y desarrollo web. Participando en proyectos colaborativos, apliqué mis conocimientos en entornos prácticos. Demostrando capacidad para captar conceptos, resolver problemas creativamente y adaptarme rápidamente a nuevas tecnologías, espero aplicar estas habilidades en futuras oportunidades profesionales."
+        "position": "Lic. en Diseño, Animación y Web",
+        "title": "Centro Superior en Tecnologías de la Información",
+        "text": "Diseño gráfico, animación y desarrollo web. La base que sigo usando para leer y construir interfaces."
+      },
+      {
+        "date": "Ago 2015 - Abr 2016",
+        "type": "Work",
+        "position": "Desarrollador web",
+        "title": "ArtWeb",
+        "text": "Diseñé y desarrollé sitios y tiendas en línea con clientes: mockups UX/UI, diseño de marca y fotografía de producto. Aquí el diseño se encontró con el código por primera vez."
       },
       {
         "date": "2015 - 2016",
-        "type": "Work",
-        "position": "Diseñador Web",
-        "title": "ArtWeb",
-        "text": "Después de pasar un par de años estudiando diseño, decidí que era hora de aplicar mis conocimientos en un entorno laboral. Afortunadamente, encontré un puesto donde diseñaban y programaban sitios web. Allí aprendí a diseñar desde páginas estáticas hasta plataformas de e-commerce. Además, descubrí el mundo de la programación, dándome cuenta de que podía fusionar mis conocimientos de diseño con el código."
-      },
-      {
-        "date": "2015 - Presente",
         "type": "Education",
-        "position": "Estudiante",
-        "title": "YouTube, Platzi, Acamica, Frontend Masters, Domestika, etc...",
-        "text": "Mientras trabajaba en Artweb, comencé a sumergirme en la programación frontend estudiando todo lo que podía encontrar en línea. Me inscribí en cursos en plataformas como YouTube, Platzi, Acamica, Frontend Masters, Domestika y más. A través de estos cursos, aprendí a traducir mi creatividad en código, ampliando mis habilidades y mejorando mis capacidades como desarrollador frontend."
+        "position": "Desarrollo de aplicaciones web",
+        "title": "Acamica",
+        "text": "Formación en desarrollo front-end, seguida de formación continua en Frontend Masters, Platzi y Domestika."
       },
       {
-        "date": "Ene 2016 - Jun 2016",
-        "type": "Education",
-        "position": "Estudiante",
-        "title": "Curso de Java",
-        "text": "Durante mi investigación sobre programación, me topé con un curso de Java en una universidad. El curso duró seis meses, durante los cuales obtuve valiosas perspectivas sobre la mentalidad de ingeniería. Comencé a aplicar este nuevo conocimiento en mis trabajos posteriores, enriqueciendo mi enfoque para la resolución de problemas y el desarrollo de proyectos."
-      },
-      {
-        "date": "2016 - 2019",
+        "date": "Abr 2016 - Jul 2019",
         "type": "Work",
-        "position": "Diseñador Web, Frontend, Team Lead",
-        "title": "Neubox",
-        "text": "Un día, Neubox necesitaba un rediseño completo de su sitio web, así que me contrataron como diseñador y desarrollador frontend. En Neubox, me adentré en el diseño UX y UI, realizando pruebas de experiencia de usuario y renovando toda la imagen de la marca. Más tarde, fui designado líder de equipo para un proyecto interno de desarrollo de una aplicación de construcción de sitios web sin código. En Neubox perfeccioné mis habilidades de liderazgo, guiando eficientemente al equipo hacia el éxito del proyecto."
+        "position": "Front-end → Team Lead (Innovación)",
+        "title": "NEUBOX",
+        "text": "Lideré el equipo de innovación y construí un creador de sitios sin código en Vue.js. Rediseñé el UX/UI del home de neubox.com y desarrollé el front-end del chatbot de la empresa."
       },
       {
-        "date": "Ene 2018 - Jul 2018",
+        "date": "Ene 2018 - Jun 2018",
         "type": "Teaching",
-        "position": "Docente",
-        "title": "Instituto superior en tecnologías de la información.",
-        "text": "Para fortalecer mis habilidades de desarrollo, decidí enseñar programación en una universidad. Como profesor, dominé el arte de enseñar y guiar a un grupo completo de personas desde no saber nada de JavaScript hasta crear y alojar su propia página web. Esta experiencia no solo consolidó mi comprensión de la programación, sino que también mejoró mi capacidad para transmitir conceptos complejos de manera efectiva."
+        "position": "Profesor de programación",
+        "title": "Universidad Unisite",
+        "text": "Llevé a un grupo de cero JavaScript a construir y publicar su propia página web."
       },
       {
-        "date": "2019 - 2021",
+        "date": "Jul 2019 - Sep 2021",
         "type": "Work",
-        "position": "Ingeniero UI",
-        "title": "FreeAgent",
-        "text": "Una vez que mi dominio del inglés alcanzó un nivel suficiente, apliqué para un puesto de Ingeniero UI en una startup en EE.UU. Afortunadamente, conseguí el puesto. Al comenzar a trabajar en la aplicación, me encontré con un desastre de UI. Aprovechando mi conocimiento acumulado a lo largo de los años, transformé la aplicación, resultando en una interfaz visualmente impresionante. Además, el engagement de los usuarios aumentó un 30% y el rendimiento mejoró un 50%. Mi experiencia en Freeagent fue extraordinaria y mejoró enormemente mis habilidades de comunicación en inglés."
+        "position": "UI Engineer (React)",
+        "title": "FreeAgent CRM",
+        "text": "Desarrollé funcionalidades de UI en React para una startup de CRM de EE.UU., del spec a producción. Impulsé la consistencia visual del producto, sentando las bases de un sistema de componentes compartido. Hice pruebas de usabilidad con el equipo de UX research y llevé los hallazgos a la interfaz."
       },
       {
-        "date": "2021 - Presente",
+        "date": "Ago 2021 - Dic 2025",
         "type": "Work",
-        "position": "Ingeniero de Software Senior",
-        "title": "EPAM",
-        "text": "En Epam, me encontré con un nuevo desafío trabajando junto a ingenieros de alto nivel. Cada día me adentro más en la programación y perfecciono mis habilidades de liderazgo mientras guío un equipo. Este entorno impulsa mi aprendizaje continuo, permitiéndome expandir mi base de conocimientos y crecer tanto personal como profesionalmente."
+        "position": "Senior Software Engineer",
+        "title": "EPAM Systems",
+        "text": "Construí una SPA modular y responsive en Angular para una plataforma cloud de alta disponibilidad y tolerante a fallos. Integré APIs de terceros para intercambio de datos y actualizaciones en tiempo real. Guié a compañeros e introduje un proceso de feedback en el equipo."
+      },
+      {
+        "date": "Dic 2025 - Jun 2026",
+        "type": "Work",
+        "position": "Frontend Engineer (Full-stack)",
+        "title": "servis.ai",
+        "text": "Diseñé, prototipé y construí interfaces en React para un producto con IA. Usé herramientas de IA en ideación, prototipado, implementación y depuración para entregar más rápido, llevando flujos de prototipo a componentes de producción."
+      },
+      {
+        "date": "May 2026 - Actualidad",
+        "type": "Work",
+        "position": "Fundador",
+        "title": "Ingen",
+        "text": "Estudio de software para PyMEs en Guadalajara. Diseño y construyo los productos de punta a punta, como Menú Digitales: un SaaS de menús QR en producción con Next.js, Tailwind, WCAG 2.2 AA y apps nativas para iOS y Android."
       }
     ]
   },
   "contact": {
-    "badge": "Disponible para trabajar",
-    "heading": "Trabajemos juntos",
-    "tagline": "¿Tienes un proyecto en mente o simplemente quieres saludar? Escríbeme y te responderé lo antes posible.",
-    "reachLabel": "Contáctame directamente",
+    "badge": "Abierto a nuevos roles",
+    "heading": "¿Buscas un UI Engineer? Hablemos.",
+    "tagline": "Abierto a roles de Senior UI Engineer y Frontend, remoto o en Guadalajara. Escríbeme por correo o por LinkedIn.",
+    "reachLabel": "Escríbeme directo",
     "findLabel": "Encuéntrame en",
     "copy": "Copiar",
-    "copied": "¡Copiado!",
-    "footerNote": "Basado en México · Disponible para trabajo remoto mundial · Suelo responder en menos de 24h"
+    "copied": "Copiado",
+    "footerNote": "Guadalajara, México · Remoto o presencial · Inglés B2"
   },
   "footer": {
-    "copyright": "© {year} · Construido con Next.js & Tailwind CSS"
+    "copyright": "© {year} · Hecho con Next.js y Tailwind CSS"
+  },
+  "robot": {
+    "collection": "Proyectos explorados",
+    "complete": "¡Colección completa!",
+    "hello": "¡Hola!",
+    "rotate": "Arrastra para girar el robot o pulsa para animarlo. Usa las flechas para rotar e Inicio para volver.",
+    "controls": "Controles del robot",
+    "build": "Armar robot",
+    "split": "Desarmar robot",
+    "jump": "Saltar",
+    "spin": "Girar",
+    "wave": "Saludar",
+    "pause": "Pausar animación",
+    "resume": "Reanudar animación",
+    "step": "Paso",
+    "progress": "Ensamble",
+    "scroll": "Scroll para ensamblar",
+    "steps": [
+      "Plano",
+      "Piezas",
+      "Ensamble",
+      "Encendido",
+      "Saludo",
+      "Habla"
+    ]
   }
 }

@@ -7,6 +7,7 @@ import { LiaToolsSolid } from "react-icons/lia";
 import { designSkills, devSkills, tools } from "./allSkills";
 import { DesignSkill, DevSkill, ToolItem } from "./utils";
 import { useTranslation } from "@/context/LanguageContext";
+import { RobotSlot, StepLabel } from "@/components/Robot/Robot";
 
 const Skills = ({ id }: { id: string }) => {
   const { t } = useTranslation();
@@ -17,6 +18,7 @@ const Skills = ({ id }: { id: string }) => {
         <div className="grid grid-cols-5 gap-4 items-center">
           <div className="col-span-5 md:col-span-3">
             <div className="w-full px-5 sm:px-0">
+              <StepLabel index={3} />
               <h2 className="accent-serif lg:text-5xl md:text-5xl text-3xl mb-2 text-center md:text-left">
                 {t("skills.heading")}
               </h2>
@@ -70,18 +72,7 @@ const Skills = ({ id }: { id: string }) => {
               </div>
             </div>
           </div>
-          <div className="md:col-span-2 col-span-5 relative sm:flex items-center hidden">
-            <div className="flex justify-center w-full">
-              <object
-                aria-label="Robot - animation"
-                type="image/svg+xml"
-                data="/r-4-A.svg"
-                className="md:max-h-[550px] sm:max-h-[350px] h-full w-full"
-              >
-                Robot animation
-              </object>
-            </div>
-          </div>
+          <RobotSlot />
         </div>
       </div>
     </section>

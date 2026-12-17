@@ -1,10 +1,5 @@
 import { IconType } from "react-icons";
-import {
-  AiFillInstagram,
-  AiFillLinkedin,
-  AiFillYoutube,
-  AiOutlineGithub,
-} from "react-icons/ai";
+import { AiFillLinkedin, AiOutlineGithub } from "react-icons/ai";
 import { FaHtml5 } from "react-icons/fa";
 
 interface devProps {
@@ -20,7 +15,7 @@ const DevSkill = ({
   icon: Icon = FaHtml5,
 }: devProps) => {
   return (
-    <div className="group flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#FFF170]/30 hover:bg-white/[0.08] hover:translate-y-[-2px] transition-all duration-300">
+    <div data-robot-skill={title} className="group flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#FFF170]/30 hover:bg-white/8 hover:translate-y-[-2px] transition-all duration-300">
       <Icon className={`text-xl ${classColor}`} />
       <span className="text-sm font-medium">{title}</span>
     </div>
@@ -29,7 +24,7 @@ const DevSkill = ({
 
 const ToolItem = ({ title }: { title: string }) => {
   return (
-    <li className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#FFF170]/30 hover:bg-white/[0.08] hover:translate-y-[-2px] transition-all duration-300">
+    <li data-robot-skill={title} className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#FFF170]/30 hover:bg-white/8 hover:translate-y-[-2px] transition-all duration-300">
       <span className="w-1.5 h-1.5 rounded-full bg-[#FFF170]/50" />
       <span className="text-sm">{title}</span>
     </li>
@@ -49,10 +44,10 @@ const DesignSkill = ({
   href,
 }: DesignSkillProps) => {
   return (
-    <li>
+    <li data-robot-skill={title}>
       <a
         href={href}
-        className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#FFF170]/30 hover:bg-white/[0.08] hover:translate-y-[-2px] transition-all duration-300"
+        className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#FFF170]/30 hover:bg-white/8 hover:translate-y-[-2px] transition-all duration-300"
         target="_blank"
         rel="noopener noreferrer"
         title={title}
@@ -74,28 +69,16 @@ export interface socialMediaItem {
 
 const socialMedia = [
   {
-    url: "https://www.youtube.com/channel/UC4CPgJp5YB3g0HdQdG8MnDQ",
-    title: "Youtube",
-    icon: AiFillYoutube,
-    hoverClass: "hover:text-[#FF0000]",
-  },
-  {
-    url: "https://www.instagram.com/eldanysaurio/",
-    title: "Instagram",
-    icon: AiFillInstagram,
-    hoverClass: "hover:text-[#D43089]",
+    url: "https://www.linkedin.com/in/danizavala",
+    title: "Linkedin",
+    icon: AiFillLinkedin,
+    hoverClass: "hover:text-[#0073b1]",
   },
   {
     url: "https://github.com/Danysaurio",
     title: "Github",
     icon: AiOutlineGithub,
     hoverClass: "hover:text-[#8264ff]",
-  },
-  {
-    url: "https://www.linkedin.com/in/danizavala",
-    title: "Linkedin",
-    icon: AiFillLinkedin,
-    hoverClass: "hover:text-[#0073b1]",
   },
 ];
 
