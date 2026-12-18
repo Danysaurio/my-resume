@@ -136,7 +136,7 @@ export default function Home({ lang }: { lang: Language }) {
             <div className="field">
               <RobotDial />
               <span className="tap" aria-hidden="true">
-                <span></span>
+                <span>{english ? "Tap me!" : "¡Tócame!"}</span>
                 <svg viewBox="0 0 52 31">
                   <path d="M47 1Q43 28 4 24M12 15L3 24L14 30" />
                 </svg>

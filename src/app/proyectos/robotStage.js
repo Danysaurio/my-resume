@@ -134,6 +134,16 @@ export function startStage({ getScene, demoId = "pedido" }) {
     location.hash = ["diseno", "impacto", "fin", demoId, "home"][section];
   };
   function hud() {
+    robot.ariaLabel =
+      field.dataset.renderer === "webgl"
+        ? t(
+            "Gira el robot con las flechas. Inicio restablece la vista.",
+            "Rotate with arrow keys. Home resets the view.",
+          )
+        : t(
+            "Toca el robot para hacer un movimiento",
+            "Tap the robot to perform a move",
+          );
     scene = getScene();
     const { step, demo, impact } = scene;
     const phases = [
@@ -257,10 +267,6 @@ export function startStage({ getScene, demoId = "pedido" }) {
     $(".motion").ariaLabel = $(".motion").title = paused
       ? t("Activar animación", "Enable motion")
       : t("Pausar animación", "Pause motion");
-    robot.ariaLabel = t(
-      "Gira el robot con las flechas. Inicio restablece la vista.",
-      "Rotate with arrow keys. Home resets the view.",
-    );
     buttons.forEach((el, i) => {
       const label = moveName(i);
       if (el.textContent !== label) el.textContent = label;

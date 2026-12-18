@@ -4,11 +4,14 @@ export function loadPlayer() {
   const field = document.querySelector(".field");
   let started = false;
   function start() {
-    if (started) return;
+    if (started || !field || field.hasAttribute("data-renderer")) return;
+    field.setAttribute("data-renderer", "loading");
     started = true;
     field?.removeEventListener("pointerdown", start);
     field?.removeEventListener("focusin", start);
-    void import("./player.js").catch((error) => console.warn("DZ 3D:", error));
+    void import("./robotRuntime.js")
+      .then(({ startRobot }) => startRobot(field))
+      .catch((error) => console.warn("DZ:", error));
   }
   field?.addEventListener("pointerdown", start);
   field?.addEventListener("focusin", start);

@@ -8,14 +8,10 @@ const rad = T.MathUtils.degToRad,
   lerp = T.MathUtils.lerp;
 const clamp01 = (t) => Math.max(0, Math.min(1, t));
 const step = (t, a, b) => T.MathUtils.smoothstep(t, a, b);
-async function setup() {
-  const field = document.querySelector(".field"),
-    button = document.querySelector(".robot-btn");
-  const c = document.createElement("canvas");
-  c.setAttribute("aria-hidden", "true");
-  c.id = "dz-view";
+export async function createPlayer(field, c, context) {
   const renderer = new T.WebGLRenderer({
     canvas: c,
+    context,
     antialias: true,
     alpha: true,
     powerPreference: "low-power",
@@ -120,11 +116,8 @@ async function setup() {
     }
     return g;
   });
-  field.append(c);
   let spin = 0,
     goal = 0,
-    drag = null,
-    suppress = false,
     cache = null,
     previous = performance.now(),
     lastWidth = 0;
@@ -143,47 +136,6 @@ async function setup() {
   }
   new ResizeObserver(fit).observe(field);
   fit();
-  button.addEventListener("pointerdown", (e) => {
-    if (e.button !== 0) return;
-    drag = { id: e.pointerId, x: e.clientX, start: goal };
-    suppress = false;
-    button.setPointerCapture(e.pointerId);
-  });
-  button.addEventListener("pointermove", (e) => {
-    if (!drag || drag.id !== e.pointerId) return;
-    const dx = e.clientX - drag.x;
-    if (Math.abs(dx) > 4) suppress = true;
-    if (suppress) {
-      goal = drag.start + (dx / Math.max(field.clientWidth, 180)) * 6.28;
-      paintStatic();
-    }
-  });
-  button.addEventListener("lostpointercapture", () => {
-    drag = null;
-  });
-  button.addEventListener(
-    "click",
-    (e) => {
-      if (suppress && e.detail) {
-        e.stopImmediatePropagation();
-        suppress = false;
-      }
-    },
-    true,
-  );
-  button.addEventListener("keydown", (e) => {
-    if (!["ArrowLeft", "ArrowRight", "Home"].includes(e.key)) return;
-    e.preventDefault();
-    goal =
-      e.key === "Home"
-        ? 0
-        : goal + ((e.key === "ArrowRight" ? 1 : -1) * Math.PI) / 6;
-    paintStatic();
-  });
-  button.ondblclick = () => {
-    goal = 0;
-    paintStatic();
-  };
   const breakaways = {
     LegL: [-0.33, -0.17, -0.18, -12, 0],
     LegR: [0.33, -0.17, -0.18, 12, 0.05],
@@ -355,20 +307,12 @@ async function setup() {
     write(mode ? s.lcd : "", s.color);
     renderer.render(scene, camera);
   }
-  c.addEventListener("webglcontextlost", (e) => {
-    e.preventDefault();
-    field.classList.remove("three-ready");
-    window.dzRender = null;
-    window.dispatchEvent(new Event("dzavailability"));
-  });
-  c.addEventListener("webglcontextrestored", () => {
-    field.classList.add("three-ready");
-    window.dzRender = draw;
-    if (cache) draw(cache);
-    window.dispatchEvent(new Event("dzavailability"));
-  });
-  field.classList.add("three-ready");
-  window.dzRender = draw;
-  window.dispatchEvent(new Event("dzready"));
+  return {
+    view: c,
+    draw,
+    rotate(delta) {
+      goal = delta === null ? 0 : goal + delta;
+      paintStatic();
+    },
+  };
 }
-setup().catch((err) => console.warn("DZ 3D: " + err.message));

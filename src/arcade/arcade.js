@@ -378,7 +378,6 @@ function refresh() {
     mode === 1 && compact
       ? seen.size + "/5"
       : txt("NV. ", "LV. ") + "0" + level;
-  $(".tap span").textContent = txt("¡Tócame!", "Tap me!");
   $(".action").textContent = label;
   btn.ariaLabel = paused
     ? label
@@ -410,8 +409,7 @@ function refresh() {
   );
   hint.hidden =
     mode !== 0 || (window.dzRender ? scrollY > 10 : progress > 0.06);
-  if (window.dzRender) {
-    $(".tap span").textContent = txt("¡Gírame!", "Drag me!");
+  if (field.dataset.renderer === "webgl") {
     btn.ariaLabel = txt(
       "Robot 3D. Arrastra para girar o pulsa para animar. Usa las flechas para rotar y la tecla Inicio para volver.",
       "3D robot. Drag to rotate or tap to animate. Use arrow keys to rotate and Home to reset.",
@@ -859,6 +857,11 @@ addEventListener(
 );
 addEventListener("resize", measure);
 $("details").addEventListener("toggle", measure);
+addEventListener("dzavailability", () => {
+  lastHud = "";
+  refresh();
+  render(performance.now());
+});
 addEventListener("dzready", () => {
   lastHud = "";
   measure();
