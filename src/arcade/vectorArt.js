@@ -331,7 +331,7 @@ export function art(id) {
     dot(0, 0, 63, white, 4) +
       g(
         "pupil",
-        dot(0, 0, 45, "#163963") +
+        dot(0, 0, 45, "#1166a5") +
           dot(0, 0, 33, "#041426", 0) +
           dot(-14, -18, 13, white, 0) +
           dot(18, 11, 6, accent, 0),
@@ -433,12 +433,19 @@ export function art(id) {
               pin(0, 0) +
               box(-31, 64, 62, 20, 6, accent, 3) +
               chip(-20, 38) +
-              path(
-                "M-13 101L-36 120V149L-18 166L-14 137H14L18 166L36 149V120L13 101Z",
-                steel2,
-                6,
+              box(-28, 98, 56, 48, 18, white, 4) +
+              each(3, (i) =>
+                box(
+                  -26 + 18 * i,
+                  128,
+                  18,
+                  id === "base" ? 38 : 24,
+                  9,
+                  white,
+                  3,
+                ),
               ) +
-              pin(0, 120) +
+              dot(-k * 27, 125, 13, white, 4) +
               g(
                 "tool" + k,
                 tool(id, k < 0) +

@@ -870,7 +870,7 @@ addEventListener("dzready", () => {
     progress = 0;
     manual = true;
     target = 1;
-    afterBuild = "";
+    afterBuild = "wave";
     wake();
   }
   render(performance.now());

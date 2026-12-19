@@ -25,7 +25,7 @@ export async function createPlayer(field, c, context) {
   camera.lookAt(0, 2.12, 0);
   const projectId = field.closest("[data-project]")?.dataset.project;
   const [{ scene: model, animations }, atlas] = await Promise.all([
-    new GLTFLoader().loadAsync("/robot/DZ-01.glb"),
+    new GLTFLoader().loadAsync("/robot/DZ-01.glb?v=patina"),
     loadSurface(),
   ]);
   // Keep shader setup out of the WebGL initialization task.
@@ -58,10 +58,54 @@ export async function createPlayer(field, c, context) {
       home[n] = o.quaternion.clone();
     }
   });
+  // Blender starts in the one-foot greeting. Keep the authored pose and
+  // sample its clip separately so pointer tracking never fights the mixer.
+  const greeting = model.clone();
+  const waveRig = {};
+  greeting.traverse((o) => {
+    if (o.name.startsWith("DZ_")) waveRig[o.name.slice(3)] = o;
+  });
+  const mixer = new T.AnimationMixer(greeting);
+  mixer.clipAction(animations[0]).play();
+  const waveParts = [
+    "Body",
+    "Head",
+    "Antenna",
+    "ArmL",
+    "ForeL",
+    "HandL",
+    "ArmR",
+    "ForeR",
+    "HandR",
+    "LegL",
+    "LegR",
+    "FootL",
+    "FootR",
+  ];
+  for (const n of waveParts) home[n].identity();
+  for (const side of ["L", "R"]) {
+    const sign = side === "L" ? -1 : 1;
+    // The glove rig points along local +Y from shoulder to fingertip.
+    home["Arm" + side].setFromAxisAngle(
+      new T.Vector3(0, 0, 1),
+      -sign * (Math.PI - 0.49),
+    );
+    home["Fore" + side].setFromAxisAngle(new T.Vector3(0, 0, 1), -sign * 0.45);
+    rest["Arm" + side].x = sign * 0.566;
+  }
+  rest.Gaze.set(0, 0, 0.175);
+  const iris = model.getObjectByName("Shell_Gaze");
+  const bezel = new T.Mesh(
+    new T.TorusGeometry(0.39, 0.021, 10, 64),
+    new T.MeshStandardMaterial({
+      color: 0x203656,
+      metalness: 0.42,
+      roughness: 0.4,
+    }),
+  );
+  bezel.position.set(0, 0.008, 0.015);
+  joints.Eye.add(bezel);
   const selectOutfit = createWardrobe(joints, atlas);
-  const mixer = new T.AnimationMixer(model);
-  const action = mixer.clipAction(animations[0]);
-  action.play();
   const chest = document.createElement("canvas");
   chest.width = 256;
   chest.height = 128;
@@ -69,10 +113,10 @@ export async function createPlayer(field, c, context) {
     display = new T.CanvasTexture(chest);
   display.colorSpace = T.SRGBColorSpace;
   const lcd = new T.Mesh(
-    new T.PlaneGeometry(0.724, 0.365),
+    new T.PlaneGeometry(0.786, 0.489),
     new T.MeshBasicMaterial({ map: display, toneMapped: false }),
   );
-  lcd.position.set(0, 0.62, 0.461);
+  lcd.position.set(0, 0.704, 0.441);
   joints.Body.add(lcd);
   let code = "";
   function write(str, color) {
@@ -193,22 +237,22 @@ export async function createPlayer(field, c, context) {
       clamp01(Math.abs(speed) * 1.6 + lift * 0.7 + raise * 0.7) *
       step(u, 0.81, 1);
     const floating = (live ? 0.021 * sway : 0) + thrust * 0.31;
-    const stepAnim =
-      live && pose === "spin"
-        ? 52 + 48 * p
-        : live && pose === "jump"
-          ? 52 + 48 * p
-          : live && pose === "wave"
-            ? 1 + 50 * p
-            : 1;
+    const salute =
+      !costume && wave > 0 ? step(p, 0, 0.23) * (1 - step(p, 0.78, 1)) : 0;
+    if (salute) mixer.setTime(1.55 * step(p, 0.18, 0.83));
     for (const n in joints) {
       const j = joints[n];
       j.position.copy(rest[n]);
       j.quaternion.copy(home[n]);
-      j.scale.setScalar(1);
+      if (salute && waveParts.includes(n))
+        j.quaternion.slerp(waveRig[n].quaternion, salute);
     }
-    mixer.setTime((stepAnim - 1) / 24);
-    if (pose === "jump") joints.Base.quaternion.identity();
+    joints.Base.rotation.y = turn ? Math.PI * 2 * step(p, 0.06, 0.94) : 0;
+    const air = jump
+      ? Math.pow(Math.max(0, Math.sin(Math.PI * step(p, 0.14, 0.88))), 0.8)
+      : 0;
+    joints.Hip.position.y += 0.68 * air - 0.12 * (jump - air);
+    joints.Base.rotation.x = -0.14 * air;
     spin = live ? lerp(spin, goal, 1 - Math.exp(-dt * 19)) : goal;
     turntable.rotation.y =
       spin -
@@ -227,20 +271,26 @@ export async function createPlayer(field, c, context) {
         0.075 * receipt,
     );
     joints.Head.rotateY(
-      0.17 + look[0] * 0.034 + speed * 0.21 + 0.13 * type - 0.24 * receipt,
+      0.17 +
+        0.24 * salute +
+        look[0] * 0.034 +
+        speed * 0.21 +
+        0.13 * type -
+        0.24 * receipt,
     );
     joints.Head.rotateX(look[1] * 0.019 - 0.045 + speed * 0.11);
     joints.Head.rotateZ(
       sway * 0.028 - 0.08 * pulse + 0.17 * party + 0.12 * scan,
     );
     joints.Antenna.rotateZ(sway * 0.07 + speed * 0.35 + 0.22 * raise);
+    if (salute) joints.Gaze.position.lerp(waveRig.Gaze.position, salute);
     joints.Gaze.position.x += look[0] * 0.012;
     joints.Gaze.position.y -= look[1] * 0.013;
-    joints.Gaze.position.z -= Math.min(
-      0.048,
-      joints.Gaze.position.lengthSq() * 0.43 - 0.012,
-    );
-    joints.Eye.scale.y *= 1 - blink * 0.96;
+    const close = Math.min(1, blink * 1.07);
+    joints.LidTop.rotation.x = -lerp(Math.PI / 2, 0.011, close);
+    joints.LidBottom.rotation.x = -joints.LidTop.rotation.x;
+    const dilation = 1 + 0.025 * sway + 0.055 * (scan + pulse + wave);
+    iris.scale.set(dilation, dilation, 1);
     for (const [suffix, sign] of [
       ["L", -1],
       ["R", 1],
@@ -258,7 +308,10 @@ export async function createPlayer(field, c, context) {
           (1 - wave);
         a.rotateZ(
           sign *
-            (0.51 * thrust +
+            (1 - salute) *
+            (0.92 * air +
+              1.35 * turn +
+              0.51 * thrust +
               point +
               0.76 * party +
               0.53 * raise +
@@ -269,18 +322,28 @@ export async function createPlayer(field, c, context) {
           sign * (point * 0.77 + 0.46 * party + 0.49 * type + raise * 0.42),
         );
         f.rotateX(
-          0.18 + 0.59 * pulse + 0.56 * receipt + 0.48 * scan + type * 0.66,
+          (1 - salute) *
+            (0.18 + 0.59 * pulse + 0.56 * receipt + 0.48 * scan + type * 0.66),
         );
-        hand.rotateY(sign * (0.16 + 0.2 * sway + party * 0.75 + type * 0.66));
-      }
-      for (const [letter, dir] of [
-        ["A", 1],
-        ["B", -1],
-      ]) {
-        joints["Claw" + suffix + letter].rotateZ(
-          dir * (0.04 * sway + 0.18 * speed + 0.16 * party + 0.12 * type),
+        hand.rotateY(
+          (1 - salute) *
+            sign *
+            (0.16 + 0.2 * sway + party * 0.75 + type * 0.66),
         );
       }
+      const grip = costume
+        ? 1.22
+        : (1 - salute) * (0.14 + 0.12 * sway + 0.65 * air + 0.35 * type);
+      for (const finger of ["Thumb", "Index", "Middle", "Little"]) {
+        const key = "Hand" + suffix + finger;
+        const curl = grip * (finger === "Thumb" ? 0.45 : 1);
+        if (sign < 0) joints[key].rotateZ(-home[key].z * grip);
+        else joints[key].rotateX(0.38 * (1 - salute));
+        joints[key].rotateX(curl * 0.62);
+        joints[key + "Tip"].rotateX(curl * 0.94);
+      }
+      joints["Leg" + suffix].rotateX(air * sign * 0.52);
+      joints["Foot" + suffix].rotateX(-air * sign * 0.32);
       joints["Leg" + suffix].rotateX(thrust * (0.24 + sign * 0.25));
       joints["Leg" + suffix].rotateZ(sign * thrust * 0.13);
       joints["Foot" + suffix].rotateX(-thrust * 0.12);
@@ -289,7 +352,7 @@ export async function createPlayer(field, c, context) {
       const spread = 1 - step(u, v[4], v[4] + 0.44),
         j = joints[id];
       j.position.x += v[0] * spread;
-      j.position.y += v[1] * spread;
+      j.position.y += v[1] * spread * (/^(Fore|Hand)/.test(id) ? -1 : 1);
       j.position.z += v[2] * spread;
       j.rotateZ(rad(v[3]) * spread);
       if (id === "Head") j.rotateY(-0.35 * spread);
@@ -300,6 +363,10 @@ export async function createPlayer(field, c, context) {
       joints.Head.position.y += change * 0.13;
     }
     costume?.animate(s);
+    const gaze = joints.Gaze.position;
+    gaze.z = 0;
+    gaze.clampLength(0, 0.112);
+    gaze.z = 0.175 - gaze.lengthSq() * 0.88;
     jets.forEach((j, i) => {
       j.visible = thrust > 0.035;
       j.scale.y = thrust * (0.86 + 0.18 * Math.sin(0.041 * t + i));

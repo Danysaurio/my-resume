@@ -205,7 +205,7 @@ function dental({ joints, head, body, left, right, led }) {
   disk(head, deep, 0, 1.208, 0.733, 0.164, 0.035);
   const lamp = orb(head, glow(0xeefffc), 0, 1.208, 0.76, 0.122, 0.122, 0.05);
   badge(head, white, 0.469, 1.218, 0.588, 0.194, 0.061);
-  // A dental mirror and enamel sample, both attached to the moving claws.
+  // A dental mirror and enamel sample, both attached to the gloves.
   const mirror = group(right);
   cyl(mirror, steel, 0, 0.35, 0, 0.042, 1.23);
   cyl(mirror, mint, 0, 0.09, 0, 0.078, 0.66);
@@ -258,7 +258,7 @@ function dental({ joints, head, body, left, right, led }) {
       0.9 - 1.79 * aim + 0.37 * c,
       -0.6 - 0.47 * aim - 0.28 * Math.sin(aim * pi),
     );
-    mirror.rotation.z = -0.32 + 0.83 * aim + 0.055 * Math.sin(t * 2);
+    mirror.rotation.z = -0.32 + 1.08 * aim + 0.055 * Math.sin(t * 2);
     brush.rotation.z = -0.32 + 1.195 * aim + 0.13 * scrub;
     brush.rotation.x = 0.145;
     mirror.rotation.x = 0.23 * aim;
@@ -300,7 +300,7 @@ function chef({ joints, head, body, left, right }) {
   cloth.orb(head, white, 0, 1.62, 0, 0.56, 0.32, 0.43);
   cloth.box(head, red, 0, 1.105, 0, 1.434, 0.13, 1.143, 0.06);
   cloth.box(head, white, 0, 1.17, 0, 1.436, 0.036, 1.145, 0.016);
-  const scarf = group(body, 0, 1.057, 0.36);
+  const scarf = group(body, 0, 1.057, 0.415);
   for (const s of [-1, 1]) {
     cloth.box(scarf, red, 0.25 * s, 0, 0, 0.56, 0.122, 0.16, 0.055).rotation.z =
       0.16 * s;
@@ -422,11 +422,11 @@ function host({ head, body, left, right, joints }) {
       0.1,
       0.03,
     );
-    box(body, 0x3e1e37, s * 0.51, 0.602, 0.396, 0.122, 0.744, 0.04, 0.02);
-    disk(body, gold, s * 0.51, 0.554, 0.43, 0.04, 0.03);
+    box(body, 0x3e1e37, s * 0.51, 0.602, 0.452, 0.122, 0.744, 0.04, 0.02);
+    disk(body, gold, s * 0.51, 0.554, 0.485, 0.04, 0.03);
   }
   orb(bow, pink, 0, 0, 0.07, 0.11, 0.091, 0.08);
-  const envelope = group(right, 0, 0.302, 0.104);
+  const envelope = group(right, 0, 0.354, 0.104);
   box(envelope, 0xffd2c2, 0, 0, 0, 1.04, 0.685, 0.095, 0.046);
   const flap = group(envelope, 0, 0.319, -0.004);
   polygon(
@@ -539,7 +539,7 @@ function register({ joints, head, body, left, right, led, role }) {
   box(scanner, black, 0, 0.507, 0, 0.356, 0.319, 0.62, 0.085);
   box(scanner, 0x884df1, 0, 0.644, 0, 0.36, 0.122, 0.627, 0.059);
   box(scanner, glow(0xff2939), 0, 0.499, 0.318, 0.253, 0.111, 0.021, 0.01);
-  const item = group(left, 0, 0.328, 0.22);
+  const item = group(left, 0, 0.394, 0.22);
   box(item, 0xffb535, 0, 0, 0, 0.705, 0.85, 0.495, 0.061);
   box(item, white, 0, 0.014, 0.259, 0.598, 0.45, 0.022, 0.009);
   for (let i = 0; i < 14; i++)
@@ -679,7 +679,7 @@ function engineer({ joints, head, body, left, right, led }) {
   );
   box(head, black, 0.344, 0.07, 0.746, 0.27, 0.134, 0.144, 0.064);
   orb(head, led, 0.273, 0.074, 0.82, 0.039);
-  const laptop = group(right, 0, 0.119, 0.081);
+  const laptop = group(right, 0, 0.169, 0.081);
   box(laptop, steel, 0, 0, 0, 1.18, 0.071, 0.659, 0.031);
   box(laptop, black, 0, 0.046, -0.08, 1.017, 0.039, 0.36);
   const screen = group(laptop, 0, 0.034, 0.29);
@@ -779,11 +779,12 @@ const outfits = {
 };
 
 export function createWardrobe(joints, atlas) {
-  applyFinish(joints.Base, atlas);
+  // The Patina model already embeds its own PBR maps.
   const paints = new Map();
   const fields = {
     DZ_Cobalt: "coat",
-    DZ_Azure: "trim",
+    "DZ | Mechanical lids": "coat",
+    "DZ | Burnished enamel": "trim",
     DZ_Amber: "metal",
     DZ_Power: "light",
     DZ_Ion: "light",
@@ -864,8 +865,10 @@ function createCostume(joints, projectId, atlas) {
     return (z, elbow, reach) => {
       upper.rotateZ(sign * z);
       fore.rotateZ(sign * elbow);
-      fore.rotateX(reach);
-      group.position.set(0, -0.268, 0.051);
+      fore.rotateX(-reach);
+      // Place tools between the curled fingers and the glove pad.
+      const tray = projectId === "ingen" && side === "R";
+      group.position.set(0, tray ? 0.32 : 0.29, tray ? 0.19 : 0.145);
       joints.Body.worldToLocal(wrist.localToWorld(group.position));
     };
   }
@@ -881,9 +884,9 @@ function createCostume(joints, projectId, atlas) {
   function animate(s) {
     const entry = outfit.entry;
     // A quick snap into the new equipment, followed by the project's gesture.
-    head.position.y = (1 - entry) * 0.52;
+    head.position.y = 0.036 + (1 - entry) * 0.52;
     head.rotation.z = (1 - entry) * -0.22;
-    head.scale.setScalar(1 - 0.21 * (1 - entry));
+    head.scale.set(0.88, 1, 0.945).multiplyScalar(1 - 0.21 * (1 - entry));
     const t = s.paused ? 0 : s.time / 1000;
     if (!s.paused && s.progress > 0.95) {
       const distance = Math.sin(s.sub * pi);

@@ -2,9 +2,13 @@
 
 ## Blender and Three.js
 
-Open `scripts/robot/DZ-01.blend` in Blender. Keep the `DZ_*` pivot names and hierarchy. Export the active scene to `public/robot/DZ-01.glb` with Y up, no lights or cameras, and one scene animation at 24 fps. The web player samples frames 1–51 for the wave and 52–100 for the jump and spin. Keep the first frame as the neutral pose.
+The Patina source includes the studio and the animated greeting. Keep the frame 1 pose, the DZ_* hierarchy, Shell_Gaze, and the embedded materials. Export from a fresh Blender process so web mesh reductions never modify the editable file.
 
-`RobotModel.tsx` maps gestures and page sections to the rig. `robot3D.ts` loads the model, samples its animation and adds the live pose, gaze, jets and chest display. When changing projects, keep `ProjectItems.tsx` aligned with Work and check the gestures in `projectReactions.ts`.
+```sh
+blender --factory-startup -b scripts/robot/DZ-01.blend --python-exit-code 1 -P scripts/robot/export_web.py
+```
+
+The active player in `src/arcade/player.js` blends the greeting with a standing pose, drives the eyelids and gaze, and animates the assembly, jump and spin. The arms extend along local +Y. `costumes.js` places each prop relative to a glove, then converts its position to torso space. Use `finish.js` for accessories only. The interactive fallback uses `vectorArt.js` and `vectorPlayer.js`.
 
 ## SVG blueprint and fallback
 
