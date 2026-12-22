@@ -1,0 +1,29 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Catedral de Guadalajara en 3D</title><meta name="robots" content="noindex">
+<style>
+:root{--paper:#002345;--light:#edf6ff;--dim:#b1cce6;--line:#ffffff2e;--lime:#fff170;--cyan:#6de8fc}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--light);font:16px/1.4 Inter,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+canvas{display:block;position:fixed;inset:0;touch-action:none;cursor:grab;outline-offset:-4px}canvas:active{cursor:grabbing}
+header{position:fixed;top:0;left:0;right:0;padding:max(20px,env(safe-area-inset-top)) 28px 60px;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;background:linear-gradient(#001a3473,transparent)}
+h1{font:700 clamp(24px,2.5vw,36px)/1.05 Space,sans-serif;letter-spacing:-.045em;margin:0;text-shadow:0 1px 10px #001a3499}h1 span{color:var(--lime)}
+#nota{margin:7px 0 0;color:#fff;text-shadow:0 1px 7px #001a34cc;font-size:15px;max-width:34ch;min-height:2.8em}
+button{font:600 15px/1 Space,sans-serif;color:var(--light);background:none;border:0;cursor:pointer;min-height:44px;touch-action:manipulation}
+#calidad{pointer-events:auto;background:#00234599;border:1px solid var(--line);border-radius:7px;padding:0 14px;white-space:nowrap}
+#calidad:hover{color:var(--lime);border-color:var(--lime)}
+nav{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;background:#002345d9;border:1px solid var(--line);border-radius:11px;padding:4px;max-width:calc(100vw - 24px)}
+nav button{padding:0 18px;border-radius:7px;white-space:nowrap;color:#dcebf9}nav button:hover{color:var(--lime)}nav button[aria-pressed=true]{background:var(--lime);color:#052440}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+#gesto{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);font-size:14px;color:#fff;background:#002345b3;border-radius:7px;padding:7px 13px;transition:opacity .5s;pointer-events:none;white-space:nowrap}#gesto.no{opacity:0}
+#gesto .t{display:none}@media(pointer:coarse),(max-width:680px){#gesto .t{display:inline}#gesto .r{display:none}}
+#carga{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;background:var(--paper);transition:opacity .7s;font:600 17px Space,sans-serif;text-align:center;padding:24px}#carga.no{opacity:0;pointer-events:none}
+#barra{width:220px;height:4px;background:#355778}#barra i{display:block;height:100%;width:100%;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+#credito{position:fixed;right:14px;bottom:8px;font-size:12px;color:#e6f1fb;text-shadow:0 1px 3px #001a34;margin:0}#credito a{color:inherit}
+@media(max-width:680px){header{padding-inline:18px}nav{width:calc(100vw - 20px);justify-content:space-between;bottom:max(34px,calc(env(safe-area-inset-bottom) + 22px))}nav button{padding:0 9px;font-size:14px;flex:1}#gesto{bottom:102px}#credito{left:0;right:0;text-align:center}#nota{font-size:14px}}
+/* dentro de la ventana del portafolio el titulo ya esta arriba */
+.dentro h1{display:none}.dentro header{padding-top:16px}.dentro #nota{margin:12px 0 0}.foto header,.foto nav,.foto #gesto,.foto #credito,.foto #carga{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<body><header><div><h1>Catedral de Guadalajara<span>.</span></h1><p id="nota" aria-live="polite"></p></div><button id="calidad" type="button"></button></header>
+<div id="gesto">Arrastra para girar · <span class="t">Pellizca</span><span class="r">Usa la rueda</span> para acercarte</div>
+<nav aria-label="Vistas"></nav><p id="credito">Mapa © <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
+<div id="carga" role="status"><span>Armando la Catedral</span><div id="barra"><i></i></div></div>
+<script src="app.js"></script></body></html>

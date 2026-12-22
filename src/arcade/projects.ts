@@ -14,7 +14,7 @@ export type Language = "es" | "en";
 // Editorial review dates, independent of builds and customer reporting periods.
 export const reviewed = {
   home: "2026-12-21",
-  experiments: "2026-12-21",
+  experiments: "2026-12-22",
   victoria: "2026-12-21",
   menudigitales: "2026-12-17",
   denticita: "2026-12-17",

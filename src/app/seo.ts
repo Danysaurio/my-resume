@@ -88,11 +88,11 @@ const experiments = {
   experiments: {
     es: [
       "Experimentación · Daniel Zavala",
-      "Prueba Victoria, Laguna de estrellas y el robot DZ-01. Explora cómo diseñé juegos e interacciones 3D con Three.js en el navegador.",
+      "Prueba Victoria y Laguna de estrellas, recorre la Catedral de Guadalajara y explora cómo diseñé juegos e interacciones 3D con Three.js en el navegador.",
     ],
     en: [
       "Experiments · Daniel Zavala",
-      "Play Victoria and Laguna de estrellas, interact with DZ-01 and see how I built 3D web experiences with Three.js.",
+      "Play Victoria and Laguna de estrellas, tour Guadalajara’s cathedral and see how I built 3D web experiences with Three.js.",
     ],
   },
   victoria: {

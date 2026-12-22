@@ -36,7 +36,7 @@ main.lab {
 .collection {
   display: flex;
   align-items: stretch;
-  gap: clamp(16px, 3.5vw, 64px);
+  gap: clamp(16px, 2.6vw, 48px);
 }
 .tile {
   position: relative;
@@ -100,6 +100,12 @@ main.lab {
 }
 .tile-2 img {
   transform: scale(1.2);
+}
+.tile-3 img {
+  transform: scale(1.12);
+}
+.tile-2 .tile-title {
+  white-space: nowrap;
 }
 .scribble {
   display: flex;
@@ -289,9 +295,16 @@ dialog::backdrop {
   z-index: 2;
   background: var(--paper);
 }
-#pond {
+#pond,
+#catedral-3d {
   width: min(1120px, 94vw);
   overflow: hidden;
+}
+#catedral-3d {
+  width: min(1500px, 94vw);
+}
+#catedral-3d .water {
+  height: min(82dvh, 900px);
 }
 .water {
   height: min(75dvh, 60vw);
@@ -433,7 +446,7 @@ dialog::backdrop {
   .collection {
     gap: 12px;
     display: grid;
-    grid-template-columns: 1fr 1.4fr 1fr;
+    grid-template-columns: 1fr 1.2fr 1fr 1fr;
   }
   .tile {
     flex-direction: column;
@@ -574,15 +587,18 @@ dialog::backdrop {
   }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  #pond {
+  #pond,
+  #catedral-3d {
     width: 98vw;
     max-width: 98vw;
     max-height: 98dvh;
   }
-  #pond .dialog-top {
+  #pond .dialog-top,
+  #catedral-3d .dialog-top {
     padding-block: 3px;
   }
-  .water {
+  .water,
+  #catedral-3d .water {
     height: calc(98dvh - 51px);
   }
 }

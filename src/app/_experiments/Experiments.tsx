@@ -9,6 +9,7 @@ import ExperimentRuntime from "./ExperimentRuntime";
 import "./lab.css";
 import {
   TbArrowRight,
+  TbCube3dSphere,
   TbDeviceGamepad2,
   TbChevronLeft,
   TbChevronRight,
@@ -69,6 +70,22 @@ export default function Experiments({ lang }: { lang: Language }) {
       ),
       stack: "Blender · Three.js · SVG",
       img: "/experiments/dz.webp",
+    },
+    {
+      id: "catedral",
+      name: t("Catedral", "Cathedral"),
+      kind: t("Recorrido 3D", "3D tour"),
+      category: t("Rendimiento web", "Web performance"),
+      headline: t(
+        "La Catedral de Guadalajara, en tu navegador",
+        "Guadalajara’s cathedral, in your browser",
+      ),
+      description: t(
+        "Reconstruí la Catedral y sus alrededores en Blender con ayuda de IA. Después reduje la escena de 11.5 millones de triángulos a menos de un millón para poder recorrerla en la web.",
+        "I rebuilt the cathedral and its surroundings in Blender with the help of AI. Then I cut the scene from 11.5 million triangles to under a million so you can explore it on the web.",
+      ),
+      stack: "Three.js · GLSL · Blender",
+      img: "/experiments/catedral-avatar.webp",
     },
   ];
   const robot = (
@@ -208,6 +225,21 @@ export default function Experiments({ lang }: { lang: Language }) {
                   {icon(TbArrowRight)}
                 </button>
               </div>
+            ) : i === 3 ? (
+              <div className="lab-actions">
+                <button
+                  type="button"
+                  className="button primary"
+                  data-start="catedral"
+                >
+                  {icon(TbCube3dSphere)}
+                  {t("Recorrer", "Explore")}
+                </button>
+                <button className="button" data-technical={i}>
+                  {t("Cómo lo hice", "How I built it")}
+                  {icon(TbArrowRight)}
+                </button>
+              </div>
             ) : (
               <div className="lab-actions">
                 <button className="button primary" id="change-role">
@@ -263,6 +295,27 @@ export default function Experiments({ lang }: { lang: Language }) {
                 )}
               />
             </button>
+          ) : i === 3 ? (
+            <button
+              className="display-art"
+              data-start="catedral"
+              aria-label={t(
+                "Recorrer la Catedral de Guadalajara en 3D",
+                "Explore Guadalajara’s cathedral in 3D",
+              )}
+            >
+              <Image
+                unoptimized
+                width="1440"
+                height="810"
+                src="/experiments/catedral.webp"
+                loading="lazy"
+                alt={t(
+                  "La Catedral de Guadalajara en 3D al atardecer, con sus dos torres de azulejo amarillo",
+                  "Guadalajara’s cathedral in 3D at sunset, with its two yellow-tiled towers",
+                )}
+              />
+            </button>
           ) : (
             robot
           )}
@@ -278,6 +331,20 @@ export default function Experiments({ lang }: { lang: Language }) {
           <button
             className="close"
             aria-label={t("Cerrar juego", "Close game")}
+          >
+            {icon(TbX)}
+          </button>
+        </div>
+        <div className="water"></div>
+      </dialog>
+      <dialog id="catedral-3d" aria-labelledby="catedral-title">
+        <div className="dialog-top">
+          <strong id="catedral-title">
+            {t("Catedral de Guadalajara", "Guadalajara Cathedral")}
+          </strong>
+          <button
+            className="close"
+            aria-label={t("Cerrar recorrido", "Close tour")}
           >
             {icon(TbX)}
           </button>
@@ -349,6 +416,37 @@ export default function Experiments({ lang }: { lang: Language }) {
           <button className="button primary close">
             {t("Probar el robot", "Try the robot")}
             {icon(TbArrowRight)}
+          </button>
+        </div>
+        <div className="notes-copy" data-note="3">
+          <h2>
+            {t("Catedral de Guadalajara", "Guadalajara Cathedral")}
+            <span>.</span>
+          </h2>
+          <h3>{t("El modelo", "The model")}</h3>
+          <p>
+            {t(
+              "Trabajé en Blender con Claude. Las calles y las huellas de los edificios cercanos salen de OpenStreetMap. La fachada la medimos sobre fotografías. Muchos edificios de alrededor son inventados.",
+              "I worked in Blender with Claude. Streets and nearby building footprints come from OpenStreetMap, and we measured the facade from photographs. Many of the surrounding buildings are made up.",
+            )}
+          </p>
+          <h3>{t("El peso", "The file size")}</h3>
+          <p>
+            {t(
+              "Las briznas de pasto ocupaban casi tres cuartas partes de los triángulos, así que las cambié por superficies planas. También redondeé las posiciones y dejé que el navegador calcule cómo se acomodan las texturas. Los modelos bajaron de 44 MB a 6 MB.",
+              "Blades of grass took up almost three quarters of the triangles, so I replaced them with flat surfaces. I also rounded vertex positions and let the browser work out how textures are placed. The models went from 44 MB to 6 MB.",
+            )}
+          </p>
+          <h3>{t("La luz", "The lighting")}</h3>
+          <p>
+            {t(
+              "Las sombras suaves de los rincones se calculan una vez en Blender y viajan guardadas en el modelo. La sombra del sol se dibuja solo al cargar. Si tu equipo va lento, la calidad baja sola.",
+              "Soft shadows in the corners are computed once in Blender and stored in the model. The sun’s shadow is only drawn on load. If your device struggles, the quality drops automatically.",
+            )}
+          </p>
+          <button className="button primary" data-start="catedral">
+            {icon(TbCube3dSphere)}
+            {t("Recorrer", "Explore")}
           </button>
         </div>
       </dialog>

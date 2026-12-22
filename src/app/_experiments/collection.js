@@ -155,8 +155,15 @@ addEventListener("hashchange", () => {
   if (location.hash !== "#arriba") select(readSelection(), false);
 });
 select(readSelection(), false);
-const notes = $("#notes"),
-  pond = $("#pond");
+const notes = $("#notes");
+const scenes = {
+  pond: { box: $("#pond"), title: "Laguna de estrellas", path: "laguna" },
+  catedral: {
+    box: $("#catedral-3d"),
+    title: en ? "Guadalajara Cathedral in 3D" : "Catedral de Guadalajara en 3D",
+    path: "catedral",
+  },
+};
 all("[data-technical]").forEach(
   (b) =>
     (b.onclick = () => {
@@ -186,20 +193,23 @@ all("[data-start]").forEach(
   (b) =>
     (b.onclick = () => {
       if (notes.open) notes.close();
+      const { box, title, path } = scenes[b.dataset.start];
       const frame = document.createElement("iframe");
-      frame.title = "Laguna de estrellas";
-      frame.src = en
-        ? "/experiments/laguna/en.html"
-        : "/experiments/laguna/es.html";
-      $(".water").replaceChildren(frame);
-      pond.showModal();
+      frame.title = title;
+      frame.src =
+        `/experiments/${path}/${en ? "en" : "es"}.html` +
+        (paused && path === "catedral" ? "?calma" : "");
+      box.querySelector(".water").replaceChildren(frame);
+      box.showModal();
       frame.onload = () => {
-        if (!pond.open) return;
+        if (!box.open) return;
         frame.contentWindow.addEventListener("keydown", (e) => {
-          if (e.key === "Escape") pond.close();
+          if (e.key === "Escape") box.close();
         });
         frame.focus();
       };
     }),
 );
-pond.onclose = () => $(".water").replaceChildren();
+Object.values(scenes).forEach(({ box }) => {
+  box.onclose = () => box.querySelector(".water").replaceChildren();
+});
