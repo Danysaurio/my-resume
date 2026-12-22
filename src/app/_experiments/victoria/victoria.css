@@ -1,0 +1,370 @@
+/* The stage, controls, typography and layout come from the portfolio. */
+.victoria .field .phone {
+  width: 53%;
+  height: auto;
+  aspect-ratio: 1;
+  top: 39%;
+  left: -15%;
+  rotate: 0deg;
+  background: none;
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+  z-index: 2;
+  filter: drop-shadow(0 10px 7px #00173166);
+}
+.sprite {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.victoria .sprite img {
+  width: 200%;
+  height: 200%;
+  max-width: none;
+  aspect-ratio: 1;
+  border-radius: 0;
+  translate: -50% 0;
+}
+.victoria .stage .field:not(.three-ready) :is(.tap, .robot-btn),
+.victoria .stage .field:not(.three-ready) ~ .pad {
+  visibility: hidden;
+}
+.victoria .field .pickup,
+.victoria .field .parcel {
+  display: none;
+}
+.victoria .stage .robot-btn {
+  pointer-events: auto;
+}
+.victoria .stage .pad button {
+  min-height: 44px;
+}
+.victoria .stage:not([data-level="0"]) .phone {
+  pointer-events: none;
+}
+.victoria h2 {
+  max-width: 19ch;
+}
+.victoria .chapter {
+  padding-top: clamp(44px, 6vw, 86px);
+}
+.victoria .chapter > h3 {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.1;
+}
+.victoria .chapter > h3:after {
+  content: ".";
+  color: var(--lime);
+}
+.victoria .chapter > p.lead {
+  margin-top: 16px;
+}
+.victoria .screen,
+.victoria .location,
+.victoria #viewer,
+.victoria .compare,
+.victoria .chapter,
+.victoria .explain {
+  width: 100%;
+  max-width: 600px;
+}
+.victoria .screen {
+  position: relative;
+}
+.victoria video,
+.victoria .location img,
+.victoria .touchscreen {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  background: #071828;
+  border: 3px solid #49698c;
+  border-radius: 12px;
+}
+.victoria .touchscreen {
+  aspect-ratio: 844/390;
+}
+#start {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  min-height: 46px;
+}
+.victoria .choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+.victoria #diseno .choices {
+  margin: 12px 0 14px;
+}
+.explain {
+  font-size: 17px;
+  min-height: 3.2em;
+}
+.victoria .location figcaption {
+  padding-top: 18px;
+}
+.victoria .location figcaption p {
+  margin-top: 10px;
+}
+.victoria .source {
+  font-size: 15px;
+  line-height: 1.58;
+}
+#workbench,
+.victoria .blueprint {
+  isolation: isolate;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #002040bf;
+  overflow: hidden;
+}
+#workbench {
+  height: clamp(330px, 44vh, 455px);
+}
+#workbench:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(88%, 37vh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 2px dashed #4c7999;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #064275, transparent);
+}
+#spin,
+.reference,
+#canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+#spin {
+  cursor: grab;
+}
+#spin.dragging {
+  cursor: grabbing;
+}
+#spin:focus-visible,
+.blueprint:focus-within {
+  outline: 3px solid var(--cyan);
+  outline-offset: -5px;
+}
+#canvas {
+  pointer-events: none;
+}
+.reference {
+  object-fit: contain;
+  padding: 24px;
+}
+.loaded:not([data-mode="art"]) .reference,
+.viewer:not(.loaded) :is(.demo-options, .gesture),
+.viewer[data-mode="art"] .gesture {
+  display: none;
+}
+.victoria .gesture {
+  position: absolute;
+  right: 5%;
+  top: 6%;
+  rotate: 7deg;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--lime);
+  font: 600 22px Caveat;
+  pointer-events: none;
+}
+.victoria .demo-options {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 14px;
+}
+.victoria .layers {
+  margin-bottom: 0;
+}
+.victoria #wave {
+  min-height: 44px;
+}
+.victoria #wave[aria-busy="true"] {
+  color: var(--lime);
+  border-color: var(--lime);
+}
+.blueprint {
+  --split: 46%;
+  width: 100%;
+  height: clamp(310px, 44vh, 465px);
+}
+.blueprint img,
+.blueprint canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: none;
+}
+.blueprint img {
+  padding: 22px;
+}
+#wireModel {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+  background: #051b34;
+}
+.bar {
+  position: absolute;
+  width: 2px;
+  background: var(--lime);
+  inset: 0 auto 0 var(--split);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bar:before {
+  content: "";
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+.bar .icon {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  color: var(--paper);
+  flex: none;
+}
+#split {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+#dragHint {
+  font: 600 23px Caveat;
+  color: var(--cyan);
+  text-align: center;
+  padding: 12px 0 0;
+}
+.victoria .compare,
+.victoria dl {
+  max-width: 565px;
+}
+.victoria .choices button:focus-visible {
+  outline-offset: 1px;
+}
+.victoria .actions a {
+  white-space: nowrap;
+}
+.victoria .stack li {
+  grid-template-columns: 22px 53px minmax(0, 1fr);
+}
+@media (max-width: 1000px) {
+  .victoria .field .phone {
+    width: 49%;
+    left: -11%;
+    top: 43%;
+  }
+  .victoria .gesture {
+    right: 3%;
+    top: 3%;
+    font-size: 18px;
+  }
+}
+@media (max-width: 780px) {
+  .victoria .field .phone {
+    width: 54%;
+    top: 39%;
+    left: -16%;
+  }
+  .victoria .stack li {
+    grid-template-columns: 18px 41px minmax(0, 1fr);
+  }
+  .victoria .explain {
+    font-size: 16px;
+  }
+  .victoria #workbench {
+    height: min(93vw, 370px);
+  }
+  .victoria .blueprint {
+    height: min(94vw, 390px);
+  }
+  .victoria .source {
+    font-size: 14px;
+  }
+  .victoria #diseno .choices,
+  .victoria .choices {
+    gap: 4px 14px;
+  }
+  .victoria .choices button {
+    font-size: 15px;
+  }
+  .victoria #wave {
+    display: inline-flex;
+    padding: 0 11px;
+    font-size: 14px;
+  }
+  .victoria #start {
+    font-size: 14px;
+    min-height: 44px;
+    padding: 0 12px;
+  }
+  .victoria .chapter,
+  .victoria .screen,
+  .victoria #viewer,
+  .victoria .compare,
+  .victoria .explain {
+    max-width: 100%;
+  }
+}
+@media (max-width: 395px) {
+  .victoria .stack li {
+    grid-template-columns: 17px 32px minmax(0, 1fr);
+  }
+  .victoria .stack,
+  .victoria .stack b {
+    font-size: 13px;
+  }
+  .victoria .gesture {
+    font-size: 17px;
+  }
+  .victoria .demo-options {
+    gap: 6px;
+  }
+  .victoria .layers {
+    gap: 8px;
+  }
+  .victoria .layers button {
+    font-size: 14px;
+  }
+  .victoria #wave {
+    padding-inline: 8px;
+    gap: 3px;
+  }
+  #dragHint {
+    font-size: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .victoria * {
+    transition: none !important;
+  }
+}

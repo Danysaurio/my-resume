@@ -1,9 +1,9 @@
-import { projectSlugs, reviewed } from "@/arcade/projects";
+import { experimentPages, projectSlugs, reviewed } from "@/arcade/projects";
 import type { MetadataRoute } from "next";
 import { languageUrls } from "./seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [undefined, ...projectSlugs].flatMap((slug) => {
+  return [undefined, ...projectSlugs, ...experimentPages].flatMap((slug) => {
     const languages = languageUrls(slug);
     return [languages.es, languages.en].map((url) => ({
       url,

@@ -8,6 +8,8 @@ import {
   pagePath,
   type Language,
   type ProjectSlug,
+  type PortfolioPage,
+  type ExperimentPage,
 } from "@/arcade/projects";
 import { siteOrigin } from "@/arcade/site.mjs";
 
@@ -77,28 +79,58 @@ const cases = {
   },
 } satisfies Record<ProjectSlug, Record<Language, [string, string]>>;
 
-export function languageUrls(slug?: ProjectSlug) {
+export function languageUrls(slug?: PortfolioPage) {
   const es = siteOrigin + pagePath("es", slug);
   return { es, en: siteOrigin + pagePath("en", slug), "x-default": es };
 }
 
-export function pageMetadata(lang: Language, slug?: ProjectSlug): Metadata {
+const experiments = {
+  experiments: {
+    es: [
+      "Experimentación · Daniel Zavala",
+      "Prueba Victoria, Laguna de estrellas y el robot DZ-01. Explora cómo diseñé juegos e interacciones 3D con Three.js en el navegador.",
+    ],
+    en: [
+      "Experiments · Daniel Zavala",
+      "Play Victoria and Laguna de estrellas, interact with DZ-01 and see how I built 3D web experiences with Three.js.",
+    ],
+  },
+  victoria: {
+    es: [
+      "Victoria · Videojuego 3D para web | Daniel Zavala",
+      "Cómo convertí un prototipo 2D en un juego con Three.js, adapté los controles a dos pulgares y reduje el modelo de Victoria de 49.9 MB a 1.5 MB.",
+    ],
+    en: [
+      "Victoria · 3D browser game | Daniel Zavala",
+      "How I took a 2D prototype into Three.js, designed two-thumb controls and reduced Victoria’s character model from 49.9 MB to 1.5 MB.",
+    ],
+  },
+} satisfies Record<ExperimentPage, Record<Language, [string, string]>>;
+
+export function pageMetadata(lang: Language, slug?: PortfolioPage): Metadata {
   const languages = languageUrls(slug);
   const url = languages[lang];
   const english = lang === "en";
-  const [subject, description] = slug ? cases[slug][lang] : home[lang];
-  const name = slug && names[projectSlugs.indexOf(slug)];
+  const experiment = slug === "experiments" || slug === "victoria";
+  const [subject, description] = !slug
+    ? home[lang]
+    : experiment
+      ? experiments[slug][lang]
+      : cases[slug][lang];
+  const name =
+    slug && !experiment ? names[projectSlugs.indexOf(slug)] : undefined;
   const title = name ? name + " · " + subject + " | Daniel Zavala" : subject;
   const image = slug
     ? {
         url: siteOrigin + "/work/" + slug + "/preview.png",
         width: 1200,
         height: 630,
-        alt:
-          name +
-          (english
-            ? ", a project by Daniel Zavala with DZ-01"
-            : ", proyecto de Daniel Zavala con el robot DZ-01"),
+        alt: experiment
+          ? title
+          : name +
+            (english
+              ? ", a project by Daniel Zavala with DZ-01"
+              : ", proyecto de Daniel Zavala con el robot DZ-01"),
       }
     : {
         url: siteOrigin + "/og-reference.png",
@@ -113,7 +145,7 @@ export function pageMetadata(lang: Language, slug?: ProjectSlug): Metadata {
     description,
     alternates: { canonical: url, languages },
     openGraph: {
-      ...(slug
+      ...(slug && slug !== "experiments"
         ? { type: "article" as const, modifiedTime: reviewed[slug] }
         : { type: "website" as const }),
       url,

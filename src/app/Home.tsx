@@ -1,3 +1,4 @@
+import Navigation from "./Navigation";
 import Image from "next/image";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -13,10 +14,7 @@ import {
   TbBrandYoutube,
   TbChevronsUp,
   TbCopy,
-  TbDownload,
   TbHandStop,
-  TbPlayerPauseFilled,
-  TbPlayerPlayFilled,
   TbRotateClockwise,
 } from "react-icons/tb";
 import RobotDial from "@/arcade/RobotDial";
@@ -32,7 +30,6 @@ import {
   projectSlugs,
   productUrl,
   names,
-  pdfs,
   photos,
   tech,
 } from "@/arcade/projects";
@@ -76,56 +73,10 @@ function jobRow(job: (typeof copy.es.jobs)[number]) {
 export default function Home({ lang }: { lang: Language }) {
   const t = copy[lang];
   const english = lang === "en";
-  const alternate = english ? "es" : "en";
   return (
     <div className="arcade">
       <JsonLd data={profileSchema(lang)} />
-      <header>
-        <nav>
-          <a className="logo" href="#home" aria-label="Daniel Zavala">
-            <Image
-              src="/head.svg"
-              alt=""
-              width={35}
-              height={36}
-              unoptimized
-              loading="eager"
-            />
-            <span>Daniel Zavala</span>
-          </a>
-          <div className="links">
-            <a href="#work">{t.work}</a>
-            <a href="#experience">{t.experience}</a>
-            <a href="#contact">{t.contact}</a>
-          </div>
-          <div className="controls">
-            <button
-              className="motion"
-              aria-label={english ? "Pause motion" : "Pausar animación"}
-              aria-pressed="false"
-            >
-              <TbPlayerPauseFilled className="icon pause" aria-hidden="true" />
-              <TbPlayerPlayFilled className="icon play" aria-hidden="true" />
-            </button>
-            <a
-              className="lang"
-              aria-label={t.lang}
-              href={pagePath(alternate)}
-              hrefLang={alternate}
-            >
-              {alternate.toUpperCase()}
-            </a>
-            <a
-              className="button small pdf"
-              download
-              href={pdfs[english ? 1 : 0]}
-            >
-              <span>{t.cv}</span>
-              <TbDownload className="icon" aria-hidden="true" />
-            </a>
-          </div>
-        </nav>
-      </header>
+      <Navigation lang={lang} />
       <main>
         <aside>
           <div className="stage">

@@ -72,3 +72,14 @@ export const roles = {
     metal: 0xb52c26,
   },
 } as const;
+
+// The game case uses the blue guide without a project costume.
+export const playerRole = {
+  title: ["Jugador", "Player"],
+  actions: [
+    ["Saltar", "Jump"],
+    ["Girar", "Spin"],
+    ["Saludar", "Wave"],
+  ],
+  color: "#fff170",
+} as const;

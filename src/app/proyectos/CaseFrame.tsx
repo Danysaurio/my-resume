@@ -9,7 +9,7 @@ import {
 } from "react-icons/tb";
 import Image from "next/image";
 import RobotDial from "@/arcade/RobotDial";
-import { roles } from "@/arcade/roles";
+import { roles, playerRole } from "@/arcade/roles";
 import {
   projectSlugs,
   productUrl,
@@ -18,6 +18,7 @@ import {
   pagePath,
   pdfs,
   type ProjectSlug,
+  type PortfolioPage,
 } from "@/arcade/projects";
 type Language = { english?: boolean };
 
@@ -186,12 +187,13 @@ export function RobotStage({
   phone: React.ReactNode;
   pickup: React.ReactNode;
   parcel: React.ReactNode;
-  project: ProjectSlug;
+  project: ProjectSlug | "victoria";
 }) {
-  const role = roles[project];
+  const game = project === "victoria";
+  const role = game ? playerRole : roles[project];
   return (
     <aside>
-      <div className="stage" data-project={project}>
+      <div className="stage" data-project={game ? undefined : project}>
         <div className="caption">
           <b>DZ–01</b>
           <span className="phase">{role.title[english ? 1 : 0]}</span>
@@ -249,7 +251,10 @@ export function RobotStage({
         </button>
         <div className="pad">
           {role.actions.map((label, i) => (
-            <button key={i} data-move={"role" + i}>
+            <button
+              key={i}
+              data-move={game ? ["jump", "spin", "wave"][i] : "role" + i}
+            >
               {label[english ? 1 : 0]}
             </button>
           ))}
@@ -293,7 +298,7 @@ export function Contact({ english }: Language) {
 export function CaseFooter({
   english,
   project,
-}: Language & { project?: ProjectSlug }) {
+}: Language & { project?: PortfolioPage }) {
   const date = reviewed[project ?? "home"];
   const label = new Intl.DateTimeFormat(english ? "en-US" : "es-MX", {
     day: "numeric",
@@ -323,7 +328,10 @@ export function CaseFooter({
             {label}
           </time>
         </span>
-        <a href="#home" aria-label={english ? "Back to top" : "Volver arriba"}>
+        <a
+          href={project === "experiments" ? "#arriba" : "#home"}
+          aria-label={english ? "Back to top" : "Volver arriba"}
+        >
           <TbArrowUp className="icon" aria-hidden="true" />
         </a>
       </div>

@@ -1,0 +1,201 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #23bfc9;
+  color: #103f51;
+  font:
+    700 17px ui-rounded,
+    "Avenir Next",
+    system-ui;
+  overflow: hidden;
+  user-select: none;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+header,
+aside,
+footer,
+button,
+section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header {
+  margin: clamp(14px, 3vw, 36px);
+  justify-content: space-between;
+}
+b {
+  font-size: clamp(20px, 3vw, 34px);
+  letter-spacing: -1.3px;
+  font-weight: 1000;
+  color: #fffdf0;
+  text-shadow:
+    0 3px #10697c,
+    0 5px 12px #00537470;
+}
+section,
+button,
+footer,
+article {
+  background: #fffff3;
+  border: 0;
+  border-radius: 32px;
+  box-shadow:
+    0 4px #07607755,
+    0 6px 22px #035c7329;
+  padding: 10px 19px;
+}
+button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  justify-content: center;
+}
+button:hover {
+  background: #fff0a7;
+}
+button:active {
+  transform: translateY(3px);
+}
+#reset {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+}
+section {
+  font-size: 20px;
+  height: 48px;
+}
+svg {
+  width: 25px;
+  height: 25px;
+}
+footer,
+article {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+footer {
+  bottom: 5%;
+  font-size: 15px;
+  transition: opacity 0.4s;
+  gap: 6px;
+}
+kbd {
+  border-radius: 7px;
+  background: #ddf2ed;
+  border-bottom: 3px solid #a3cec9;
+  padding: 3px 7px;
+  font: 900 17px system-ui;
+}
+article {
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 32px;
+  text-align: center;
+}
+h1 {
+  margin: 4px 0;
+  font-size: 30px;
+}
+article button {
+  margin: 22px auto 0;
+  background: #ffd548;
+}
+article svg {
+  width: 64px;
+  height: 64px;
+}
+@media (max-width: 580px) {
+  header {
+    flex-wrap: wrap;
+  }
+  aside {
+    gap: 5px;
+  }
+  section {
+    padding: 6px 10px;
+    font-size: 16px;
+  }
+  footer {
+    font-size: 13px;
+    padding: 9px;
+  }
+  b {
+    max-width: 125px;
+    line-height: 1.05;
+  }
+}
+canvas {
+  z-index: 0;
+}
+header,
+footer,
+article {
+  z-index: 2;
+}
+header {
+  position: relative;
+  pointer-events: none;
+}
+button {
+  pointer-events: auto;
+}
+footer {
+  pointer-events: none;
+}
+.finger {
+  display: none;
+}
+@media (pointer: coarse) {
+  footer .keys,
+  footer kbd {
+    display: none;
+  }
+  .finger {
+    display: inline;
+  }
+}
+@media (max-width: 360px) {
+  header {
+    gap: 3px;
+    margin: 10px;
+  }
+  section {
+    padding: 6px;
+    font-size: 14px;
+  }
+  #reset,
+  section {
+    height: 38px;
+  }
+  #reset {
+    width: 38px;
+  }
+  article {
+    white-space: normal;
+    width: 92vw;
+  }
+}
+.fallback {
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(#00234599, #002345aa),
+    url(/experiments/estanque.webp) center/cover;
+}
+.fallback p {
+  width: min(32ch, 88vw);
+  color: white;
+  font: 700 clamp(17px, 3.4vw, 28px)/1.35 system-ui;
+  text-align: center;
+}

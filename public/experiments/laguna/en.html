@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><meta name="robots" content="noindex" /><title>Laguna de estrellas</title>
+  <link rel="stylesheet" href="./game.css" />
+  <body>
+    <header>
+      <b>Laguna de estrellas</b>
+      <aside>
+        <section>
+          <svg viewBox="0 0 32 32">
+            <path
+              fill="#ffd539"
+              stroke="#efa11c"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M16 2 20.5 11 30 12.5 23 19.5 24.7 29 16 24.5 7.3 29 9 19.5 2 12.5 11.5 11Z"
+            /></svg
+          ><span id="score" aria-live="polite">0 / 5</span>
+        </section>
+        <button id="reset" title="Reset (R)" aria-label="Reset">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" />
+          </svg>
+        </button>
+      </aside>
+    </header>
+    <footer>
+      <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> &nbsp;<span class="keys"
+        >Swim to the stars</span
+      ><span class="finger">Touch the water to swim</span>
+    </footer>
+    <article hidden>
+      <h1>You did it!</h1>
+      You collected all 5 stars.<button>Play again</button>
+    </article>
+    <template id="fallback"
+      ><div class="fallback">
+        <p>You need a browser with WebGL 2 to play.</p>
+      </div></template
+    >
+    <script>
+      if (document.createElement("canvas").getContext("webgl2")) {
+        const game = document.createElement("script");
+        game.src = "./game.js";
+        document.body.append(game);
+      } else {
+        document.body.replaceChildren(
+          document.getElementById("fallback").content,
+        );
+      }
+    </script>
+  </body>
+</html>

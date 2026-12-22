@@ -489,7 +489,7 @@ function track(fromScroll = false) {
     pose = "";
     afterBuild = "";
     gestureEnd = 0;
-    all(".links a").forEach((el, i) => {
+    all('.links a[href^="#"]').forEach((el, i) => {
       if (i + 1 === mode) el.setAttribute("aria-current", "location");
       else el.removeAttribute("aria-current");
     });

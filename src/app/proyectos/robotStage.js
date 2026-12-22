@@ -1,5 +1,5 @@
 import { mobileStage } from "@/arcade/mobileStage";
-import { roles, roleDurations } from "@/arcade/roles";
+import { roles, roleDurations, playerRole } from "@/arcade/roles";
 import { rememberProject, motionPaused, rememberPause } from "@/arcade/session";
 // The arcade loads each project as its own document with one WebGL scene.
 export function startStage({ getScene, demoId = "pedido" }) {
@@ -15,11 +15,12 @@ export function startStage({ getScene, demoId = "pedido" }) {
     section = 0,
     scene;
   const t = (es, eng) => (document.documentElement.lang === "en" ? eng : es);
-  const role = roles[stage.dataset.project];
-  rememberProject(stage.dataset.project);
+  const project = stage.dataset.project;
+  const role = project ? roles[project] : playerRole;
+  if (project) rememberProject(project);
   addEventListener("pageshow", (event) => {
     if (event.persisted) {
-      rememberProject(stage.dataset.project);
+      if (project) rememberProject(project);
       paused = motionPaused(reduce.matches);
       settings();
     }
@@ -70,7 +71,7 @@ export function startStage({ getScene, demoId = "pedido" }) {
   }
   function act(kind) {
     if (paused) return;
-    if (!kind.startsWith("role")) {
+    if (project && !kind.startsWith("role")) {
       const idx =
         section === 1
           ? role.demo[getScene().step]
@@ -91,11 +92,13 @@ export function startStage({ getScene, demoId = "pedido" }) {
     target = 1;
     pose = kind;
     started = performance.now();
-    duration = roleDurations[Number(kind.at(-1))];
-    if (kind === "role2" && section === 2) burst();
+    duration = project
+      ? roleDurations[Number(kind.at(-1))]
+      : ({ jump: 1100, spin: 1450, wave: 1850 }[kind] ?? 1400);
+    if ((kind === "role2" && section === 2) || kind === "jump") burst();
   }
-  const moves = ["role0", "role1", "role2"];
   const buttons = all(".pad button");
+  const moves = buttons.map((button) => button.dataset.move);
   function moveName(i) {
     return t(...role.actions[i]);
   }
@@ -122,7 +125,7 @@ export function startStage({ getScene, demoId = "pedido" }) {
       hud();
       return;
     }
-    if (section === 1 && getScene().step !== 3) {
+    if (project && section === 1 && getScene().step !== 3) {
       $("#order").scrollIntoView({ block: "center" });
       $(
         "#order button[aria-pressed=true],.next:not(:disabled),.count button:not(:disabled)",
@@ -150,7 +153,7 @@ export function startStage({ getScene, demoId = "pedido" }) {
       t(...role.title),
       demo,
       impact,
-      $(".choices [aria-pressed=true]")?.textContent,
+      scene.design ?? $(".choices [aria-pressed=true]")?.textContent,
       t("¡Misión cumplida!", "Mission clear!"),
     ];
     $(".phase").textContent = phases[section];
@@ -162,7 +165,7 @@ export function startStage({ getScene, demoId = "pedido" }) {
           : t("Armar robot", "Build robot"),
       scene.action,
       t("Contacto", "Contact"),
-      t("Probar la demo", "Try the demo"),
+      scene.demoAction ?? t("Probar la demo", "Try the demo"),
       t("Volver arriba", "Back to top"),
     ][section];
     stage.dataset.level = section;
@@ -256,7 +259,9 @@ export function startStage({ getScene, demoId = "pedido" }) {
     if (level !== section) {
       section = level;
       $(".lang").hash = section ? levels[section] : "";
-      act(["wave", "scan", "power", "code", "wave"][section]);
+      act(
+        ["wave", project ? "scan" : "spin", "power", "code", "wave"][section],
+      );
       hud();
     } else if (paused || !section) hud();
   }
@@ -318,7 +323,7 @@ export function startStage({ getScene, demoId = "pedido" }) {
     if (!scrollY && !paused) {
       progress = 0;
       target = 1;
-      pose = "role0";
+      pose = project ? "role0" : "wave";
       started = performance.now();
       duration = 2100;
     }

@@ -6,23 +6,32 @@ export const projectSlugs = [
   "ingen",
 ] as const;
 export type ProjectSlug = (typeof projectSlugs)[number];
+export const experimentPages = ["experiments", "victoria"] as const;
+export type ExperimentPage = (typeof experimentPages)[number];
+export type PortfolioPage = ProjectSlug | ExperimentPage;
 export type Language = "es" | "en";
 
 // Editorial review dates, independent of builds and customer reporting periods.
 export const reviewed = {
-  home: "2026-12-17",
+  home: "2026-12-21",
+  experiments: "2026-12-21",
+  victoria: "2026-12-21",
   menudigitales: "2026-12-17",
   denticita: "2026-12-17",
   merkurio: "2026-12-17",
   vicoria: "2026-12-17",
   ingen: "2026-12-17",
-} satisfies Record<ProjectSlug | "home", string>;
+} satisfies Record<PortfolioPage | "home", string>;
 
 export const ingenArticle =
   "https://www.ingen.mx/blog/sitio-web-exportador-idioma-cliente";
 
-export function pagePath(lang: Language, slug?: ProjectSlug) {
+export function pagePath(lang: Language, slug?: PortfolioPage) {
   if (!slug) return lang === "en" ? "/en" : "/";
+  if (slug === "experiments" || slug === "victoria") {
+    const collection = lang === "en" ? "/en/experiments" : "/experimentacion";
+    return slug === "victoria" ? collection + "/victoria" : collection;
+  }
   return (lang === "en" ? "/en/projects/" : "/proyectos/") + slug;
 }
 
