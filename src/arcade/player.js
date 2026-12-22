@@ -8,7 +8,7 @@ const rad = T.MathUtils.degToRad,
   lerp = T.MathUtils.lerp;
 const clamp01 = (t) => Math.max(0, Math.min(1, t));
 const step = (t, a, b) => T.MathUtils.smoothstep(t, a, b);
-export async function createPlayer(field, c, context) {
+export async function createPlayer(field, c, context, onProgress) {
   const renderer = new T.WebGLRenderer({
     canvas: c,
     context,
@@ -25,7 +25,7 @@ export async function createPlayer(field, c, context) {
   camera.lookAt(0, 2.12, 0);
   const projectId = field.closest("[data-project]")?.dataset.project;
   const [{ scene: model, animations }, atlas] = await Promise.all([
-    new GLTFLoader().loadAsync("/robot/DZ-01.glb?v=patina"),
+    new GLTFLoader().loadAsync("/robot/DZ-01.glb?v=patina", onProgress),
     loadSurface(),
   ]);
   // Keep shader setup out of the WebGL initialization task.

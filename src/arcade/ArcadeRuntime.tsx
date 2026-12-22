@@ -5,7 +5,7 @@ import { useEffect } from "react";
 
 export default function Arcade() {
   useEffect(() => {
-    // Bind the controls and SVG first. Load WebGL independently of the initial page.
+    // Bind controls before the renderer announces its first frame.
     void import("./arcade.js").then(loadPlayer);
   }, []);
 

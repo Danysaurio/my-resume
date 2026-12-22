@@ -867,11 +867,9 @@ addEventListener("dzready", () => {
   measure();
   if (!paused && mode === 1 && !roleMoves.includes(pose)) introduceProject();
   if (!paused && !mode && scrollY < 12) {
-    progress = 0;
+    progress = target = 1;
     manual = true;
-    target = 1;
-    afterBuild = "wave";
-    wake();
+    play("wave");
   }
   render(performance.now());
 });

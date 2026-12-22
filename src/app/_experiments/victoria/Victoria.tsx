@@ -1,3 +1,4 @@
+import RobotBoot from "@/arcade/RobotBoot";
 import Image from "next/image";
 import type { IconType } from "react-icons";
 import type { Language } from "@/arcade/projects";
@@ -44,6 +45,7 @@ export default function Victoria({ lang }: { lang: Language }) {
   );
   return (
     <div className="arcade menu-case portfolio-case victoria">
+      <RobotBoot lang={lang} />
       <Navigation lang={lang} page="victoria" />
       <main>
         <RobotStage

@@ -1,3 +1,4 @@
+import RobotBoot from "@/arcade/RobotBoot";
 import Navigation from "./Navigation";
 import Image from "next/image";
 import { readFileSync } from "node:fs";
@@ -75,6 +76,7 @@ export default function Home({ lang }: { lang: Language }) {
   const english = lang === "en";
   return (
     <div className="arcade">
+      <RobotBoot lang={lang} />
       <JsonLd data={profileSchema(lang)} />
       <Navigation lang={lang} />
       <main>

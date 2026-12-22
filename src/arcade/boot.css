@@ -1,0 +1,164 @@
+html:has(#dzboot[open]),
+html:has(#dzboot[open]) body {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  scroll-behavior: auto;
+}
+#dzboot:not([open]) {
+  display: none;
+}
+#dzboot::backdrop {
+  background: transparent;
+}
+#dzboot[open] {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  outline: none;
+  color: #eff8ff;
+  background:
+    radial-gradient(ellipse at 50% 45%, #07497b77, transparent 53%),
+    linear-gradient(#85ceff0c 1px, transparent 1px) center/40px 40px,
+    linear-gradient(90deg, #85ceff0c 1px, transparent 1px) center/40px 40px,
+    #002345;
+  font:
+    700 16px Space,
+    Arial,
+    sans-serif;
+  transition: opacity 0.23s ease-out;
+}
+#dzboot.done {
+  opacity: 0;
+}
+#dzboot > div {
+  width: min(320px, 78vw);
+  text-align: center;
+  transition: transform 0.23s ease-in;
+}
+#dzboot.done > div {
+  transform: translateY(-12px);
+}
+#dzboot svg {
+  display: block;
+  width: min(240px, 51svh, 64vw);
+  margin: 0 auto 16px;
+  overflow: visible;
+}
+#dzboot b {
+  display: block;
+  font:
+    700 clamp(28px, 6vw, 36px)/1.1 Space,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.055em;
+}
+#dzboot b span {
+  color: #fff170;
+}
+#dzboot .rail {
+  background: #001930;
+  border: 1px solid #487fa3;
+  padding: 5px;
+  margin: 23px 0 11px;
+  transform: skew(-10deg);
+  border-radius: 3px;
+}
+#dzboot .rail div {
+  background: #184363;
+  mask: repeating-linear-gradient(90deg, black 0 4%, transparent 4% 5%);
+}
+#dzboot i {
+  display: block;
+  background: #fff170;
+  height: 14px;
+  transform: scaleX(0.05);
+  transform-origin: left;
+  transition: transform 0.16s ease-out;
+}
+#dzboot .boot-status {
+  background: #011d38;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font:
+    600 14px Inter,
+    Arial,
+    sans-serif;
+  color: #bbd3e9;
+}
+#dzboot output {
+  font:
+    700 14px Space,
+    Arial,
+    sans-serif;
+  letter-spacing: 1px;
+  color: #68efff;
+}
+#dzboot .fly {
+  animation: dzfly 2.6s ease-in-out infinite;
+  transform-origin: 120px 120px;
+}
+#dzboot .iris {
+  animation: dzlook 3.4s ease-in-out infinite;
+}
+#dzboot .eye {
+  animation: dzblink 3s infinite;
+  transform-origin: 120px 122px;
+}
+#dzboot .loop {
+  animation: dzloop 6s infinite linear;
+  transform-origin: 120px 120px;
+}
+@keyframes dzloop {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes dzfly {
+  50% {
+    transform: translateY(-8px) rotate(-4deg);
+  }
+}
+@keyframes dzlook {
+  0%,
+  20%,
+  100% {
+    transform: translate(-7px, 0);
+  }
+  35%,
+  61% {
+    transform: translate(8px, -2px);
+  }
+  70%,
+  87% {
+    transform: translate(1px, 7px);
+  }
+}
+@keyframes dzblink {
+  0%,
+  67%,
+  74%,
+  100% {
+    transform: scaleY(1);
+  }
+  70% {
+    transform: scaleY(0.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #dzboot,
+  #dzboot * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

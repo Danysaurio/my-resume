@@ -1,5 +1,8 @@
+import { bootScreen } from "./boot";
+
 // Each document has one stage. Keep its interaction state when switching renderers.
 export async function startRobot(field) {
+  const boot = bootScreen();
   const button = field.querySelector(".robot-btn");
   const canvas = document.createElement("canvas");
   canvas.id = "dz-view";
@@ -29,6 +32,14 @@ export async function startRobot(field) {
           ? "Tap me!"
           : "¡Tócame!";
     window.dzRender = player.draw;
+    if (boot?.active()) {
+      boot.assembling();
+      window.dzRender = (state) => {
+        player.draw(state);
+        window.dzRender = player.draw;
+        void boot.finish();
+      };
+    }
     window.dispatchEvent(new Event(first ? "dzready" : "dzavailability"));
   }
 
@@ -78,6 +89,8 @@ export async function startRobot(field) {
   });
   button.addEventListener("dblclick", () => current?.rotate(null));
 
+  let fallback;
+  boot?.loading();
   try {
     // Reuse the actual context so unsupported browsers skip Three.js and the GLB.
     const context = canvas.getContext("webgl2", {
@@ -86,8 +99,15 @@ export async function startRobot(field) {
       powerPreference: "low-power",
     });
     if (!context) return showVector();
+    if (boot) {
+      fallback = setTimeout(() => {
+        if (!current) void showVector().catch((error) => console.warn("DZ SVG:", error));
+      }, 8000);
+    }
     const { createPlayer } = await import("./player.js");
-    const player = await createPlayer(field, canvas, context);
+    const player = await createPlayer(field, canvas, context, boot?.loading);
+    // A late 3D model supersedes any pending fallback import.
+    generation++;
     canvas.addEventListener("webglcontextlost", (event) => {
       event.preventDefault();
       void showVector().catch((error) => console.warn("DZ SVG:", error));
@@ -101,5 +121,7 @@ export async function startRobot(field) {
   } catch (error) {
     console.warn("DZ 3D:", error);
     await showVector();
+  } finally {
+    clearTimeout(fallback);
   }
 }

@@ -321,8 +321,7 @@ export function startStage({ getScene, demoId = "pedido" }) {
   addEventListener("dzavailability", hud);
   addEventListener("dzready", () => {
     if (!scrollY && !paused) {
-      progress = 0;
-      target = 1;
+      progress = target = 1;
       pose = project ? "role0" : "wave";
       started = performance.now();
       duration = 2100;

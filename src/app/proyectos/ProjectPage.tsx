@@ -1,3 +1,4 @@
+import RobotBoot from "@/arcade/RobotBoot";
 import { notFound } from "next/navigation";
 import {
   projectSlugs,
@@ -33,6 +34,7 @@ export function ProjectPage({
 }) {
   return (
     <>
+      <RobotBoot lang={lang} />
       <JsonLd data={articleSchema(lang, slug)} />
       {slug === "menudigitales" ? (
         <MenuDigitales english={lang === "en"} />

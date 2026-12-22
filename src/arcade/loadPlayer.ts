@@ -1,5 +1,4 @@
-// Show the introduction and SVG before allocating a WebGL scene.
-// Start sooner if the visitor already wants to interact with the robot.
+import { bootScreen } from "./boot";
 export function loadPlayer() {
   const field = document.querySelector(".field");
   let started = false;
@@ -12,6 +11,12 @@ export function loadPlayer() {
     void import("./robotRuntime.js")
       .then(({ startRobot }) => startRobot(field))
       .catch((error) => console.warn("DZ:", error));
+  }
+  // The standalone robot pages are modal until the first frame.
+  // The optional experiment in the gallery still loads on demand.
+  if (bootScreen()) {
+    start();
+    return;
   }
   field?.addEventListener("pointerdown", start);
   field?.addEventListener("focusin", start);
