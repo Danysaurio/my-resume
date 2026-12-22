@@ -5,13 +5,19 @@ const nextConfig = {
   devIndicators: false,
   experimental: { inlineCss: true },
   async headers() {
-    return ["/victoria", "/victoria.html"].map((source) => ({
-      source,
-      headers: [{ key: "X-Robots-Tag", value: "noindex" }],
-    }));
+    return ["/victoria", "/victoria.html", "/catedral", "/en/catedral"].map(
+      (source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      }),
+    );
   },
   async rewrites() {
-    return [{ source: "/victoria", destination: "/victoria.html" }];
+    return [
+      { source: "/victoria", destination: "/victoria.html" },
+      { source: "/catedral", destination: "/experiments/catedral/es.html" },
+      { source: "/en/catedral", destination: "/experiments/catedral/en.html" },
+    ];
   },
   async redirects() {
     return [

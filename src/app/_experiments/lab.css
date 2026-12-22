@@ -295,16 +295,9 @@ dialog::backdrop {
   z-index: 2;
   background: var(--paper);
 }
-#pond,
-#catedral-3d {
+#pond {
   width: min(1120px, 94vw);
   overflow: hidden;
-}
-#catedral-3d {
-  width: min(1500px, 94vw);
-}
-#catedral-3d .water {
-  height: min(82dvh, 900px);
 }
 .water {
   height: min(75dvh, 60vw);
@@ -587,18 +580,15 @@ dialog::backdrop {
   }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  #pond,
-  #catedral-3d {
+  #pond {
     width: 98vw;
     max-width: 98vw;
     max-height: 98dvh;
   }
-  #pond .dialog-top,
-  #catedral-3d .dialog-top {
+  #pond .dialog-top {
     padding-block: 3px;
   }
-  .water,
-  #catedral-3d .water {
+  .water {
     height: calc(98dvh - 51px);
   }
 }

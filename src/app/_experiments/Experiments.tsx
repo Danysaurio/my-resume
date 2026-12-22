@@ -24,6 +24,7 @@ export default function Experiments({ lang }: { lang: Language }) {
   const t = (es: string, eng: string) => (en ? eng : es);
   const title = copy[lang].experiments;
   const victor = pagePath(lang, "victoria");
+  const cathedral = en ? "/en/catedral" : "/catedral";
   const text = t(
     "Juegos y prototipos que creé para explorar nuevas formas de interactuar en la web.",
     "Games and prototypes I built to explore how people interact with the web.",
@@ -227,14 +228,10 @@ export default function Experiments({ lang }: { lang: Language }) {
               </div>
             ) : i === 3 ? (
               <div className="lab-actions">
-                <button
-                  type="button"
-                  className="button primary"
-                  data-start="catedral"
-                >
+                <a className="button primary" href={cathedral}>
                   {icon(TbCube3dSphere)}
                   {t("Recorrer", "Explore")}
-                </button>
+                </a>
                 <button className="button" data-technical={i}>
                   {t("Cómo lo hice", "How I built it")}
                   {icon(TbArrowRight)}
@@ -296,9 +293,9 @@ export default function Experiments({ lang }: { lang: Language }) {
               />
             </button>
           ) : i === 3 ? (
-            <button
+            <a
               className="display-art"
-              data-start="catedral"
+              href={cathedral}
               aria-label={t(
                 "Recorrer la Catedral de Guadalajara en 3D",
                 "Explore Guadalajara’s cathedral in 3D",
@@ -315,7 +312,7 @@ export default function Experiments({ lang }: { lang: Language }) {
                   "Guadalajara’s cathedral in 3D at sunset, with its two yellow-tiled towers",
                 )}
               />
-            </button>
+            </a>
           ) : (
             robot
           )}
@@ -331,20 +328,6 @@ export default function Experiments({ lang }: { lang: Language }) {
           <button
             className="close"
             aria-label={t("Cerrar juego", "Close game")}
-          >
-            {icon(TbX)}
-          </button>
-        </div>
-        <div className="water"></div>
-      </dialog>
-      <dialog id="catedral-3d" aria-labelledby="catedral-title">
-        <div className="dialog-top">
-          <strong id="catedral-title">
-            {t("Catedral de Guadalajara", "Guadalajara Cathedral")}
-          </strong>
-          <button
-            className="close"
-            aria-label={t("Cerrar recorrido", "Close tour")}
           >
             {icon(TbX)}
           </button>
@@ -444,10 +427,10 @@ export default function Experiments({ lang }: { lang: Language }) {
               "Soft shadows in the corners are computed once in Blender and stored in the model. The sun’s shadow is only drawn on load. If your device struggles, the quality drops automatically.",
             )}
           </p>
-          <button className="button primary" data-start="catedral">
+          <a className="button primary" href={cathedral}>
             {icon(TbCube3dSphere)}
             {t("Recorrer", "Explore")}
-          </button>
+          </a>
         </div>
       </dialog>
     </>

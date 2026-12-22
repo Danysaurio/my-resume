@@ -1,10 +1,11 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Catedral de Guadalajara en 3D</title><meta name="robots" content="noindex">
+<!doctype html><html lang="es"><meta charset="utf-8"><base href="/experiments/catedral/"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Catedral de Guadalajara en 3D</title><meta name="robots" content="noindex"><meta name="description" content="Recorre la Catedral y sus plazas desde tu navegador."><meta name="theme-color" content="#002345"><link rel="icon" href="/experiments/catedral-avatar.webp"><meta property="og:type" content="website"><meta property="og:title" content="Catedral de Guadalajara en 3D"><meta property="og:description" content="Recorre la Catedral y sus plazas desde tu navegador."><meta property="og:url" content="https://www.danizavala.com/catedral"><meta property="og:image" content="https://www.danizavala.com/experiments/catedral/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--paper:#002345;--light:#edf6ff;--dim:#b1cce6;--line:#ffffff2e;--lime:#fff170;--cyan:#6de8fc}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--light);font:16px/1.4 Inter,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
 canvas{display:block;position:fixed;inset:0;touch-action:none;cursor:grab;outline-offset:-4px}canvas:active{cursor:grabbing}
 header{position:fixed;top:0;left:0;right:0;padding:max(20px,env(safe-area-inset-top)) 28px 60px;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;background:linear-gradient(#001a3473,transparent)}
 h1{font:700 clamp(24px,2.5vw,36px)/1.05 Space,sans-serif;letter-spacing:-.045em;margin:0;text-shadow:0 1px 10px #001a3499}h1 span{color:var(--lime)}
+.volver{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;margin:-12px 0 0;color:#fff;font:600 15px/1 Space,sans-serif;text-decoration:none;text-shadow:0 1px 7px #001a34cc}.volver:hover{color:var(--lime)}
 #nota{margin:7px 0 0;color:#fff;text-shadow:0 1px 7px #001a34cc;font-size:15px;max-width:34ch;min-height:2.8em}
 button{font:600 15px/1 Space,sans-serif;color:var(--light);background:none;border:0;cursor:pointer;min-height:44px;touch-action:manipulation}
 #calidad{pointer-events:auto;background:#00234599;border:1px solid var(--line);border-radius:7px;padding:0 14px;white-space:nowrap}
@@ -19,10 +20,10 @@ nav button{padding:0 18px;border-radius:7px;white-space:nowrap;color:#dcebf9}nav
 #credito{position:fixed;right:14px;bottom:8px;font-size:12px;color:#e6f1fb;text-shadow:0 1px 3px #001a34;margin:0}#credito a{color:inherit}
 @media(max-width:680px){header{padding-inline:18px}nav{width:calc(100vw - 20px);justify-content:space-between;bottom:max(34px,calc(env(safe-area-inset-bottom) + 22px))}nav button{padding:0 9px;font-size:14px;flex:1}#gesto{bottom:102px}#credito{left:0;right:0;text-align:center}#nota{font-size:14px}}
 /* dentro de la ventana del portafolio el titulo ya esta arriba */
-.dentro h1{display:none}.dentro header{padding-top:16px}.dentro #nota{margin:12px 0 0}.foto header,.foto nav,.foto #gesto,.foto #credito,.foto #carga{display:none}
+.dentro h1,.dentro .volver{display:none}.dentro header{padding-top:16px}.dentro #nota{margin:12px 0 0}.foto header,.foto nav,.foto #gesto,.foto #credito,.foto #carga{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<body><header><div><h1>Catedral de Guadalajara<span>.</span></h1><p id="nota" aria-live="polite"></p></div><button id="calidad" type="button"></button></header>
+<body><header><div><a class="volver" href="/experimentacion#catedral">← Volver al portafolio</a><h1>Catedral de Guadalajara<span>.</span></h1><p id="nota" aria-live="polite"></p></div><button id="calidad" type="button"></button></header>
 <div id="gesto">Arrastra para girar · <span class="t">Pellizca</span><span class="r">Usa la rueda</span> para acercarte</div>
 <nav aria-label="Vistas"></nav><p id="credito">Mapa © <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
 <div id="carga" role="status"><span>Armando la Catedral</span><div id="barra"><i></i></div></div>
