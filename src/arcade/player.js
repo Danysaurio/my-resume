@@ -331,16 +331,43 @@ export async function createPlayer(field, c, context) {
             (0.16 + 0.2 * sway + party * 0.75 + type * 0.66),
         );
       }
-      const grip = costume
-        ? 1.22
-        : (1 - salute) * (0.14 + 0.12 * sway + 0.65 * air + 0.35 * type);
-      for (const finger of ["Thumb", "Index", "Middle", "Little"]) {
+      // Close the fingers towards the palm, then lay the thumb over the knuckles.
+      const open = suffix === "L" ? salute : 0;
+      const effort = Math.max(air, turn, thrust, raise);
+      const relax = 1 - open;
+      if (!costume) {
+        f.rotateX(relax * (0.1 + sign * 0.035 + 0.024 * sway));
+        hand.rotateX(-relax * (0.08 + sign * 0.032));
+        hand.rotateY(sign * relax * (0.68 - 0.16 * sway - 0.23 * effort));
+        hand.rotateZ(sign * relax * (0.045 + 0.06 * effort));
+      }
+      const tool = projectId ?? s.project;
+      const cradle =
+        costume &&
+        (((tool === "ingen" || tool === "vicoria") && sign > 0) ||
+          (tool === "denticita" && sign < 0));
+      const curl = costume
+        ? cradle
+          ? 0.64
+          : 0.86
+        : 0.94 + 0.06 * effort + sign * 0.014 * sway;
+      for (const [i, finger] of ["Index", "Middle", "Little"].entries()) {
         const key = "Hand" + suffix + finger;
-        const curl = grip * (finger === "Thumb" ? 0.45 : 1);
-        if (sign < 0) joints[key].rotateZ(-home[key].z * grip);
-        else joints[key].rotateX(0.38 * (1 - salute));
-        joints[key].rotateX(curl * 0.62);
-        joints[key + "Tip"].rotateX(curl * 0.94);
+        const flex = curl + (i - 1) * 0.045;
+        joints[key].rotation.set(1.36 * flex, 0, (i - 1) * 0.028, "ZXY");
+        joints[key + "Tip"].rotation.set(1.48 * flex, 0, 0);
+        if (open) {
+          joints[key].quaternion.slerp(home[key], open);
+          joints[key + "Tip"].quaternion.slerp(home[key + "Tip"], open);
+        }
+      }
+      const thumb = "Hand" + suffix + "Thumb";
+      joints[thumb].position.z = lerp(0.075, rest[thumb].z, open);
+      joints[thumb].rotation.set(1.12, 0, -0.37, "ZXY");
+      joints[thumb + "Tip"].rotation.set(-0.46, 0, 0.99, "ZXY");
+      if (open) {
+        joints[thumb].quaternion.slerp(home[thumb], open);
+        joints[thumb + "Tip"].quaternion.slerp(home[thumb + "Tip"], open);
       }
       joints["Leg" + suffix].rotateX(air * sign * 0.52);
       joints["Foot" + suffix].rotateX(-air * sign * 0.32);
