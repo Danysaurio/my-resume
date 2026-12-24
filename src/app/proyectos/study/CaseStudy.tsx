@@ -368,7 +368,7 @@ export default function CaseStudy({
               <TbArrowDown className="icon" aria-hidden />
             </a>
           </section>
-          <Contact english={english} />
+          <Contact english={english} project={slug} />
         </article>
       </main>
       <CaseFooter english={english} project={slug} />

@@ -1,6 +1,6 @@
 import { mobileStage } from "@/arcade/mobileStage";
 import { roles, roleDurations, playerRole } from "@/arcade/roles";
-import { rememberProject, motionPaused, rememberPause } from "@/arcade/session";
+import { cameFromCV, rememberProject, motionPaused, rememberPause } from "@/arcade/session";
 // The arcade loads each project as its own document with one WebGL scene.
 export function startStage({ getScene, demoId = "pedido" }) {
   const $ = (s) => document.querySelector(s),
@@ -17,7 +17,15 @@ export function startStage({ getScene, demoId = "pedido" }) {
   const t = (es, eng) => (document.documentElement.lang === "en" ? eng : es);
   const project = stage.dataset.project;
   const role = project ? roles[project] : playerRole;
-  if (project) rememberProject(project);
+  if (project) {
+    rememberProject(project);
+    if (cameFromCV()) {
+      $("#fin").dataset.audience = "cv";
+      for (const link of all("[data-cv-return]")) {
+        link.href = link.dataset.cvReturn;
+      }
+    }
+  }
   addEventListener("pageshow", (event) => {
     if (event.persisted) {
       if (project) rememberProject(project);

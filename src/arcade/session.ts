@@ -1,4 +1,4 @@
-import { projectSlugs, type ProjectSlug } from "./projects";
+import { pagePath, projectSlugs, type ProjectSlug } from "./projects";
 
 // Each case opens a new document. Keep the visitor's choices in this tab.
 function read(key: string) {
@@ -19,6 +19,21 @@ function write(key: string, value: string) {
 
 export function rememberProject(slug: ProjectSlug) {
   write("dz.project", slug);
+}
+
+// Preserve the CV return path across case studies and language switches.
+export function cameFromCV() {
+  const referrer = document.referrer && new URL(document.referrer);
+  const path =
+    referrer && referrer.origin === location.origin ? referrer.pathname : "";
+  const languages = ["es", "en"] as const;
+  const fromCase = languages.some((lang) =>
+    projectSlugs.some((slug) => pagePath(lang, slug) === path),
+  );
+  if (fromCase) return read("dz.fromCV") === "1";
+  const fromCV = languages.some((lang) => pagePath(lang, "cv") === path);
+  write("dz.fromCV", fromCV ? "1" : "0");
+  return fromCV;
 }
 
 export function getProjectIndex() {

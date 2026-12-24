@@ -1,3 +1,4 @@
+import "@/arcade/styles.css";
 import Image from "next/image";
 import type { IconType } from "react-icons";
 import RobotDial from "@/arcade/RobotDial";

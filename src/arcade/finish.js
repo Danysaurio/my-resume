@@ -107,9 +107,9 @@ vec2 bevel=clamp(vec2(dFdx(heightField),dFdy(heightField)),vec2(-.105),vec2(.105
 normal=normalize(normal-patina*falloff*vec3(bevel,0.));
 `;
 
-export async function loadSurface() {
+export async function loadSurface(url = "/robot/surfaces.webp") {
   try {
-    const atlas = await new T.TextureLoader().loadAsync("/robot/surfaces.webp");
+    const atlas = await new T.TextureLoader().loadAsync(url);
     atlas.colorSpace = T.NoColorSpace;
     return atlas;
   } catch {

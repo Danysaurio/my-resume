@@ -8,7 +8,13 @@ const rad = T.MathUtils.degToRad,
   lerp = T.MathUtils.lerp;
 const clamp01 = (t) => Math.max(0, Math.min(1, t));
 const step = (t, a, b) => T.MathUtils.smoothstep(t, a, b);
-export async function createPlayer(field, c, context, onProgress) {
+export async function createPlayer(
+  field,
+  c,
+  context,
+  onProgress,
+  { modelUrl = "/robot/DZ-01.glb?v=patina", surfaceUrl, decoder } = {},
+) {
   const renderer = new T.WebGLRenderer({
     canvas: c,
     context,
@@ -24,15 +30,18 @@ export async function createPlayer(field, c, context, onProgress) {
   camera.position.set(0, 3.5, 11);
   camera.lookAt(0, 2.12, 0);
   const projectId = field.closest("[data-project]")?.dataset.project;
+  const loader = new GLTFLoader();
+  if (decoder) loader.setMeshoptDecoder(decoder);
   const [{ scene: model, animations }, atlas] = await Promise.all([
-    new GLTFLoader().loadAsync("/robot/DZ-01.glb?v=patina", onProgress),
-    loadSurface(),
+    loader.loadAsync(modelUrl, onProgress),
+    loadSurface(surfaceUrl),
   ]);
   // Keep shader setup out of the WebGL initialization task.
   await new Promise(requestAnimationFrame);
   const studio = new RoomEnvironment(),
     pm = new T.PMREMGenerator(renderer);
-  scene.environment = pm.fromScene(studio, 0.05).texture;
+  const environment = pm.fromScene(studio, 0.05);
+  scene.environment = environment.texture;
   scene.environmentIntensity = 0.72;
   studio.dispose();
   pm.dispose();
@@ -178,7 +187,8 @@ export async function createPlayer(field, c, context, onProgress) {
     }
     if (cache) renderer.render(scene, camera);
   }
-  new ResizeObserver(fit).observe(field);
+  const sizeObserver = new ResizeObserver(fit);
+  sizeObserver.observe(field);
   fit();
   const breakaways = {
     LegL: [-0.33, -0.17, -0.18, -12, 0],
@@ -404,6 +414,12 @@ export async function createPlayer(field, c, context, onProgress) {
   return {
     view: c,
     draw,
+    dispose() {
+      sizeObserver.disconnect();
+      environment.dispose();
+      renderer.dispose();
+      if (!context.isContextLost()) renderer.forceContextLoss();
+    },
     rotate(delta) {
       goal = delta === null ? 0 : goal + delta;
       paintStatic();

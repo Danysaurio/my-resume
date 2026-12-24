@@ -17,6 +17,17 @@ export const personId = siteOrigin + "/#daniel";
 
 const home = {
   es: [
+    "Daniel Zavala · Web, apps, recorridos 3D y videos con IA",
+    "Creo páginas web, tiendas en línea, apps, recorridos 3D y videos con IA desde Guadalajara. Explora mis proyectos y cuéntame qué necesita tu negocio.",
+  ],
+  en: [
+    "Daniel Zavala · Websites, apps, 3D tours and AI videos",
+    "I build websites, online stores, apps, 3D tours and AI videos in Guadalajara, Mexico. Explore my work and tell me about your project.",
+  ],
+};
+
+const cv = {
+  es: [
     "Daniel Zavala · Senior UI y Frontend Engineer con React",
     "Soy Daniel Zavala, Senior UI Engineer en Guadalajara. Llevo 10 años creando interfaces. Trabajo con React y TypeScript desde el prototipo hasta producción.",
   ],
@@ -114,38 +125,51 @@ export function pageMetadata(lang: Language, slug?: PortfolioPage): Metadata {
   const experiment = slug === "experiments" || slug === "victoria";
   const [subject, description] = !slug
     ? home[lang]
-    : experiment
-      ? experiments[slug][lang]
-      : cases[slug][lang];
+    : slug === "cv"
+      ? cv[lang]
+      : experiment
+        ? experiments[slug][lang]
+        : cases[slug][lang];
   const name =
-    slug && !experiment ? names[projectSlugs.indexOf(slug)] : undefined;
+    slug && slug !== "cv" && !experiment
+      ? names[projectSlugs.indexOf(slug)]
+      : undefined;
   const title = name ? name + " · " + subject + " | Daniel Zavala" : subject;
-  const image = slug
+  const image = !slug
     ? {
-        url: siteOrigin + "/work/" + slug + "/preview.png",
-        width: 1200,
-        height: 630,
-        alt: experiment
-          ? title
-          : name +
-            (english
-              ? ", a project by Daniel Zavala with DZ-01"
-              : ", proyecto de Daniel Zavala con el robot DZ-01"),
-      }
-    : {
-        url: siteOrigin + "/og-reference.png",
-        width: 1502,
-        height: 624,
+        url: siteOrigin + "/studio/guadalajara.webp",
+        width: 1402,
+        height: 1122,
         alt: english
-          ? "Daniel Zavala’s portfolio"
-          : "Portafolio de Daniel Zavala",
-      };
+          ? "DZ-01 and Guadalajara Cathedral"
+          : "DZ-01 y la Catedral de Guadalajara",
+      }
+    : slug !== "cv"
+      ? {
+          url: siteOrigin + "/work/" + slug + "/preview.png",
+          width: 1200,
+          height: 630,
+          alt: experiment
+            ? title
+            : name +
+              (english
+                ? ", a project by Daniel Zavala with DZ-01"
+                : ", proyecto de Daniel Zavala con el robot DZ-01"),
+        }
+      : {
+          url: siteOrigin + "/og-reference.png",
+          width: 1502,
+          height: 624,
+          alt: english
+            ? "Daniel Zavala’s portfolio"
+            : "Portafolio de Daniel Zavala",
+        };
   return {
     title,
     description,
     alternates: { canonical: url, languages },
     openGraph: {
-      ...(slug && slug !== "experiments"
+      ...(slug && slug !== "cv" && slug !== "experiments"
         ? { type: "article" as const, modifiedTime: reviewed[slug] }
         : { type: "website" as const }),
       url,
@@ -166,16 +190,16 @@ export function pageMetadata(lang: Language, slug?: PortfolioPage): Metadata {
 }
 
 export function profileSchema(lang: Language) {
-  const url = languageUrls()[lang];
+  const url = languageUrls("cv")[lang];
   return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "@id": url + "#profile",
     url,
-    name: home[lang][0],
-    description: home[lang][1],
+    name: cv[lang][0],
+    description: cv[lang][1],
     inLanguage: lang === "en" ? "en" : "es-MX",
-    dateModified: reviewed.home,
+    dateModified: reviewed.cv,
     mainEntity: { "@id": personId },
     hasPart: projectSlugs.map((slug) => ({
       "@id": languageUrls(slug)[lang] + "#case-study",

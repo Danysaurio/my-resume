@@ -237,7 +237,7 @@ export default function MenuDigitales({ english }: { english: boolean }) {
               <TbArrowDown className="icon" aria-hidden="true" />
             </a>
           </section>
-          <Contact english={english} />
+          <Contact english={english} project="menudigitales" />
         </article>
       </main>
       <CaseFooter english={english} project="menudigitales" />

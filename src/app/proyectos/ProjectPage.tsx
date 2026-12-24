@@ -1,3 +1,4 @@
+import "@/arcade/styles.css";
 import RobotBoot from "@/arcade/RobotBoot";
 import { notFound } from "next/navigation";
 import {

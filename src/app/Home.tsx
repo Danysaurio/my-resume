@@ -1,3 +1,4 @@
+import "@/arcade/styles.css";
 import RobotBoot from "@/arcade/RobotBoot";
 import Navigation from "./Navigation";
 import Image from "next/image";
@@ -51,7 +52,7 @@ const profileIcons = {
   TikTok: TbBrandTiktok,
 };
 
-function ProfileLink({ name }: { name: keyof typeof profiles }) {
+function ProfileLink({ name }: { name: keyof typeof profileIcons }) {
   const Icon = profileIcons[name];
   return (
     <a href={profiles[name]} target="_blank" rel="me noopener noreferrer">
@@ -274,7 +275,7 @@ export default function Home({ lang }: { lang: Language }) {
           </section>
         </article>
       </main>
-      <CaseFooter english={english} />
+      <CaseFooter english={english} project="cv" />
       <div id="paper"></div>
       <ArcadeRuntime />
     </div>

@@ -8,6 +8,7 @@ import {
   TbPlayerPlayFilled,
 } from "react-icons/tb";
 import Image from "next/image";
+import copy from "@/arcade/content.json";
 import RobotDial from "@/arcade/RobotDial";
 import { roles, playerRole } from "@/arcade/roles";
 import {
@@ -102,6 +103,7 @@ function BackToProjects({
   return (
     <a
       href={pagePath(english ? "en" : "es") + "#work"}
+      data-cv-return={pagePath(english ? "en" : "es", "cv") + "#work"}
       className={className}
       aria-label={
         className === "logo"
@@ -263,27 +265,57 @@ export function RobotStage({
     </aside>
   );
 }
-export function Contact({ english }: Language) {
+export function Contact({
+  english,
+  project,
+}: Language & { project?: ProjectSlug }) {
+  const lang = english ? "en" : "es";
+  const t = copy[lang].studio;
   return (
-    <section id="fin">
-      <h2>
-        {english
-          ? "Looking for a Senior UI Engineer"
-          : "¿Buscas un Senior UI Engineer"}
-        <span>?</span>
-      </h2>
-      <p className="lead">
-        {english
-          ? "I’m Daniel Zavala. I studied design and have spent 10 years building interfaces. I’m looking for a team where I can take a product from its first prototype to launch."
-          : "Soy Daniel Zavala. Estudié diseño y llevo 10 años desarrollando interfaces. Busco un equipo donde pueda acompañar un producto desde el primer prototipo hasta su lanzamiento."}
-      </p>
-      <div className="tech">
-        {english
-          ? "Guadalajara, Mexico · B2 English"
-          : "Guadalajara, México · Inglés B2"}
+    <section id="fin" data-audience={project ? "client" : "cv"}>
+      {project && (
+        <div className="client-close">
+          <h2>{t.caseTitle}</h2>
+          <p className="lead">
+            {t.casePitch.replace(
+              "{project}",
+              names[projectSlugs.indexOf(project)],
+            )}
+          </p>
+        </div>
+      )}
+      <div className="cv-close">
+        <h2>
+          {english
+            ? "Looking for a Senior UI Engineer"
+            : "¿Buscas un Senior UI Engineer"}
+          <span>?</span>
+        </h2>
+        <p className="lead">
+          {english
+            ? "I’m Daniel Zavala. I studied design and have spent 10 years building interfaces. I’m looking for a team where I can take a product from its first prototype to launch."
+            : "Soy Daniel Zavala. Estudié diseño y llevo 10 años desarrollando interfaces. Busco un equipo donde pueda acompañar un producto desde el primer prototipo hasta su lanzamiento."}
+        </p>
+        <div className="tech">
+          {english
+            ? "Guadalajara, Mexico · B2 English"
+            : "Guadalajara, México · Inglés B2"}
+        </div>
       </div>
       <div className="actions">
-        <a className="button primary" href="mailto:danyzavala94@gmail.com">
+        {project && (
+          <a
+            className="button primary client-close"
+            href={pagePath(lang) + "?consulta=" + project + "#contact"}
+          >
+            <TbMail className="icon" aria-hidden="true" />
+            <span>{t.caseAction}</span>
+          </a>
+        )}
+        <a
+          className="button primary cv-close"
+          href="mailto:danyzavala94@gmail.com"
+        >
           <TbMail className="icon" aria-hidden="true" />
           <span>{english ? "Email me" : "Escríbeme"}</span>
         </a>

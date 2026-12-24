@@ -22,8 +22,11 @@ nav button{padding:0 18px;border-radius:7px;white-space:nowrap;color:#dcebf9}nav
 /* dentro de la ventana del portafolio el titulo ya esta arriba */
 .dentro h1,.dentro .volver{display:none}.dentro header{padding-top:16px}.dentro #nota{margin:12px 0 0}.foto header,.foto nav,.foto #gesto,.foto #credito,.foto #carga{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tour-quote{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:0 14px;color:var(--paper);background:var(--lime);font:700 15px Space,sans-serif;text-decoration:none;border-radius:7px;pointer-events:auto}
+.tour-quote:hover{background:var(--cyan)}.dentro .tour-quote{display:none}
+@media(max-height:510px){.tour-quote{position:fixed;right:18px;top:66px;margin:0;font-size:13px;padding:0 9px}#nota{max-width:46vw}}
 </style>
-<body><header><div><a class="volver" href="/en/experiments#catedral">← Back to portfolio</a><h1>Guadalajara Cathedral<span>.</span></h1><p id="nota" aria-live="polite"></p></div><button id="calidad" type="button"></button></header>
+<body><header><div><a class="volver" href="/en/experiments#catedral">← Back to portfolio</a><h1>Guadalajara Cathedral<span>.</span></h1><p id="nota" aria-live="polite"></p><a class="tour-quote" href="/en?consulta=catedral#contact">Request a 3D tour</a></div><button id="calidad" type="button"></button></header>
 <div id="gesto">Drag to rotate · <span class="t">Pinch</span><span class="r">Scroll</span> to zoom</div>
 <nav aria-label="Views"></nav><p id="credito">Map © <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
 <div id="carga" role="status"><span>Building the cathedral</span><div id="barra"><i></i></div></div>

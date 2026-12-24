@@ -1,3 +1,4 @@
+import "@/arcade/styles.css";
 import RobotBoot from "@/arcade/RobotBoot";
 import Image from "next/image";
 import type { IconType } from "react-icons";

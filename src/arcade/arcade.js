@@ -30,7 +30,7 @@ function resume() {
     jobs = copy[lang].jobs.filter((j) => j.type === "Work"),
     degree = copy[lang].jobs.at(-1);
   $("#paper").innerHTML =
-    `<div class="print-name">Daniel Zavala</div><strong>Senior UI Engineer</strong><p>${t.location}</p><p class="line"><a href="mailto:${email}">${email}</a> · <a href="${siteOrigin}${pagePath(lang)}">danizavala.com</a> · <a href="${linkedin}">LinkedIn</a> · <a href="${github}">GitHub</a></p><h2>${t.skills}</h2><p>${t.print}<br>${t.focus}</p><h2>${t.recent}</h2>${jobs.map((j) => `<h3><small>${j.date}</small>${j.title} · ${j.position}</h3><p>${j.text}</p>`).join("")}<h2>${t.edu}</h2><p>${degree.position}<br>${degree.title} · ${degree.date}</p>`;
+    `<div class="print-name">Daniel Zavala</div><strong>Senior UI Engineer</strong><p>${t.location}</p><p class="line"><a href="mailto:${email}">${email}</a> · <a href="${siteOrigin}${pagePath(lang,"cv")}">danizavala.com${pagePath(lang,"cv")}</a> · <a href="${linkedin}">LinkedIn</a> · <a href="${github}">GitHub</a></p><h2>${t.skills}</h2><p>${t.print}<br>${t.focus}</p><h2>${t.recent}</h2>${jobs.map((j) => `<h3><small>${j.date}</small>${j.title} · ${j.position}</h3><p>${j.text}</p>`).join("")}<h2>${t.edu}</h2><p>${degree.position}<br>${degree.title} · ${degree.date}</p>`;
 }
 
 const reduced = matchMedia("(prefers-reduced-motion:reduce)"),

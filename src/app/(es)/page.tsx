@@ -1,8 +1,8 @@
-import Home from "@/app/Home";
+import Studio from "@/app/_studio/Studio";
 import { pageMetadata } from "@/app/seo";
 
 export const metadata = pageMetadata("es");
 
 export default function Page() {
-  return <Home lang="es" />;
+  return <Studio lang="es" />;
 }

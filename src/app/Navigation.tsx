@@ -26,14 +26,14 @@ export default function Navigation({
   const english = lang === "en";
   const alternate = english ? "es" : "en";
   const casePage = page === "victoria";
-  const home = page ? pagePath(lang) : "";
+  const home = page ? pagePath(lang, "cv") : "";
   const experiments = pagePath(lang, "experiments");
   return (
     <header>
       <nav className={casePage ? "site-nav case-nav" : "site-nav"}>
         <a
           className="logo"
-          href={casePage ? experiments : home || "#home"}
+          href={casePage ? experiments : pagePath(lang)}
           aria-label={
             casePage
               ? english
@@ -87,7 +87,7 @@ export default function Navigation({
           <a
             className="lang"
             aria-label={t.lang}
-            href={pagePath(alternate, page)}
+            href={pagePath(alternate, page ?? "cv")}
             hrefLang={alternate}
           >
             {alternate.toUpperCase()}

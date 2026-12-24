@@ -1,0 +1,531 @@
+/* One scene, two landing points. The original artwork stays available without WebGL. */
+.motion-key {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-inline: -8px;
+  border-radius: 50%;
+  color: var(--cyan);
+  position: relative;
+}
+.motion-key::before {
+  position: absolute;
+  content: "";
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #75bce177;
+}
+.motion-key:hover::before {
+  border-color: currentColor;
+}
+.motion-key svg:last-child,
+.quiet .motion-key svg:first-child {
+  display: none;
+}
+.quiet .motion-key svg:last-child {
+  display: block;
+}
+.quiet {
+  scroll-behavior: auto;
+}
+.quiet *,
+.quiet *:before,
+.quiet *:after {
+  transition: none !important;
+  animation: none !important;
+}
+.quiet .art:hover > img,
+.quiet .art:hover .phones,
+.quiet .game:hover img,
+.quiet .btn:hover,
+.quiet .btn:active,
+.quiet .network a:hover,
+.quiet .icon {
+  transform: none !important;
+}
+.orbit {
+  transform: translate(var(--dx, 0), var(--dy, 0));
+}
+.orbit i:after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  margin: auto;
+  width: 7px;
+  height: 7px;
+  background: var(--cyan);
+  border-radius: 50%;
+  offset-path: ellipse(50% 50% at 50% 50%);
+  offset-distance: var(--phase, 65%);
+  opacity: 0.8;
+}
+.orbit i:nth-child(2):after {
+  background: var(--yellow);
+  offset-distance: calc(112% - var(--phase, 65%));
+  width: 5px;
+  height: 5px;
+}
+.orbit i:nth-child(3):after {
+  display: none;
+}
+#work {
+  position: relative;
+  --bot-size: clamp(170px, 16vw, 226px);
+  --role: #ffb58e;
+}
+#work[data-project="denticita"] {
+  --role: #74ffe2;
+}
+#work[data-project="merkurio"] {
+  --role: #e1bcff;
+}
+#work[data-project="vicoria"] {
+  --role: #ffb2d4;
+}
+#work[data-project="ingen"] {
+  --role: #66fce0;
+}
+#work .workgrid {
+  margin-top: clamp(52px, 5vw, 76px);
+}
+.station {
+  position: absolute;
+  right: 3%;
+  width: var(--bot-size);
+  height: var(--bot-size);
+  top: calc(clamp(66px, 7vw, 102px) + 54px - var(--bot-size) * 0.5);
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  pointer-events: none;
+}
+.station:before,
+.station:after {
+  content: "";
+  position: absolute;
+  bottom: 6%;
+  left: 15%;
+  width: 70%;
+  height: 12%;
+  border: 1px dashed color-mix(in srgb, var(--role), transparent 41%);
+  border-radius: 50%;
+  transition: border-color 0.25s;
+  opacity: 0;
+}
+.station:after {
+  bottom: 9%;
+  left: 28%;
+  width: 44%;
+  height: 6%;
+  border-style: solid;
+  background: color-mix(in srgb, var(--role), transparent 91%);
+}
+.station.ready:before,
+.station.ready:after {
+  opacity: 0.8;
+}
+.dz-live {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+  pointer-events: auto;
+  cursor: grab;
+  z-index: 1;
+  border-radius: 40%;
+}
+.dz-live:active {
+  cursor: grabbing;
+}
+.dz-live canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  scale: 1.12;
+  pointer-events: none;
+}
+.flight .dz-live {
+  width: auto;
+  aspect-ratio: 1;
+  height: 124%;
+  top: -11%;
+  left: -6%;
+  right: auto;
+}
+.station > img {
+  width: 90%;
+  height: auto;
+}
+.station.ready > img,
+.flight.ready > img {
+  visibility: hidden;
+}
+.flight .dz-live canvas {
+  scale: 1.16;
+}
+.dz-bit {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+  width: var(--size);
+  height: var(--size);
+  background: var(--c);
+  clip-path: polygon(
+    32% 0,
+    68% 0,
+    68% 32%,
+    100% 32%,
+    100% 68%,
+    68% 68%,
+    68% 100%,
+    32% 100%,
+    32% 68%,
+    0 68%,
+    0 32%,
+    32% 32%
+  );
+}
+.case figure {
+  position: relative;
+  isolation: isolate;
+}
+.last-shot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.case .scanbeam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  pointer-events: none;
+  z-index: 2;
+  background: var(--role);
+  box-shadow: 0 2px 15px var(--role);
+}
+@media (max-width: 1160px) {
+  .tools {
+    gap: 13px;
+  }
+  .navlinks {
+    gap: 14px;
+  }
+}
+@media (max-width: 1000px) {
+  .tools {
+    gap: 16px;
+  }
+}
+@media (max-width: 930px) {
+  .flight .dz-live {
+    height: auto;
+    width: 119%;
+    left: -9%;
+    top: -6%;
+  }
+}
+@media (max-width: 780px) {
+  #work {
+    --bot-size: clamp(114px, 26vw, 150px);
+  }
+  #work h2 {
+    font-size: clamp(34px, 6.7vw, 48px);
+  }
+  #work h2 {
+    max-width: calc(100% - var(--bot-size) + 4px);
+  }
+  .station {
+    right: -1%;
+    top: calc(97px - var(--bot-size) * 0.58);
+  }
+  #work .workgrid {
+    margin-top: max(30px, calc(4px + var(--bot-size) * 0.32));
+  }
+}
+@media (max-width: 610px) {
+  .flight {
+    width: clamp(82px, 26vw, 125px);
+    top: -14px;
+  }
+  .flight .dz-live {
+    top: -5%;
+    width: 112%;
+    left: -6%;
+  }
+}
+@media (max-width: 540px) {
+  .motion-key:before {
+    width: 29px;
+    height: 29px;
+  }
+  #work h2 {
+    font-size: clamp(30px, 7.7vw, 38px);
+  }
+}
+@media (max-width: 420px) {
+  .top .brand {
+    font-size: 18px;
+    gap: 6px;
+  }
+  .top .brand img {
+    width: 26px;
+  }
+}
+@media (max-width: 365px) {
+  .top {
+    width: calc(100% - 24px);
+  }
+  .top .brand {
+    font-size: 15px;
+    gap: 4px;
+  }
+  .top .brand img {
+    width: 22px;
+  }
+  .top .cv .icon {
+    display: none;
+  }
+  #work {
+    --bot-size: 103px;
+  }
+}
+
+/* Keep the full hit area in the layout, including at larger text sizes. */
+.top .brand,
+.hello,
+.direct-email,
+.caption a,
+.tools .btn {
+  min-height: 44px;
+}
+.caption a {
+  display: flex;
+  align-items: center;
+  text-align: center;
+}
+.caption {
+  padding-inline: 50px;
+}
+.direct .network a {
+  min-width: 44px;
+}
+.delivery small a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (max-width: 1000px) {
+  .top {
+    height: auto;
+    min-height: 80px;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding-block: 10px;
+  }
+  .top .tools {
+    gap: 4px;
+    max-width: 100%;
+    margin-left: auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .tools :is(.motion-key, .language, .cv, .hamburger) {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    margin: 0;
+  }
+  .top:has(.hamburger[aria-expanded="true"]) .navlinks {
+    max-height: calc(100dvh - 100px);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .top :focus-visible {
+    outline-offset: 0;
+  }
+  .top .brand,
+  .base .brand {
+    white-space: normal;
+    max-width: 100%;
+  }
+  .hero,
+  .services,
+  .block,
+  .inquire,
+  .base,
+  .top {
+    overflow-wrap: anywhere;
+  }
+  .lead,
+  .display,
+  .hero > *,
+  .pair > *,
+  .case-text > *,
+  .case-actions,
+  .offer > span,
+  .switch > span,
+  .question > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 51fr) minmax(0, 49fr);
+  }
+  h1 em,
+  .offer {
+    white-space: normal;
+    max-width: 100%;
+  }
+  .hello,
+  .btn,
+  .plain,
+  .direct-email {
+    max-width: 100%;
+  }
+  .hello img,
+  .brand img,
+  .direct-email svg {
+    flex: none;
+  }
+  .actions,
+  .case-actions,
+  .case-text,
+  .pair {
+    flex-wrap: wrap;
+  }
+  .actions .btn,
+  .delivery .btn {
+    padding-block: 10px;
+  }
+  .offer,
+  .offer:first-child,
+  .offer:last-child {
+    text-align: left;
+  }
+  .offer-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .case-actions .plain {
+    white-space: normal;
+  }
+  .case-actions .similar {
+    text-align: left;
+  }
+  .base .footer-top {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .base nav,
+  .footer-bottom {
+    flex-wrap: wrap;
+  }
+  .base .network {
+    max-width: 100%;
+  }
+  .base .network a {
+    min-width: 44px;
+  }
+  .contact-copy h2 {
+    max-width: 66%;
+  }
+  .scribble {
+    white-space: normal;
+    text-align: right;
+    max-width: 95%;
+  }
+  .caption .index {
+    display: none;
+  }
+}
+@media (max-width: 780px) {
+  .top {
+    min-height: 70px;
+    gap: 4px;
+  }
+  .top .tools {
+    gap: 0;
+  }
+  .top .tools .btn {
+    margin-inline: 6px;
+  }
+  .hero,
+  .workgrid,
+  .bio,
+  .games {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .offer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .base nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .offer small {
+    flex-wrap: wrap;
+  }
+  .plain .icon,
+  .btn .icon {
+    max-width: 24px;
+  }
+}
+@media (max-width: 610px) {
+  .contact-copy h2 {
+    max-width: calc(100% - clamp(82px, 26vw, 125px));
+  }
+}
+@media (max-width: 780px) {
+  .short-lines :is(.offer-grid, .project-list, .base nav) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .short-lines .offer:nth-child(n) {
+    padding: 14px 0;
+    border-left: 0;
+    gap: 14px;
+  }
+  .short-lines .offer + .offer {
+    border-top: 1px solid var(--line);
+  }
+  .short-lines .top .tools {
+    gap: 9px;
+  }
+  .short-lines .base nav {
+    gap: 8px;
+  }
+  .short-lines .contact-copy h2 {
+    max-width: 100%;
+  }
+  .short-lines .flight {
+    position: relative;
+    inset: auto;
+    width: 104px;
+    height: 116px;
+    margin: 15px auto 0;
+  }
+  .short-lines .flight .dz-live {
+    height: 100%;
+    width: 100%;
+    inset: 0;
+  }
+  .short-lines #work h2 {
+    max-width: 100%;
+  }
+  .short-lines .station {
+    position: relative;
+    inset: auto;
+    margin: 18px auto 0;
+  }
+  .short-lines .workgrid {
+    margin-top: 18px;
+  }
+  .short-lines .scribble {
+    bottom: -0.5em;
+  }
+  .short-lines .caption {
+    margin-top: 36px;
+  }
+}

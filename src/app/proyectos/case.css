@@ -418,6 +418,13 @@ dd small {
   flex-direction: column;
   justify-content: center;
 }
+#fin[data-audience="cv"] .client-close,
+#fin[data-audience="client"] .cv-close {
+  display: none;
+}
+#fin .client-close .lead {
+  margin-bottom: 28px;
+}
 #fin .actions {
   margin-top: 0;
 }

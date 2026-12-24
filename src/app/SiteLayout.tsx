@@ -1,4 +1,3 @@
-import "@/arcade/styles.css";
 import { profiles } from "@/arcade/profiles";
 import type { Metadata } from "next";
 import FontPreloads from "./FontPreloads";
