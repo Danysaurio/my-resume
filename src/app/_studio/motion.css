@@ -147,14 +147,6 @@
   scale: 1.12;
   pointer-events: none;
 }
-.flight .dz-live {
-  width: auto;
-  aspect-ratio: 1;
-  height: 124%;
-  top: -11%;
-  left: -6%;
-  right: auto;
-}
 .station > img {
   width: 90%;
   height: auto;
@@ -222,14 +214,6 @@
     gap: 16px;
   }
 }
-@media (max-width: 930px) {
-  .flight .dz-live {
-    height: auto;
-    width: 119%;
-    left: -9%;
-    top: -6%;
-  }
-}
 @media (max-width: 780px) {
   #work {
     --bot-size: clamp(114px, 26vw, 150px);
@@ -246,17 +230,6 @@
   }
   #work .workgrid {
     margin-top: max(30px, calc(4px + var(--bot-size) * 0.32));
-  }
-}
-@media (max-width: 610px) {
-  .flight {
-    width: clamp(82px, 26vw, 125px);
-    top: -14px;
-  }
-  .flight .dz-live {
-    top: -5%;
-    width: 112%;
-    left: -6%;
   }
 }
 @media (max-width: 540px) {
@@ -299,7 +272,6 @@
 /* Keep the full hit area in the layout, including at larger text sizes. */
 .top .brand,
 .hello,
-.direct-email,
 .caption a,
 .tools .btn {
   min-height: 44px;
@@ -311,14 +283,6 @@
 }
 .caption {
   padding-inline: 50px;
-}
-.direct .network a {
-  min-width: 44px;
-}
-.delivery small a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
 }
 @media (max-width: 1000px) {
   .top {
@@ -369,8 +333,7 @@
   .case-text > *,
   .case-actions,
   .offer > span,
-  .switch > span,
-  .question > * {
+  .switch > span {
     min-width: 0;
     max-width: 100%;
   }
@@ -384,13 +347,11 @@
   }
   .hello,
   .btn,
-  .plain,
-  .direct-email {
+  .plain {
     max-width: 100%;
   }
   .hello img,
-  .brand img,
-  .direct-email svg {
+  .brand img {
     flex: none;
   }
   .actions,
@@ -399,8 +360,7 @@
   .pair {
     flex-wrap: wrap;
   }
-  .actions .btn,
-  .delivery .btn {
+  .actions .btn {
     padding-block: 10px;
   }
   .offer,
@@ -429,9 +389,6 @@
   }
   .base .network a {
     min-width: 44px;
-  }
-  .contact-copy h2 {
-    max-width: 66%;
   }
   .scribble {
     white-space: normal;
@@ -471,11 +428,6 @@
   .plain .icon,
   .btn .icon {
     max-width: 24px;
-  }
-}
-@media (max-width: 610px) {
-  .contact-copy h2 {
-    max-width: calc(100% - clamp(82px, 26vw, 125px));
   }
 }
 @media (max-width: 780px) {

@@ -4,6 +4,7 @@ import {
   TbBolt,
   TbDownload,
   TbMail,
+  TbSend,
   TbPlayerPauseFilled,
   TbPlayerPlayFilled,
 } from "react-icons/tb";
@@ -306,9 +307,9 @@ export function Contact({
         {project && (
           <a
             className="button primary client-close"
-            href={pagePath(lang) + "?consulta=" + project + "#contact"}
+            href={pagePath(lang) + "#contact"}
           >
-            <TbMail className="icon" aria-hidden="true" />
+            <TbSend className="icon" aria-hidden="true" />
             <span>{t.caseAction}</span>
           </a>
         )}

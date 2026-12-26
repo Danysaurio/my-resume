@@ -532,23 +532,6 @@ export function installMotion(motion, labels) {
     },
     { passive: true },
   );
-  listen(one("#inline-form"), "focusin", (e) => {
-    if (active === flight && e.target.matches("textarea,input,select")) {
-      target = [6, e.target.matches("textarea") ? 4 : 0];
-      wake();
-    }
-  });
-  const contact = one("#inline-form");
-  const resultObserver = new MutationObserver(() => {
-    if (contact.dataset.status === "sent" && active === flight) {
-      act("party", 1300);
-      playPlane();
-    }
-  });
-  resultObserver.observe(contact, {
-    attributes: true,
-    attributeFilter: ["data-status"],
-  });
   let manual = false;
   try {
     manual = sessionStorage.getItem("dz.paused") === "1";
@@ -596,7 +579,6 @@ export function installMotion(motion, labels) {
       slidesObserver,
       projectsObserver,
       visible,
-      resultObserver,
     ])
       observer.disconnect();
     cancelAnimationFrame(scrollFrame);

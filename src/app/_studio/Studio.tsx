@@ -13,7 +13,6 @@ import {
   TbBrandThreads,
   TbBrandLinkedin,
   TbBrandGithub,
-  TbMail,
 } from "react-icons/tb";
 import {
   pagePath,
@@ -25,7 +24,6 @@ import {
 import { profiles } from "@/arcade/profiles";
 import copy from "@/arcade/content.json";
 import MenuToggle from "../MenuToggle";
-import { ContactProvider, ContactForm, ContactLink } from "./Contact";
 import { Projects, Showcase } from "./Gallery";
 import Videos from "./Videos";
 import MotionToggle from "./MotionToggle";
@@ -33,7 +31,6 @@ import "./studio.css";
 import "./motion.css";
 import "./videos.css";
 
-const email = "danyzavala94@gmail.com";
 const networks = {
   TikTok: TbBrandTiktok,
   Instagram: TbBrandInstagram,
@@ -245,10 +242,10 @@ function Work({ lang }: { lang: Language }) {
             {t.read}
             <Arrow />
           </a>
-          <ContactLink className="plain similar" example={slug}>
+          <a href="#contact" className="plain similar">
             {t.similar}
             <Plane />
-          </ContactLink>
+          </a>
         </div>
       </div>
     </div>
@@ -370,26 +367,11 @@ export default function Studio({ lang }: { lang: Language }) {
   const en = lang === "en";
   const otherLang = en ? "es" : "en";
   const cv = pagePath(lang, "cv");
-  const socials = (full = false) => (
-    <div className="network" role="group" aria-label={t.networks}>
-      {full ? (
-        channels.map((name) => <SocialLink key={name} name={name} />)
-      ) : (
-        <SocialLink name="Instagram" />
-      )}
-    </div>
-  );
-  const mail = (
-    <a className="direct-email" href={"mailto:" + email}>
-      <TbMail size={22} aria-hidden="true" />
-      {email}
-    </a>
-  );
   const quote = (
-    <ContactLink className="btn">
+    <a href="#contact" className="btn">
       {t.quote}
       <Plane />
-    </ContactLink>
+    </a>
   );
   const links = (
     <>
@@ -407,7 +389,7 @@ export default function Studio({ lang }: { lang: Language }) {
     </a>
   );
   return (
-    <ContactProvider>
+    <>
       <div className="sky" id="home">
         <header>
           <nav className="wrap top">
@@ -426,10 +408,10 @@ export default function Studio({ lang }: { lang: Language }) {
                 {otherLang.toUpperCase()}
               </a>
               {cvLink}
-              <ContactLink className="btn small">
+              <a href="#contact" className="btn small">
                 {t.talk}
                 <Plane />
-              </ContactLink>
+              </a>
               <MenuToggle english={en} />
             </div>
           </nav>
@@ -485,9 +467,23 @@ export default function Studio({ lang }: { lang: Language }) {
                 <TbArrowDown className="icon" aria-hidden="true" />
               </a>
             </div>
-            <div className="direct">
-              {socials()}
-              {mail}
+            <div className="quick" role="group" aria-label={t.networks}>
+              <a
+                href={profiles.Instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <TbBrandInstagram aria-hidden="true" />
+                Instagram
+              </a>
+              <a
+                href={profiles.LinkedIn}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <TbBrandLinkedin aria-hidden="true" />
+                LinkedIn
+              </a>
             </div>
           </div>
           <Featured lang={lang} />
@@ -497,7 +493,7 @@ export default function Studio({ lang }: { lang: Language }) {
         <section id="servicios" className="services" aria-label={t.services}>
           <div className="wrap offer-grid">
             {t.offers.map((offer, i) => (
-              <ContactLink key={offer} className="offer" service={i + 1}>
+              <a href="#contact" key={offer} className="offer">
                 <svg className="pixel" viewBox="0 0 24 24" aria-hidden="true">
                   <path
                     d={pixels[i][0]}
@@ -514,7 +510,7 @@ export default function Studio({ lang }: { lang: Language }) {
                     <Plane />
                   </small>
                 </span>
-              </ContactLink>
+              </a>
             ))}
             <a className="film-offer" href="#videos">
               <svg className="pixel" viewBox="0 0 24 24" aria-hidden="true">
@@ -569,44 +565,82 @@ export default function Studio({ lang }: { lang: Language }) {
           aria-labelledby="ask"
           tabIndex={-1}
         >
-          <div className="wrap split">
+          <div className="wrap contact-stage">
             <div className="contact-copy">
               <h2 id="ask">
-                {t.idea} <em>{t.mind}</em>
+                {t.idea}{" "}
+                <em>
+                  {t.mind}
+                  <svg
+                    className="swash"
+                    viewBox="0 0 320 20"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 16Q128 0 315 10Q175 7 79 18"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="4"
+                    />
+                  </svg>
+                </em>
               </h2>
               <p>{t.contactIntro}</p>
-              {mail}
-              <div className="flight">
-                <Image
-                  src="/experiments/dz.webp"
-                  width={420}
-                  height={420}
-                  alt=""
-                  unoptimized
-                />
-                <svg
-                  aria-hidden="true"
-                  className="trail"
-                  viewBox="0 0 240 108"
-                  fill="none"
+              <div className="contact-links">
+                <a
+                  className="btn"
+                  href={profiles.Instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  <path
-                    d="M3 82C74 105 116 40 81 37C35 33 91 157 229 10"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeWidth="2"
-                    strokeDasharray="5 7"
-                  />
-                </svg>
-                <span className="plane">
-                  <TbSend aria-hidden="true" size={42} strokeWidth={1.8} />
-                </span>
-                <Spark />
-                <Spark />
-                <Spark />
+                  <TbBrandInstagram aria-hidden="true" />
+                  {t.instagramAction}
+                  <Arrow />
+                </a>
+                <a
+                  className="plain"
+                  href={profiles.LinkedIn}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <TbBrandLinkedin aria-hidden="true" />
+                  LinkedIn
+                  <Arrow />
+                </a>
               </div>
             </div>
-            <ContactForm t={t.form} cathedral={t.cathedral} />
+            <div className="flight">
+              <Image
+                src="/experiments/dz.webp"
+                width={420}
+                height={420}
+                alt=""
+                unoptimized
+              />
+              <svg
+                aria-hidden="true"
+                className="trail"
+                viewBox="0 0 240 108"
+                fill="none"
+              >
+                <path
+                  d="M3 82C74 105 116 40 81 37C35 33 91 157 229 10"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeWidth="2"
+                  strokeDasharray="5 7"
+                />
+              </svg>
+              <span className="plane">
+                <TbSend aria-hidden="true" size={42} strokeWidth={1.8} />
+              </span>
+              <Spark />
+              <Spark />
+              <Spark />
+            </div>
           </div>
         </section>
       </main>
@@ -631,10 +665,14 @@ export default function Studio({ lang }: { lang: Language }) {
                 {t.location}
               </span>
             </div>
-            {socials(true)}
+            <div className="network" role="group" aria-label={t.networks}>
+              {channels.map((name) => (
+                <SocialLink key={name} name={name} />
+              ))}
+            </div>
           </div>
         </div>
       </footer>
-    </ContactProvider>
+    </>
   );
 }

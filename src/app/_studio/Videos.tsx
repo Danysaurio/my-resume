@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { TbPlayerPlayFilled, TbSend, TbX } from "react-icons/tb";
 import type copy from "@/arcade/content.json";
-import { ContactLink } from "./Contact";
 
 type VideoCopy = typeof copy.es.studio.videos;
 const samples = [
@@ -13,7 +12,6 @@ const samples = [
   { id: "victoria-recepcion", brand: "Denticita", length: "0:37" },
   { id: "lupita-catalogo", brand: "MenúDigitales", length: "0:31" },
 ];
-const videoService = 5;
 
 export default function Videos({ t }: { t: VideoCopy }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -48,18 +46,24 @@ export default function Videos({ t }: { t: VideoCopy }) {
     });
   }
 
-  function quote(reference?: string) {
-    return (
-      <ContactLink
-        className="btn clip-quote"
-        service={videoService}
-        video={reference}
-      >
-        {t.quote}
-        <TbSend size={22} strokeWidth={1.8} aria-hidden="true" />
-      </ContactLink>
-    );
-  }
+  const quote = (
+    <a
+      className="btn clip-quote"
+      href="#contact"
+      onClick={(event) => {
+        if (
+          !event.metaKey &&
+          !event.ctrlKey &&
+          !event.shiftKey &&
+          !event.altKey
+        )
+          dialog.current?.close();
+      }}
+    >
+      {t.quote}
+      <TbSend size={22} strokeWidth={1.8} aria-hidden="true" />
+    </a>
+  );
 
   return (
     <section
@@ -103,7 +107,7 @@ export default function Videos({ t }: { t: VideoCopy }) {
           ))}
           <p className="credits-film">{t.credit}</p>
         </div>
-        {quote()}
+        {quote}
       </div>
       <dialog
         ref={dialog}
@@ -163,7 +167,7 @@ export default function Videos({ t }: { t: VideoCopy }) {
                 </p>
               )}
             </div>
-            {quote(subject + " · " + detail)}
+            {quote}
           </>
         )}
       </dialog>
