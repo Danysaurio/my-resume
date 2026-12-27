@@ -1,5 +1,6 @@
 import { profiles } from "@/arcade/profiles";
 import type { Metadata } from "next";
+import Script from "next/script";
 import FontPreloads from "./FontPreloads";
 import JsonLd from "./JsonLd";
 import { personId } from "./seo";
@@ -61,6 +62,7 @@ export default function SiteLayout({
         <FontPreloads />
         <JsonLd data={personJsonLd} />
         {children}
+        <Script src="/measurement.js" strategy="afterInteractive" />
       </body>
     </html>
   );

@@ -664,6 +664,7 @@ export default function Studio({ lang }: { lang: Language }) {
                 <TbMapPin size={17} strokeWidth={1.8} aria-hidden="true" />
                 {t.location}
               </span>
+              <span data-privacy="" />
             </div>
             <div className="network" role="group" aria-label={t.networks}>
               {channels.map((name) => (

@@ -360,6 +360,7 @@ export function CaseFooter({
             {english ? "Updated " : "Act. "}
             {label}
           </time>
+          <span data-privacy="" />
         </span>
         <a
           href={project === "experiments" ? "#arriba" : "#home"}
