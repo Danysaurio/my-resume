@@ -1305,6 +1305,23 @@ h3 {
 .contact-links a:hover > .icon {
   transform: translate(2px, -2px);
 }
+.contact-email {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 44px;
+  margin-top: 18px;
+  color: #d3e8fa;
+  font: 600 clamp(16px, 1.25vw, 19px) Space, sans-serif;
+  letter-spacing: -0.02em;
+}
+.contact-email:hover,
+.contact-email:focus-visible {
+  color: var(--yellow);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .flight {
   width: 100%;
   aspect-ratio: 1.28;
@@ -1465,6 +1482,9 @@ h3 {
   }
   .contact-links a.btn {
     min-height: 55px;
+  }
+  .contact-email {
+    margin: 6px auto 0;
   }
   .contact-stage {
     padding-bottom: 30px;

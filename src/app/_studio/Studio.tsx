@@ -2,6 +2,7 @@ import Image from "next/image";
 import {
   TbArrowDown,
   TbArrowUp,
+  TbMail,
   TbMapPin,
   TbSend,
   TbArrowRight,
@@ -611,6 +612,10 @@ export default function Studio({ lang }: { lang: Language }) {
                   <Arrow />
                 </a>
               </div>
+              <a className="contact-email" href="mailto:danyzavala94@gmail.com">
+                <TbMail size={22} aria-hidden="true" />
+                danyzavala94@gmail.com
+              </a>
             </div>
             <div className="flight">
               <Image
