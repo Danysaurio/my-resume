@@ -1,0 +1,622 @@
+.quote-anchor {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+.contact-stage {
+  width: min(90%, 1160px);
+  margin: auto;
+  padding: clamp(38px, 5vw, 78px) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 54fr);
+  gap: 6px 6%;
+  grid-template-rows: 1fr auto;
+  align-items: start;
+}
+.contact-copy {
+  align-self: center;
+  position: relative;
+}
+.contact-copy h2 {
+  font: 700 clamp(46px, 5.4vw, 76px)/1.02 Space;
+  letter-spacing: -0.062em;
+  text-wrap: balance;
+}
+.contact-copy h2 em {
+  display: table;
+  position: relative;
+  max-width: 100%;
+}
+.contact-copy .swash {
+  width: 94%;
+  bottom: -0.22em;
+  right: 1%;
+}
+.contact-copy p {
+  max-width: 38ch;
+  margin: 28px 0 0;
+  font-size: clamp(16px, 1.38vw, 19px);
+  color: #d3e8fa;
+  line-height: 1.54;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.contact-copy .flight {
+  width: min(68%, 298px);
+  margin: 32px 0 24px 4%;
+}
+.contact-links {
+  gap: 2px 24px;
+  flex-wrap: wrap;
+  align-self: start;
+}
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #deefff;
+  min-height: 44px;
+  font: 600 16px Space;
+  letter-spacing: -0.025em;
+}
+.contact-links a:hover {
+  color: var(--yellow);
+}
+.contact-links svg {
+  width: 20px;
+  height: 20px;
+}
+.contact-links .contact-email {
+  flex-basis: 100%;
+}
+.contact-copy .notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 16px Space;
+  color: #c4f9e4;
+  margin: 0 0 22px;
+}
+.contact-copy .notice svg,
+#brief .to svg {
+  width: 25px;
+  height: 25px;
+  color: #68efab;
+  flex-shrink: 0;
+}
+
+#brief {
+  scroll-margin-top: 18px;
+  grid-column: 2;
+  grid-row: 1/3;
+  align-self: center;
+  min-width: 0;
+  padding: clamp(22px, 2.9vw, 42px);
+  background: #032341f5;
+  border: 1px solid #41719b;
+  border-radius: 21px;
+  box-shadow: 0 20px 52px #00132736;
+}
+#brief ol {
+  display: flex;
+  padding: 0;
+  list-style: none;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 28px;
+  font: 600 15px Space;
+  color: #b6cde3;
+}
+#brief li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#brief li + li {
+  flex: auto;
+}
+#brief li + li:before {
+  content: "";
+  height: 1px;
+  flex: auto;
+  background: #406283;
+  margin: 0 4% 0 7%;
+}
+#brief li b {
+  display: grid;
+  place-items: center;
+  border: 1px solid #5882a6;
+  width: 29px;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  font-size: 14px;
+}
+#brief li[aria-current] {
+  color: var(--yellow);
+}
+#brief li[aria-current] b {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #05223f;
+}
+#brief li.done b {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+#brief fieldset,
+#brief legend {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+#brief legend {
+  font: 700 clamp(24px, 2.25vw, 32px)/1.2 Space;
+  letter-spacing: -0.045em;
+  outline: 0;
+}
+#brief .choices,
+#brief .quote-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+#brief .choices {
+  margin-top: 19px;
+}
+#brief .choice {
+  position: relative;
+  cursor: pointer;
+}
+#brief .choice:last-child {
+  grid-column: 1/-1;
+}
+#brief .choice input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  inset: 0;
+}
+#brief .choice span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #507594;
+  border-radius: 10px;
+  min-height: 54px;
+  height: 100%;
+  padding: 9px 14px;
+  background: #0a3157;
+  font: 600 clamp(15px, 1.3vw, 17px) Space;
+  letter-spacing: -0.03em;
+}
+#brief .choice svg {
+  width: 23px;
+  height: 23px;
+  color: #89e5ff;
+  flex: none;
+}
+#brief .choice i {
+  display: block;
+  flex: none;
+  margin-left: auto;
+  width: 15px;
+  height: 15px;
+  border: 1px solid #85a4bc;
+  border-radius: 50%;
+}
+#brief .choice:hover span {
+  border-color: #97daff;
+}
+#brief .choice input:checked + span {
+  color: var(--yellow);
+  background: #193d52;
+  border-color: var(--yellow);
+  box-shadow: inset 0 0 0 1px var(--yellow);
+}
+#brief .choice input:checked + span svg {
+  color: inherit;
+}
+#brief .choice input:checked + span i {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  box-shadow: inset 0 0 0 3px #193d52;
+}
+#brief .choice input:focus-visible + span,
+#brief :is(input:not([type="radio"]), button, textarea, select):focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+#brief .label {
+  display: block;
+  margin: 21px 0 9px;
+  font: 600 18px Space;
+  letter-spacing: -0.03em;
+}
+#brief :is(textarea, input:not([type="radio"], [type="checkbox"]), select) {
+  display: block;
+  border: 1px solid #6589a7;
+  background: #021b34;
+  border-radius: 10px;
+  color: var(--white);
+  font: 16px/1.5 Inter;
+  padding: 12px 14px;
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+}
+#brief select {
+  cursor: pointer;
+  padding-inline: 9px;
+}
+#brief textarea {
+  resize: vertical;
+  min-height: 116px;
+  max-height: 45vh;
+}
+#brief #scope {
+  min-height: 86px;
+  height: 86px;
+}
+#brief ::placeholder {
+  color: #a2bdd4;
+  opacity: 1;
+}
+#brief .small {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  gap: 8px;
+  color: var(--soft);
+  margin: 8px 0 0;
+}
+#brief output {
+  white-space: nowrap;
+}
+#brief .privacy {
+  font-size: 14px;
+  color: #cde3f8;
+  margin: 8px 0 0;
+  line-height: 1.5;
+}
+#brief #mail-info {
+  font-size: 13px;
+}
+#brief .privacy strong {
+  color: white;
+}
+#brief .help {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  cursor: pointer;
+  min-height: 44px;
+  margin: 4px 0 -8px;
+}
+#brief .help input {
+  accent-color: var(--yellow);
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  flex: none;
+}
+#brief #budget:disabled {
+  opacity: 0.45;
+}
+#brief .quote-pair .label {
+  font-size: 16px;
+}
+#brief .quote-pair input,
+#brief .quote-pair select {
+  height: 51px;
+}
+#brief .quote-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 25px 0 4px;
+  gap: 14px;
+}
+#brief .quote-actions button {
+  font: 700 17px Space;
+  letter-spacing: -0.03em;
+  display: inline-flex;
+  gap: 11px;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+}
+#brief .quote-actions .btn {
+  box-shadow: 0 4px var(--button-edge);
+  padding: 14px 23px;
+  border-radius: 10px;
+  transform: none;
+  margin-left: auto;
+}
+#brief .quote-actions svg {
+  width: 21px;
+  height: 21px;
+  flex: none;
+}
+#brief .to {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 12px;
+  color: #effaff;
+}
+#brief .to small {
+  display: block;
+  color: var(--soft);
+  font-size: 14px;
+}
+#brief .to strong {
+  font: 700 19px Space;
+}
+#brief .to svg {
+  width: 31px;
+  height: 31px;
+}
+#message {
+  background: #074440;
+  border: 1px solid #297268;
+  border-radius: 15px 15px 3px 15px;
+  padding: 18px 19px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.52;
+  color: #f0fff9;
+}
+#message b {
+  font-weight: 700;
+  color: #b0f7d8;
+}
+#message div:first-child {
+  margin-top: 1.52em;
+}
+#brief .quote-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  justify-content: space-between;
+}
+#brief .quote-tools button {
+  color: #ffef78;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-height: 44px;
+  font: 600 15px Space;
+}
+#brief [role="status"] {
+  font-size: 14px;
+  color: #9dfada;
+  min-height: 1.6em;
+}
+
+/* Both labels occupy the same grid cell, reserving the taller line before validation. */
+#quote-error {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#brief .slot {
+  display: grid;
+  min-width: 0;
+}
+#brief .slot > span {
+  grid-area: 1/1;
+  align-self: center;
+}
+#brief .warning {
+  visibility: hidden;
+  color: #ffbeac;
+  font: 600 14px/1.35 Inter;
+  letter-spacing: -0.015em;
+}
+#brief .alert .warning {
+  visibility: visible;
+}
+#brief .alert .regular {
+  visibility: hidden;
+}
+#brief .small .warning {
+  font-size: 13px;
+}
+#brief legend .warning {
+  font: 700 clamp(22px, 2vw, 28px)/1.2 Space;
+  letter-spacing: -0.04em;
+}
+#brief .choices:has([aria-invalid]) .choice span,
+#brief [aria-invalid="true"] {
+  border-color: #ffb5a0;
+}
+#brief [aria-invalid="true"]:focus-visible {
+  outline: 2px solid #ffb5a0;
+  outline-offset: 1px;
+}
+
+@media (max-width: 1030px) {
+  .contact-stage {
+    width: 93%;
+    grid-template-columns: minmax(0, 36fr) minmax(0, 59fr);
+    column-gap: 5%;
+  }
+  #brief .choice span {
+    padding: 10px;
+    gap: 7px;
+  }
+}
+@media (max-width: 970px) {
+  #brief .quote-pair {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  #brief .quote-pair .label {
+    margin-top: 16px;
+  }
+}
+@media (max-width: 800px) {
+  .contact-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: min(92%, 580px);
+    padding: 32px 0 25px;
+  }
+  .contact-copy {
+    width: 100%;
+  }
+  .contact-copy h2 {
+    font-size: clamp(36px, 9vw, 54px);
+    max-width: 72%;
+  }
+  .contact-copy p {
+    font-size: 16px;
+    max-width: 100%;
+    margin-top: 20px;
+    line-height: 1.48;
+  }
+  .contact-copy .notice {
+    font-size: 14px;
+    margin-bottom: 14px;
+    gap: 6px;
+  }
+  .contact-copy .notice svg {
+    width: 21px;
+    height: 21px;
+  }
+  .contact-copy .flight {
+    position: absolute;
+    right: 2%;
+    top: 28px;
+    width: 27%;
+    margin: 0;
+  }
+  .contact-copy .flight .plane,
+  .contact-copy .flight .trail {
+    display: none;
+  }
+  #brief {
+    width: 100%;
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+  .contact-links {
+    justify-content: center;
+    width: 100%;
+    gap: 0 24px;
+  }
+  .contact-links .contact-email {
+    justify-content: center;
+  }
+  #brief ol {
+    font-size: 13px;
+    margin-bottom: 22px;
+  }
+  #brief li {
+    gap: 5px;
+  }
+  #brief li b {
+    width: 24px;
+    font-size: 13px;
+  }
+  #brief li + li:before {
+    margin: 0 6px 0 10px;
+  }
+  #brief .choices {
+    gap: 8px;
+    margin-top: 14px;
+  }
+  #brief .choice span {
+    gap: 6px;
+    padding: 9px 7px;
+    min-height: 49px;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  #brief .choice i {
+    display: none;
+  }
+  #brief .choice svg {
+    width: 19px;
+    height: 19px;
+  }
+  #brief textarea {
+    line-height: 1.42;
+  }
+  #brief .quote-actions {
+    margin-top: 18px;
+    gap: 8px;
+  }
+  #brief .quote-actions button {
+    font-size: 16px;
+    gap: 6px;
+  }
+  #brief .quote-actions .btn {
+    padding: 13px 14px;
+  }
+  #brief .quote-actions .btn:only-child {
+    width: 100%;
+  }
+  #brief .label {
+    font-size: 17px;
+    margin-top: 17px;
+  }
+  #brief .help {
+    font-size: 14px;
+  }
+  #message {
+    padding: 14px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 379px) {
+  .contact-stage {
+    width: 94%;
+  }
+  #brief {
+    padding: 19px 12px;
+  }
+  #brief .choice svg {
+    display: none;
+  }
+  #brief .choice span {
+    justify-content: center;
+  }
+  #brief li + li:before {
+    margin: 0 3px 0 6px;
+  }
+  #brief li {
+    gap: 3px;
+  }
+  #brief li b {
+    width: 20px;
+    font-size: 12px;
+  }
+  #brief ol {
+    font-size: 12px;
+  }
+  #brief .quote-actions #prev svg {
+    display: none;
+  }
+  #brief .quote-actions .btn {
+    font-size: 15px;
+    padding-inline: 11px;
+  }
+  .contact-copy h2 {
+    font-size: 31px;
+  }
+  .contact-copy .notice {
+    font-size: 13px;
+  }
+  #brief .small {
+    font-size: 12px;
+  }
+}

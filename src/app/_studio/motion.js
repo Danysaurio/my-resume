@@ -12,6 +12,7 @@ export function installMotion(motion, labels) {
     target.addEventListener(event, handler, { ...options, signal });
   }
   const reduced = matchMedia("(prefers-reduced-motion:reduce)");
+  const touch = matchMedia("(pointer: coarse)");
   const work = one("#work"),
     flight = one(".flight"),
     orbit = one(".orbit");
@@ -68,6 +69,7 @@ export function installMotion(motion, labels) {
   }
   function burst(host, x, y, color = "var(--yellow)", count = 9) {
     if (paused || !host) return;
+    if (touch.matches) count = Math.min(count, 4);
     for (let n = 0; n < count; n++) {
       const b = document.createElement("i"),
         angle = (n / count) * 6.283 + 0.2,
@@ -106,12 +108,13 @@ export function installMotion(motion, labels) {
   }
   function ink(path, duration, delay = 0) {
     if (!path) return;
-    const len = path.getTotalLength();
+    // Normalize the stroke without forcing layout during a slide change.
+    path.setAttribute("pathLength", "1");
     animate(
       path,
       [
-        { strokeDasharray: len + " " + len, strokeDashoffset: len },
-        { strokeDasharray: len + " " + len, strokeDashoffset: 0 },
+        { strokeDasharray: "1 1", strokeDashoffset: 1 },
+        { strokeDasharray: "1 1", strokeDashoffset: 0 },
       ],
       duration,
       delay,
@@ -207,6 +210,12 @@ export function installMotion(motion, labels) {
     action = 0;
     work.dataset.project = id;
     if (paused) return;
+    // The selected panel is already visible. Avoid cloning and decoding a
+    // second screenshot under the user's finger on touch devices.
+    if (touch.matches) {
+      if (active === station) act("role0", 1950);
+      return;
+    }
     const figure = one("#" + id + " .case figure"),
       image = figure.querySelector("img");
     const top = old.cloneNode();
@@ -320,7 +329,7 @@ export function installMotion(motion, labels) {
   function paint(now) {
     frame = 0;
     if (!active || paused || document.hidden) return;
-    if (now - last < 1000 / 45) {
+    if (now - last < 1000 / (touch.matches ? 30 : 45) - 1) {
       wake();
       return;
     }
@@ -395,6 +404,16 @@ export function installMotion(motion, labels) {
     player?.dispose();
     player = null;
   });
+  let loadTimer;
+  function scheduleLoad() {
+    clearTimeout(loadTimer);
+    if (paused || player || loading || failed || !inView.size || document.hidden)
+      return;
+    // A smooth jump to Contact can pass through the project section. Keep
+    // the static robot until the user settles instead of starting two draws.
+    if (touch.matches) loadTimer = setTimeout(load, 350);
+    else load();
+  }
   async function load() {
     if (
       signal.aborted ||
@@ -448,7 +467,7 @@ export function installMotion(motion, labels) {
         if (e.intersectionRatio > 0.16) inView.add(e.target);
         else inView.delete(e.target);
       }
-      if (inView.size) load();
+      scheduleLoad();
       dock();
     },
     { threshold: [0, 0.17, 0.55] },
@@ -538,6 +557,7 @@ export function installMotion(motion, labels) {
   } catch {}
   function preferences() {
     paused = reduced.matches || manual;
+    scheduleLoad();
     root.classList.toggle("quiet", paused);
     const label = reduced.matches
       ? labels.reduced
@@ -554,7 +574,6 @@ export function installMotion(motion, labels) {
       orbit.removeAttribute("style");
     } else {
       if (scrollY < innerHeight * 0.55) intro();
-      if (inView.size) load();
       dock();
     }
   }
@@ -567,12 +586,13 @@ export function installMotion(motion, labels) {
   });
   listen(reduced, "change", preferences);
   listen(document, "visibilitychange", () => {
-    if (inView.size) load();
+    scheduleLoad();
     dock();
   });
   preferences();
   return () => {
     lifecycle.abort();
+    clearTimeout(loadTimer);
     for (const observer of [
       lineLength,
       heroObserver,

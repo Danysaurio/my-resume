@@ -21,75 +21,419 @@
   function load(url) {
     const script = document.createElement("script");
     script.async = true;
+    // Both entry scripts support CORS. Let browsers report the source of errors.
+    script.crossOrigin = "anonymous";
     script.src = url;
     document.head.append(script);
   }
 
-  function start() {
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () {
-      window.dataLayer.push(arguments);
+  // Only known services and portfolio slugs may become dimensions. Never
+  // forward free text, mail links, video titles or arbitrary fragments.
+  const services = new Map([
+    ["web", "website"],
+    ["3d", "tour_3d"],
+    ["apps", "app"],
+    ["ia", "automation"],
+    ["videos", "ai_video"],
+  ]);
+  const projects = new Map([
+    ["catedral", "tour_3d"],
+    ["menudigitales", "app"],
+    ["denticita", "app"],
+    ["merkurio", "app"],
+    ["vicoria", "website"],
+    ["ingen", "website"],
+    ["victoria", "interactive"],
+    ["laguna", "interactive"],
+    ["mari-menu", "ai_video"],
+    ["victoria-recepcion", "ai_video"],
+    ["lupita-catalogo", "ai_video"],
+  ]);
+
+  const home = ["/", "/en"].includes(location.pathname);
+  const cv = /\/cv$/.test(location.pathname);
+  const current = location.pathname.split("/").pop();
+  function topic(hash) {
+    const id = hash.startsWith("#contact-") ? hash.slice(9) : "";
+    return services.has(id) || projects.has(id) ? id : "";
+  }
+  const brief = document.querySelector("#contact #brief");
+  // The form owns its entry point, including history navigation. A blank
+  // topic is an explicit generic request, not the previous project.
+  function context() {
+    if (!home) return current;
+    return brief?.dataset.topic ?? topic(location.hash);
+  }
+  const controls = brief?.querySelector("ol");
+  let observer;
+  let viewed;
+  let contactVisible = false;
+  const played = new WeakSet();
+
+  function record(name, stage, subject, placement, channel, quoteFields) {
+    if (choice !== "yes") return;
+    const fields = {
+      funnel_stage: stage,
+      service_name: services.get(subject) || projects.get(subject) || "general",
+      project_name: projects.has(subject) ? subject : "none",
+      cta_location: placement,
+      ...quoteFields,
     };
-    window.gtag("consent", "default", {
-      analytics_storage: "granted",
-      ad_storage: "denied",
-      ad_user_data: "denied",
-      ad_personalization: "denied",
-    });
-    window.gtag("js", new Date());
-    // GA4 counts the document load and outbound links. Hash navigation is
-    // disabled in the stream so a section change isn't another page view.
-    const page = new URL(location.pathname, location.origin);
-    const query = new URLSearchParams(location.search);
-    for (const name of [
-      "utm_source",
-      "utm_medium",
-      "utm_campaign",
-      "utm_content",
-      "utm_term",
-      "utm_id",
-    ]) {
-      const value = query.get(name);
-      if (value && !value.includes("@")) page.searchParams.set(name, value);
+    if (channel) fields.contact_method = channel;
+    window.gtag("event", name, fields);
+    if (!allowReplay) return;
+    for (const [key, value] of Object.entries(fields))
+      window.clarity("set", key, value);
+    window.clarity("event", name);
+  }
+
+  function contactView() {
+    const subject = context();
+    if (document.hidden || viewed === subject) return;
+    viewed = subject;
+    record("contact_view", "contact_view", subject, "contact");
+  }
+
+  function placement(el) {
+    if (el.closest("footer")) return "footer";
+    if (el.closest("#contact")) return cv ? "cv" : "contact";
+    if (el.closest("#servicios")) return "services";
+    if (el.closest("#videos"))
+      return el.closest("dialog") ? "video_player" : "videos";
+    if (el.closest("#work")) return "portfolio";
+    if (
+      el.closest("#experimentos") ||
+      current === "experiments" ||
+      current === "experimentacion"
+    )
+      return "experiments";
+    if (el.closest("header")) return "header";
+    if (home) return "hero";
+    return cv ? "cv" : "project";
+  }
+
+  function trackClick(event) {
+    const el = event.target.closest?.("a[href],button");
+    if (!el) return;
+    const email = el.protocol === "mailto:";
+    // Strict masking alone still captures mailto URLs. Leave the native action intact.
+    if (email) event.stopPropagation();
+    if (event.type !== "click") return;
+    const place = placement(el);
+    let channel;
+    if (email) channel = "email";
+    else if (el.matches("#contact button.copy")) channel = "email_copy";
+    else if (el.hostname === "www.instagram.com") channel = "instagram";
+    else if (el.hostname === "www.linkedin.com") channel = "linkedin";
+    if (channel) {
+      const commercial = home && place === "contact";
+      if (commercial) contactView();
+      record(
+        channel + "_click",
+        commercial
+          ? "contact_click"
+          : cv || email || channel === "email_copy"
+            ? "career"
+            : "social",
+        place === "contact" ? context() : current,
+        place,
+        channel,
+      );
+      return;
     }
-    window.gtag("config", googleId, {
-      page_location: page.href,
-      page_referrer: document.referrer.split(/[?#]/)[0],
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-    });
-    load("https://www.googletagmanager.com/gtag/js?id=" + googleId);
+    if (el.matches("#work .switch")) {
+      if (el.getAttribute("aria-pressed") !== "true")
+        record(
+          "project_select",
+          "explore",
+          el.getAttribute("aria-controls"),
+          place,
+        );
+      return;
+    }
+    if (current === "catedral" && el.matches("nav button")) {
+      record("tour_interaction", "explore", current, "tour");
+      return;
+    }
+    if (el.origin !== location.origin) return;
+    if (el.matches(".offer, .film-offer")) {
+      record("service_select", "service", el.dataset.service, place);
+    }
+    if (el.hash === "#contact" || el.hash.startsWith("#contact-")) {
+      if (!home && !el.matches(".tour-quote, .client-close")) return;
+      const subject =
+        topic(el.hash) || el.dataset.service || (home ? "" : current);
+      const isTour = el.matches(".tour-quote");
+      // Keep generic navigation distinct from an explicit quote request.
+      const similar = el.matches(".similar, .clip-quote, .client-close");
+      record(
+        isTour ? "tour_quote_click" : similar ? "quote_click" : "contact_open",
+        "inquiry",
+        subject,
+        isTour ? "tour" : place,
+      );
+      return;
+    }
+    const slug =
+      el.hash === "#laguna" ? "laguna" : el.pathname.split("/").pop();
+    if (projects.has(slug) && !cv && slug !== current)
+      record("project_open", "explore", slug, place);
+  }
 
-    window.clarity = function () {
-      (window.clarity.q = window.clarity.q || []).push(arguments);
-    };
-    window.clarity("consentv2", {
-      ad_Storage: "denied",
-      analytics_Storage: "granted",
-    });
-    load("https://www.clarity.ms/tag/" + clarityId);
+  function trackVideo(event) {
+    const video = event.target;
+    if (!video.matches?.("#videos video") || played.has(video)) return;
+    played.add(video);
+    record("sample_play", "explore", video.dataset.sample, "video_player");
+  }
 
-    document.addEventListener(
-      "click",
-      (event) => {
-        const link = event.target.closest?.("a[href]");
-        if (!link) return;
-        const network = {
-          "www.instagram.com": "instagram",
-          "www.linkedin.com": "linkedin",
-        }[link.hostname];
-        if (network) window.clarity("event", network + "_click");
+  // Views can repeat when a visitor goes back. Use users per step for the
+  // funnel and event counts for retries. Never read text inputs or the preview.
+  const stepNames = new Map([
+    ["1", "project"],
+    ["2", "details"],
+    ["3", "review"],
+  ]);
+  const errorFields = new Set([
+    "service",
+    "goal",
+    "scope",
+    "when",
+    "budget",
+    "person",
+    "email",
+  ]);
+  let stepObserver;
+  let lastStep;
+  let lastTopic;
+  let started = false;
+
+  function quoteEvent(name, stage, field, channel) {
+    const step = stepNames.get(brief.dataset.step);
+    if (!step) return;
+    const service = brief.querySelector('input[name="service"]:checked')?.value;
+    const fields = { form_step: step };
+    if (services.has(service)) fields.service_name = services.get(service);
+    if (errorFields.has(field)) fields.error_field = field;
+    record(name, stage, context(), "quote_form", channel, fields);
+  }
+
+  function viewStep() {
+    if (!brief || document.hidden) return;
+    const step = stepNames.get(brief.dataset.step);
+    const entry = context();
+    if (entry !== lastTopic) {
+      lastTopic = entry;
+      lastStep = undefined;
+      started = false;
+    }
+    if (!step || step === lastStep) return;
+    lastStep = step;
+    quoteEvent("quote_" + step + "_view", "quote_view");
+  }
+
+  function startQuote() {
+    contactView();
+    viewStep();
+    if (started) return;
+    started = true;
+    quoteEvent("quote_start", "quote_start");
+  }
+
+  function trackQuote(event) {
+    if (!brief || !event.detail || document.hidden) return;
+    const { action, field } = event.detail;
+    const step = stepNames.get(brief.dataset.step);
+    if (!step) return;
+    startQuote();
+    switch (action) {
+      case "service":
+        quoteEvent("quote_service_select", "quote_input");
+        break;
+      case "complete":
+        if (step !== "review")
+          quoteEvent("quote_" + step + "_complete", "quote_complete");
+        break;
+      case "error":
+        if (errorFields.has(field))
+          quoteEvent("quote_validation_error", "quote_error", field);
+        break;
+      case "back":
+        quoteEvent("quote_back", "quote_edit");
+        break;
+      case "edit":
+        quoteEvent("quote_edit", "quote_edit");
+        break;
+      case "copy":
+        quoteEvent("quote_copy", "quote_copy");
+        break;
+      case "whatsapp":
+        if (step === "review")
+          quoteEvent("whatsapp_click", "contact_click", null, "whatsapp");
+        break;
+    }
+  }
+
+  function checkContact() {
+    if (!contactVisible) return;
+    contactView();
+    viewStep();
+  }
+  function observeJourney() {
+    if (!home || !controls) return;
+    // Observe step transitions even when the progress indicator stays in view.
+    brief.addEventListener("input", startQuote);
+    document.addEventListener("dz:quote", trackQuote);
+    stepObserver = new MutationObserver(checkContact);
+    stepObserver.observe(brief, {
+      attributes: true,
+      attributeFilter: ["data-step", "data-topic"],
+    });
+    if (!window.IntersectionObserver) return;
+    document.addEventListener("visibilitychange", checkContact);
+    observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[entries.length - 1];
+        contactVisible = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+        checkContact();
       },
-      true,
+      { threshold: 0.5 },
     );
+    observer.observe(controls);
+  }
+
+  // Only links from the public campaign catalogue can be attributed.
+  // Never let free text reach SDKs that read location.href independently.
+  const campaigns = {
+    utm_source:
+      /^(instagram|ig|tiktok|threads|linkedin|youtube|github|facebook|google|verificacion)$/,
+    utm_medium: /^(social|organic|referral|bio|qa)$/,
+    utm_campaign: /^(perfil|catedral_3d|cv|web|apps|videos|automatizacion)$/,
+    utm_content:
+      /^(reel|story|post|bio)_(catedral|perfil|cv|web|apps|videos|automatizacion)_[0-9]{1,3}$/,
+  };
+  function publicPage(url) {
+    const page = new URL(url.pathname, url.origin);
+    const query = new URLSearchParams(url.search);
+    for (const [name, pattern] of Object.entries(campaigns)) {
+      const value = query.get(name)?.toLowerCase();
+      if (value && pattern.test(value)) page.searchParams.set(name, value);
+    }
+    // These are viewer controls, not campaign parameters. Flags are presence-only.
+    if (/^\/(?:en\/)?catedral$/.test(url.pathname)) {
+      for (const flag of ["calma", "foto"]) {
+        if (query.has(flag)) page.searchParams.set(flag, "");
+      }
+      const view = query.get("vista");
+      if (view && /^[0-4]$/.test(view)) page.searchParams.set("vista", view);
+    }
+    return page;
+  }
+
+  // Clarity reads the original document.referrer, which replaceState cannot
+  // sanitize. Skip replay on this document if it could expose a private URL.
+  const referrer = document.referrer ? new URL(document.referrer) : null;
+  const allowReplay =
+    !referrer ||
+    (referrer.origin === location.origin
+      ? publicPage(referrer).href === referrer.href &&
+        /^\/(?:en\/?|(?:en\/)?(?:cv|catedral|experiments|victoria)|experimentacion|(?:en\/projects|proyectos)\/(?:menudigitales|denticita|merkurio|vicoria|ingen)|(?:experimentacion|en\/experiments)\/victoria)?$/.test(
+          referrer.pathname,
+        )
+      : referrer.href === referrer.origin + "/");
+
+  function cleanLocation() {
+    const page = publicPage(location);
+    const fragment = location.hash.slice(1);
+    const known =
+      topic(location.hash) ||
+      (fragment && document.getElementById(fragment)) ||
+      ["catedral", "laguna", "victoria", "robot", "dz-01"].includes(fragment);
+    const safeURL = page.href + (known ? location.hash : "");
+    if (location.href !== safeURL) {
+      try {
+        history.replaceState(history.state, "", safeURL);
+      } catch {
+        return null;
+      }
+      if (location.href !== safeURL) return null;
+    }
+    return page.href;
+  }
+
+  let initialized = false;
+  function start() {
+    const page = cleanLocation();
+    if (!page) return;
+    window["ga-disable-" + googleId] = false;
+    if (!initialized) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag("consent", "default", {
+        analytics_storage: "granted",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+      });
+      window.gtag("js", new Date());
+      window.gtag("config", googleId, {
+        page_location: page,
+        page_referrer: referrer
+          ? referrer.origin + (allowReplay ? referrer.pathname : "/")
+          : "",
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+      });
+      load("https://www.googletagmanager.com/gtag/js?id=" + googleId);
+
+      if (allowReplay) {
+        window.clarity = function () {
+          (window.clarity.q = window.clarity.q || []).push(arguments);
+        };
+        window.clarity("consentv2", {
+          ad_Storage: "denied",
+          analytics_Storage: "granted",
+        });
+        load("https://www.clarity.ms/tag/" + clarityId);
+      }
+      initialized = true;
+      if (projects.has(current))
+        record("project_view", "project", current, "project");
+    } else {
+      window.gtag("consent", "update", { analytics_storage: "granted" });
+      if (allowReplay) {
+        window.clarity("start");
+        window.clarity("consentv2", {
+          ad_Storage: "denied",
+          analytics_Storage: "granted",
+        });
+      }
+    }
+
+    window.addEventListener("click", trackClick, true);
+    window.addEventListener("contextmenu", trackClick, true);
+    document.addEventListener("playing", trackVideo, true);
+    observeJourney();
   }
 
   function revoke() {
+    if (!initialized) return;
+    window.removeEventListener("click", trackClick, true);
+    window.removeEventListener("contextmenu", trackClick, true);
+    document.removeEventListener("playing", trackVideo, true);
+    document.removeEventListener("visibilitychange", checkContact);
+    observer?.disconnect();
+    stepObserver?.disconnect();
+    brief?.removeEventListener("input", startQuote);
+    document.removeEventListener("dz:quote", trackQuote);
     window["ga-disable-" + googleId] = true;
-    window.clarity("consentv2", {
-      ad_Storage: "denied",
-      analytics_Storage: "denied",
-    });
+    window.gtag("consent", "update", { analytics_storage: "denied" });
+    // Stop replay completely. Cookie denial alone can restart Clarity in
+    // cookieless mode. Keep the document and its in-memory draft intact.
+    if (allowReplay) window.clarity("stop");
+    contactVisible = false;
     for (const pair of document.cookie.split(";")) {
       const name = pair.trim().split("=")[0];
       if (!["_ga", "_ga_" + googleId.slice(2), "_clck", "_clsk"].includes(name))
@@ -98,8 +442,6 @@
         document.cookie = name + "=; Max-Age=0; Path=/" + scope;
       }
     }
-    // Unload both third-party runtimes, including their event listeners.
-    location.reload();
   }
 
   const root = settings.attachShadow({ mode: "open" });
@@ -138,7 +480,7 @@
     if (previous === next) return;
     if (previous === "yes") revoke();
     else if (next === "yes") start();
-    else if (!next) document.body.append(host);
+    if (!next) document.body.append(host);
   }
 
   button.onclick = () => {
@@ -160,9 +502,16 @@
     if (event.key === key || event.key === null) apply(readChoice());
   });
   window.addEventListener("pageshow", (event) => {
-    if (event.persisted && choice === "yes" && readChoice() !== "yes") revoke();
+    if (!event.persisted) return;
+    const next = readChoice();
+    if (next !== choice) apply(next);
   });
 
+  // Clean the original entry before the first fragment navigation. Waiting
+  // for consent would leave the previous address reachable via Back.
+  cleanLocation();
+  window.addEventListener("popstate", cleanLocation, true);
+  window.addEventListener("hashchange", cleanLocation, true);
   if (choice === "yes") start();
   else if (choice !== "no") document.body.append(host);
 })();

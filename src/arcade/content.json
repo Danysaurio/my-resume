@@ -64,8 +64,114 @@
       "caseTitle": "¿Quieres algo así?",
       "casePitch": "Cuéntame qué necesita tu negocio. Podemos partir de lo que viste en {project}.",
       "caseAction": "Hablar de mi proyecto",
-      "contactIntro": "Cuéntame qué quieres crear y para cuándo lo necesitas.",
-      "instagramAction": "Escríbeme por Instagram",
+      "quoteForm": {
+        "notice": "Habla con Daniel Zavala",
+        "heading": [
+          "¿Qué tienes",
+          "en mente?"
+        ],
+        "intro": "Cuéntame qué quieres lograr. Podrás revisar tu mensaje antes de escribirme por WhatsApp.",
+        "tourHeading": [
+          "¿Tu espacio",
+          "en 3D?"
+        ],
+        "tourIntro": "¿Te gustó el recorrido de la Catedral? Cuéntame qué espacio quieres mostrar y dónde está.",
+        "steps": [
+          "Proyecto",
+          "Detalles",
+          "Revisar"
+        ],
+        "project": "¿Qué necesitas?",
+        "services": [
+          "Página web",
+          "Recorrido 3D",
+          "App a la medida",
+          "Automatización",
+          "Video con IA"
+        ],
+        "goal": "¿Qué quieres lograr?",
+        "examples": [
+          "Ej. Tengo una cafetería y quiero que mis clientes puedan ver el menú y reservar desde el celular.",
+          "Ej. Quiero mostrar los salones de mi hotel para que las parejas puedan elegir dónde celebrar su boda.",
+          "Ej. Quiero que mis pacientes puedan agendar una cita y recibir recordatorios en su celular.",
+          "Ej. Cada día paso pedidos de correos a una hoja de cálculo. Quiero reducir el trabajo manual.",
+          "Ej. Quiero presentar mi nueva colección con tres videos verticales para Instagram."
+        ],
+        "goalHint": "Mínimo 40 caracteres",
+        "next": "Continuar",
+        "details": "Define los detalles",
+        "questions": [
+          {
+            "label": "¿Qué secciones o funciones necesitas?",
+            "example": "Menú, reservas en línea y un mapa para llegar.",
+            "summary": "Funciones"
+          },
+          {
+            "label": "¿Qué lugar quieres mostrar y en qué ciudad?",
+            "example": "Un hotel con 12 habitaciones y terraza en Guadalajara.",
+            "summary": "Espacio"
+          },
+          {
+            "label": "¿Qué debe poder hacer el usuario en la app?",
+            "example": "Reservar, pagar y cambiar la fecha de una cita.",
+            "summary": "Funciones"
+          },
+          {
+            "label": "¿Qué herramientas usas y con qué frecuencia?",
+            "example": "Paso pedidos de WhatsApp a Excel todos los días.",
+            "summary": "Proceso actual"
+          },
+          {
+            "label": "¿Cuántos videos necesitas y dónde se publicarán?",
+            "example": "Tres videos de 20 segundos para Instagram y TikTok.",
+            "summary": "Piezas y canales"
+          }
+        ],
+        "scopeHint": "Mínimo 12 caracteres",
+        "when": "Plazo",
+        "times": [
+          "Elige un plazo",
+          "En menos de un mes",
+          "En 1 a 3 meses",
+          "En más de 3 meses",
+          "Tengo flexibilidad"
+        ],
+        "budget": "Presupuesto (MXN)",
+        "amount": "Ej. 25,000",
+        "guide": "Necesito orientación sobre el costo",
+        "name": "Tu nombre",
+        "company": "Negocio (opcional)",
+        "email": "Tu correo",
+        "placeholder": "nombre@ejemplo.com",
+        "emailInfo": "Incluiré tu correo en el mensaje para poder enviarte la propuesta.",
+        "back": "Atrás",
+        "review": "Revisar solicitud",
+        "title": "Revisa tu mensaje",
+        "service": "Servicio",
+        "objective": "Objetivo",
+        "cost": "Presupuesto",
+        "reference": "Referencia",
+        "cathedral": "Catedral de Guadalajara en 3D",
+        "mail": "Correo",
+        "edit": "Editar proyecto",
+        "copy": "Copiar mensaje",
+        "copied": "Mensaje copiado.",
+        "fallback": "Texto seleccionado. Usa la opción Copiar de tu dispositivo.",
+        "channel": "Uso el WhatsApp de INGEN para recibir tus solicitudes.",
+        "confirm": "Para enviarme este mensaje, pulsa Enviar en el chat.",
+        "open": "Abrir WhatsApp",
+        "hello": "¡Hola, Daniel! Soy {name}. Vi tu trabajo en danizavala.com y me gustaría pedirte una cotización.",
+        "fromCompany": "de",
+        "errors": {
+          "service": "Elige un servicio",
+          "goal": "Mín. 40 caracteres y 4 palabras",
+          "scope": "Otro detalle, mín. 12 caracteres",
+          "when": "Elige un plazo",
+          "budget": "Indica un monto en MXN",
+          "person": "Escribe tu nombre",
+          "email": "Escribe un correo válido"
+        }
+      },
       "footer": "Pie de página",
       "backTop": "Volver arriba",
       "location": "Guadalajara, México",
@@ -266,8 +372,114 @@
       "caseTitle": "Want something like this?",
       "casePitch": "Tell me what your business needs. We can use {project} as a starting point.",
       "caseAction": "Discuss my project",
-      "contactIntro": "Tell me what you want to build and when you need it.",
-      "instagramAction": "Message me on Instagram",
+      "quoteForm": {
+        "notice": "Talk to Daniel Zavala",
+        "heading": [
+          "What do you",
+          "have in mind?"
+        ],
+        "intro": "Tell me what you want to achieve. You can review your message before contacting me on WhatsApp.",
+        "tourHeading": [
+          "Your space",
+          "in 3D?"
+        ],
+        "tourIntro": "Did you like the Cathedral tour? Tell me about your space and where it is.",
+        "steps": [
+          "Project",
+          "Details",
+          "Review"
+        ],
+        "project": "What do you need?",
+        "services": [
+          "Website",
+          "3D tour",
+          "Custom app",
+          "Automation",
+          "AI video"
+        ],
+        "goal": "What would you like to achieve?",
+        "examples": [
+          "I run a café and want customers to see our menu and book a table on their phones.",
+          "I want to showcase our hotel so couples can choose a room for their wedding.",
+          "I want my patients to book appointments and receive reminders on their phones.",
+          "I copy orders from emails to a spreadsheet daily. I want to reduce manual work.",
+          "I want to showcase a new collection with three vertical videos for Instagram."
+        ],
+        "goalHint": "At least 40 characters",
+        "next": "Continue",
+        "details": "Project details",
+        "questions": [
+          {
+            "label": "Which pages or features do you need?",
+            "example": "A menu, online bookings and a map.",
+            "summary": "Features"
+          },
+          {
+            "label": "What space do you want to show and in which city?",
+            "example": "A 12-room hotel with a rooftop terrace in Guadalajara.",
+            "summary": "Space"
+          },
+          {
+            "label": "What should users be able to do in the app?",
+            "example": "Book, pay for and reschedule an appointment.",
+            "summary": "Features"
+          },
+          {
+            "label": "Which tools do you use and how often?",
+            "example": "I copy orders from WhatsApp to Excel every day.",
+            "summary": "Current process"
+          },
+          {
+            "label": "How many videos do you need and where will they run?",
+            "example": "Three 20-second clips for Instagram and TikTok.",
+            "summary": "Videos and channels"
+          }
+        ],
+        "scopeHint": "At least 12 characters",
+        "when": "Timeframe",
+        "times": [
+          "Choose a timeframe",
+          "In less than a month",
+          "In 1 to 3 months",
+          "In over 3 months",
+          "I’m flexible"
+        ],
+        "budget": "Budget (MXN)",
+        "amount": "e.g. 25,000",
+        "guide": "I need help estimating the cost",
+        "name": "Your name",
+        "company": "Business (optional)",
+        "email": "Your email",
+        "placeholder": "name@example.com",
+        "emailInfo": "Your email will be included in the message so I can send you a proposal.",
+        "back": "Back",
+        "review": "Review request",
+        "title": "Review your message",
+        "service": "Service",
+        "objective": "Goal",
+        "cost": "Budget",
+        "reference": "Reference",
+        "cathedral": "Guadalajara Cathedral in 3D",
+        "mail": "Email",
+        "edit": "Edit project",
+        "copy": "Copy message",
+        "copied": "Message copied.",
+        "fallback": "Text selected. Use Copy on your device.",
+        "channel": "I use INGEN’s WhatsApp account for project requests.",
+        "confirm": "Press Send in the chat to send me your message.",
+        "open": "Open WhatsApp",
+        "hello": "Hi Daniel! I’m {name}. I saw your work on danizavala.com and would like to request a quote.",
+        "fromCompany": "from",
+        "errors": {
+          "service": "Choose a service",
+          "goal": "Min. 40 characters and 4 words",
+          "scope": "Give a detail in 12+ characters",
+          "when": "Choose a timeframe",
+          "budget": "Enter an amount in MXN",
+          "person": "Enter your name",
+          "email": "Enter a valid email"
+        }
+      },
       "footer": "Footer",
       "backTop": "Back to top",
       "location": "Guadalajara, Mexico",

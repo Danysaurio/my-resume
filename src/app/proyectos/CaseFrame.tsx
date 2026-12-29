@@ -307,7 +307,7 @@ export function Contact({
         {project && (
           <a
             className="button primary client-close"
-            href={pagePath(lang) + "#contact"}
+            href={pagePath(lang) + "#contact-" + project}
           >
             <TbSend className="icon" aria-hidden="true" />
             <span>{t.caseAction}</span>

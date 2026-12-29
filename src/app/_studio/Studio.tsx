@@ -27,10 +27,13 @@ import copy from "@/arcade/content.json";
 import MenuToggle from "../MenuToggle";
 import { Projects, Showcase } from "./Gallery";
 import Videos from "./Videos";
+import QuoteForm from "./QuoteForm";
+import { serviceIds } from "./quoteTopics";
 import MotionToggle from "./MotionToggle";
 import "./studio.css";
 import "./motion.css";
 import "./videos.css";
+import "./quote.css";
 
 const networks = {
   TikTok: TbBrandTiktok,
@@ -243,7 +246,11 @@ function Work({ lang }: { lang: Language }) {
             {t.read}
             <Arrow />
           </a>
-          <a href="#contact" className="plain similar">
+          <a
+            href={"#contact-" + slug}
+            className="plain similar"
+            data-service={slug}
+          >
             {t.similar}
             <Plane />
           </a>
@@ -494,7 +501,12 @@ export default function Studio({ lang }: { lang: Language }) {
         <section id="servicios" className="services" aria-label={t.services}>
           <div className="wrap offer-grid">
             {t.offers.map((offer, i) => (
-              <a href="#contact" key={offer} className="offer">
+              <a
+                href={"#contact-" + serviceIds[i]}
+                key={offer}
+                className="offer"
+                data-service={serviceIds[i]}
+              >
                 <svg className="pixel" viewBox="0 0 24 24" aria-hidden="true">
                   <path
                     d={pixels[i][0]}
@@ -513,7 +525,7 @@ export default function Studio({ lang }: { lang: Language }) {
                 </span>
               </a>
             ))}
-            <a className="film-offer" href="#videos">
+            <a className="film-offer" href="#videos" data-service="videos">
               <svg className="pixel" viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   d="M2 5h20v14H2zM6 5v14M18 5v14M2 9h4m-4 6h4m12-6h4m-4 6h4"
@@ -566,87 +578,65 @@ export default function Studio({ lang }: { lang: Language }) {
           aria-labelledby="ask"
           tabIndex={-1}
         >
-          <div className="wrap contact-stage">
-            <div className="contact-copy">
-              <h2 id="ask">
-                {t.idea}{" "}
-                <em>
-                  {t.mind}
-                  <svg
-                    className="swash"
-                    viewBox="0 0 320 20"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M3 16Q128 0 315 10Q175 7 79 18"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="4"
-                    />
-                  </svg>
-                </em>
-              </h2>
-              <p>{t.contactIntro}</p>
-              <div className="contact-links">
-                <a
-                  className="btn"
-                  href={profiles.Instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
+          <QuoteForm
+            t={t.quoteForm}
+            robot={
+              <div className="flight">
+                <Image
+                  src="/experiments/dz.webp"
+                  width={420}
+                  height={420}
+                  alt=""
+                  unoptimized
+                />
+                <svg
+                  aria-hidden="true"
+                  className="trail"
+                  viewBox="0 0 240 108"
+                  fill="none"
                 >
-                  <TbBrandInstagram aria-hidden="true" />
-                  {t.instagramAction}
-                  <Arrow />
-                </a>
-                <a
-                  className="plain"
-                  href={profiles.LinkedIn}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <TbBrandLinkedin aria-hidden="true" />
-                  LinkedIn
-                  <Arrow />
-                </a>
+                  <path
+                    d="M3 82C74 105 116 40 81 37C35 33 91 157 229 10"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeWidth="2"
+                    strokeDasharray="5 7"
+                  />
+                </svg>
+                <span className="plane">
+                  <TbSend aria-hidden="true" size={42} strokeWidth={1.8} />
+                </span>
+                <Spark />
+                <Spark />
+                <Spark />
               </div>
+            }
+          >
+            <div className="contact-links">
+              <a
+                className="plain"
+                href={profiles.Instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <TbBrandInstagram aria-hidden="true" />
+                Instagram
+              </a>
+              <a
+                className="plain"
+                href={profiles.LinkedIn}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <TbBrandLinkedin aria-hidden="true" />
+                LinkedIn
+              </a>
               <a className="contact-email" href="mailto:danyzavala94@gmail.com">
-                <TbMail size={22} aria-hidden="true" />
+                <TbMail aria-hidden="true" />
                 danyzavala94@gmail.com
               </a>
             </div>
-            <div className="flight">
-              <Image
-                src="/experiments/dz.webp"
-                width={420}
-                height={420}
-                alt=""
-                unoptimized
-              />
-              <svg
-                aria-hidden="true"
-                className="trail"
-                viewBox="0 0 240 108"
-                fill="none"
-              >
-                <path
-                  d="M3 82C74 105 116 40 81 37C35 33 91 157 229 10"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeWidth="2"
-                  strokeDasharray="5 7"
-                />
-              </svg>
-              <span className="plane">
-                <TbSend aria-hidden="true" size={42} strokeWidth={1.8} />
-              </span>
-              <Spark />
-              <Spark />
-              <Spark />
-            </div>
-          </div>
+          </QuoteForm>
         </section>
       </main>
       <footer className="base">

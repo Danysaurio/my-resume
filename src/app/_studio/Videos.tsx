@@ -49,7 +49,8 @@ export default function Videos({ t }: { t: VideoCopy }) {
   const quote = (
     <a
       className="btn clip-quote"
-      href="#contact"
+      data-service={film?.id ?? "videos"}
+      href={"#contact-" + (film?.id ?? "videos")}
       onClick={(event) => {
         if (
           !event.metaKey &&
@@ -147,6 +148,7 @@ export default function Videos({ t }: { t: VideoCopy }) {
             </div>
             <div className="screen">
               <video
+                data-sample={film?.id}
                 controls
                 playsInline
                 preload="none"
