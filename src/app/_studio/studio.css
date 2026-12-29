@@ -182,6 +182,9 @@ img {
   background-size: 44px 44px;
   mask-image: linear-gradient(100deg, #0003 10%, #0009 50%, black);
 }
+.sky > header {
+  container: masthead / inline-size;
+}
 .top {
   height: 94px;
   position: relative;
@@ -263,7 +266,7 @@ img {
 .hero {
   position: relative;
   display: grid;
-  grid-template-columns: 51fr 49fr;
+  grid-template-columns: minmax(0, 51fr) minmax(0, 49fr);
   align-items: center;
   padding: clamp(40px, 4.2vw, 72px) 0 clamp(56px, 5.3vw, 90px);
 }
@@ -318,7 +321,7 @@ em {
 h1 em {
   display: inline-block;
   position: relative;
-  white-space: nowrap;
+  max-width: 100%;
 }
 .swash {
   position: absolute;
@@ -404,7 +407,7 @@ p {
     600 clamp(19px, 1.72vw, 28px)/1 Hand,
     cursive;
   transform: rotate(-6deg);
-  white-space: nowrap;
+  max-width: 100%;
 }
 .scribble .icon {
   width: 0.84em;
@@ -580,7 +583,7 @@ h3 {
 }
 .workgrid {
   display: grid;
-  grid-template-columns: 32fr 62fr;
+  grid-template-columns: minmax(0, 32fr) minmax(0, 62fr);
   gap: 6%;
   margin-top: 46px;
   align-items: start;
@@ -764,7 +767,8 @@ h3 {
     font-size: 16px;
   }
 }
-@media (max-width: 1000px) {
+/* At 16px this is 1000px. Text-only zoom also needs the compact menu. */
+@container masthead (width <= 62.5em) {
   .top {
     height: 80px;
   }
@@ -796,6 +800,8 @@ h3 {
   .navlinks a {
     padding: 14px 0;
   }
+}
+@media (max-width: 1000px) {
   .arrows {
     inset-inline: 0;
   }
@@ -1336,6 +1342,7 @@ h3 {
 .footer-bottom {
   justify-content: space-between;
   gap: 24px;
+  flex-wrap: wrap;
 }
 .footer-top {
   padding-block: 36px 29px;
@@ -1346,6 +1353,9 @@ h3 {
   min-height: 44px;
 }
 .base nav {
+  flex-wrap: wrap;
+  justify-content: center;
+  min-width: 0;
   gap: clamp(20px, 3vw, 50px);
   margin-inline: auto;
   font: 500 16px Space;

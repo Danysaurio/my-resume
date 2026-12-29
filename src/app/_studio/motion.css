@@ -280,11 +280,29 @@
   display: flex;
   align-items: center;
   text-align: center;
+  min-width: 0;
 }
 .caption {
   padding-inline: 50px;
 }
-@media (max-width: 1000px) {
+.hero,
+.block,
+.services {
+  overflow-wrap: anywhere;
+}
+.actions,
+.case-text,
+.pair,
+.offer small {
+  flex-wrap: wrap;
+}
+.offer > span,
+.film-offer > span,
+.case-actions {
+  min-width: 0;
+  max-width: 100%;
+}
+@container masthead (width <= 62.5em) {
   .top {
     height: auto;
     min-height: 80px;
@@ -293,7 +311,7 @@
     padding-block: 10px;
   }
   .top .tools {
-    gap: 4px;
+    gap: max(4px, 0.5em);
     max-width: 100%;
     margin-left: auto;
     flex-wrap: wrap;
@@ -313,14 +331,16 @@
   .top :focus-visible {
     outline-offset: 0;
   }
-  .top .brand,
+  .top .brand {
+    white-space: normal;
+    max-width: 100%;
+  }
+}
+@media (max-width: 1000px) {
   .base .brand {
     white-space: normal;
     max-width: 100%;
   }
-  .hero,
-  .services,
-  .block,
   .inquire,
   .base,
   .top {
@@ -331,16 +351,10 @@
   .hero > *,
   .pair > *,
   .case-text > *,
-  .case-actions,
-  .offer > span,
   .switch > span {
     min-width: 0;
     max-width: 100%;
   }
-  .hero {
-    grid-template-columns: minmax(0, 51fr) minmax(0, 49fr);
-  }
-  h1 em,
   .offer {
     white-space: normal;
     max-width: 100%;
@@ -354,10 +368,7 @@
   .brand img {
     flex: none;
   }
-  .actions,
-  .case-actions,
-  .case-text,
-  .pair {
+  .case-actions {
     flex-wrap: wrap;
   }
   .actions .btn {
@@ -379,10 +390,6 @@
   }
   .base .footer-top {
     grid-template-columns: minmax(0, 1fr) auto;
-  }
-  .base nav,
-  .footer-bottom {
-    flex-wrap: wrap;
   }
   .base .network {
     max-width: 100%;
@@ -421,9 +428,6 @@
   }
   .base nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .offer small {
-    flex-wrap: wrap;
   }
   .plain .icon,
   .btn .icon {

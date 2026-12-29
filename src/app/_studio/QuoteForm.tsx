@@ -31,6 +31,21 @@ type Step = 1 | 2 | 3;
 const icons = [TbBrowser, TbCube, TbDeviceMobile, TbRobot, TbVideo];
 const clean = (value: string) => value.trim().replace(/\s+/gu, " ");
 
+// Accept common MXN notation without rounding cents or stripping arbitrary text.
+function wholePesos(value: string) {
+  const amount = value
+    .trim()
+    .replace(/^MXN|MXN$/i, "")
+    .trim()
+    .replace(/^\$\s*/, "");
+  if (
+    !/^(?:[1-9]\d{0,10}|[1-9]\d{0,2}(?:,\d{3}){1,3})(?:\.0{1,2})?$/.test(amount)
+  )
+    return null;
+  const pesos = Number(amount.replaceAll(",", ""));
+  return pesos < 100_000_000_000 ? pesos : null;
+}
+
 // Only categorical interaction data crosses this boundary. The consent-gated
 // listener in measurement.js decides whether to record it.
 function signal(
@@ -40,23 +55,6 @@ function signal(
 ) {
   document.dispatchEvent(
     new CustomEvent("dz:quote", { detail: { action, field } }),
-  );
-}
-
-function Hint({
-  children,
-  warning,
-  invalid,
-}: {
-  children: ReactNode;
-  warning: string;
-  invalid: boolean;
-}) {
-  return (
-    <span className={"slot" + (invalid ? " alert" : "")}>
-      <span className="regular">{children}</span>
-      <span className="warning">{warning}</span>
-    </span>
   );
 }
 
@@ -78,7 +76,11 @@ export default function QuoteForm({
   const [goal, setGoal] = useState("");
   const [scopes, setScopes] = useState<Record<string, string>>({});
   const [guide, setGuide] = useState(false);
-  const [error, setError] = useState<Field | null>(null);
+  const [error, setError] = useState<{
+    field: Field;
+    message: string;
+    attempt: number;
+  } | null>(null);
   const [summary, setSummary] = useState<{
     intro: string;
     items: string[][];
@@ -90,6 +92,12 @@ export default function QuoteForm({
   const tour = source === "catedral" && service === "3d";
   const heading = tour ? t.tourHeading : t.heading;
   const scope = scopes[service] ?? "";
+  const objective = clean(goal);
+  const goalShort = t.goalShort.replace("{count}", String(objective.length));
+  // The browser's 500-character limit counts every keystroke. Explain when
+  // extra whitespace makes that count differ from the required minimum.
+  const goalHelp =
+    goal.length >= 40 && objective.length < 40 ? goalShort : t.goalHint;
 
   useEffect(() => {
     function applyTopic() {
@@ -131,11 +139,14 @@ export default function QuoteForm({
     if (!host) return;
     if (error) {
       const field = host.querySelector<HTMLElement>(
-        error === "service" ? 'input[name="service"]' : "#" + error,
+        error.field === "service" ? 'input[name="service"]' : "#" + error.field,
       );
       field?.focus({ preventScroll: true });
       const rect = field?.getBoundingClientRect();
-      if (rect && (rect.top < 48 || rect.bottom > innerHeight - 8))
+      const warning = host.querySelector(".alert")?.getBoundingClientRect();
+      const outside = (box?: DOMRect) =>
+        box && (box.top < 12 || box.bottom > innerHeight - 12);
+      if (outside(rect) || outside(warning))
         field?.scrollIntoView({ block: "center", behavior: "instant" });
     } else if (focusStep.current) {
       focusStep.current = false;
@@ -153,20 +164,20 @@ export default function QuoteForm({
     setStep(to);
     if (to !== 3) setSummary(null);
   }
-  function invalid(field: Field) {
-    setError(field);
+  function invalid(field: Field, message = t.errors[field]) {
+    // Repeating the same error must still restore focus and announce it.
+    setError((last) => ({ field, message, attempt: (last?.attempt ?? 0) + 1 }));
     signal("error", field);
   }
   function advance() {
     if (step === 1) {
       if (!service) return invalid("service");
-      const text = clean(goal);
-      if (
-        text.length < 40 ||
-        !/\p{L}/u.test(text) ||
-        new Set(text.toLowerCase().split(" ")).size < 4
-      )
-        return invalid("goal");
+      if (objective.length < 40) return invalid("goal", goalShort);
+      const words = objective
+        .normalize()
+        .toLowerCase()
+        .match(/\p{L}[\p{L}\p{M}\p{N}]*/gu);
+      if (new Set(words).size < 4) return invalid("goal");
       signal("complete");
       move(2);
       return;
@@ -175,7 +186,7 @@ export default function QuoteForm({
     const when = brief.current.querySelector<HTMLSelectElement>("#when")!;
     const input = (id: string) =>
       brief.current!.querySelector<HTMLInputElement>("#" + id)!;
-    const amount = input("budget").value.trim();
+    const amount = guide ? null : wholePesos(input("budget").value);
     const name = clean(input("person").value),
       company = clean(input("company").value),
       email = input("email");
@@ -183,29 +194,26 @@ export default function QuoteForm({
     if (
       detail.length < 12 ||
       !/\p{L}/u.test(detail) ||
-      detail.toLowerCase() === clean(goal).toLowerCase()
+      detail.toLowerCase() === objective.toLowerCase()
     )
       return invalid("scope");
     if (!when.value) return invalid("when");
-    if (
-      !guide &&
-      !/^(?:[1-9]\d{0,10}|[1-9]\d{0,2}(?:,\d{3}){1,3})$/.test(amount)
-    )
-      return invalid("budget");
+    if (!guide && amount === null) return invalid("budget");
     if (!/\p{L}/u.test(name)) return invalid("person");
     if (!email.validity.valid || !/^.+@[^@\s]+\.[^@\s]+$/.test(email.value))
       return invalid("email");
     const from = company ? [name, t.fromCompany, company].join(" ") : name;
-    const price = guide
-      ? t.guide
-      : Number(amount.replaceAll(",", "")).toLocaleString("es-MX", {
-          style: "currency",
-          currency: "MXN",
-          maximumFractionDigits: 0,
-        }) + " MXN";
+    const price =
+      amount === null
+        ? t.guide
+        : amount.toLocaleString("es-MX", {
+            style: "currency",
+            currency: "MXN",
+            maximumFractionDigits: 0,
+          }) + " MXN";
     const items = [
       [t.service, t.services[index]],
-      [t.objective, clean(goal)],
+      [t.objective, objective],
       [question.summary, detail],
       [t.when, t.times[Number(when.value)]],
       [t.cost, price],
@@ -251,14 +259,28 @@ export default function QuoteForm({
     }
   }
   function hint(field: Field, label: string) {
+    const failed = error?.field === field;
+    // Share one grid cell so the tallest translated message reserves the space.
+    const warnings =
+      field === "goal" ? [t.errors.goal, goalShort] : [t.errors[field]];
     return (
-      <Hint invalid={error === field} warning={t.errors[field]}>
-        {label}
-      </Hint>
+      <span className={"slot" + (failed ? " alert" : "")}>
+        <span className="regular">{label}</span>
+        {warnings.map((warning, index) => (
+          <span
+            key={index}
+            className="warning"
+            aria-hidden="true"
+            data-active={failed && error.message === warning}
+          >
+            {warning}
+          </span>
+        ))}
+      </span>
     );
   }
   function validation(field: Field) {
-    return error === field
+    return error?.field === field
       ? { "aria-invalid": true, "aria-errormessage": "quote-error" }
       : {};
   }
@@ -380,7 +402,7 @@ export default function QuoteForm({
               {...validation("goal")}
             />
             <div className="small" id="goal-help">
-              {hint("goal", t.goalHint)}
+              {hint("goal", goalHelp)}
               <output aria-live="off">{goal.length} / 500</output>
             </div>
           </fieldset>
@@ -430,7 +452,6 @@ export default function QuoteForm({
                   disabled={guide}
                   required={!guide}
                   inputMode="numeric"
-                  maxLength={14}
                   placeholder={t.amount}
                   {...validation("budget")}
                 />
@@ -535,8 +556,8 @@ export default function QuoteForm({
               </p>
             </fieldset>
           )}
-          <p id="quote-error" role="alert">
-            {error ? t.errors[error] : ""}
+          <p id="quote-error" role="alert" aria-atomic="true">
+            {error && <span key={error.attempt}>{error.message}</span>}
           </p>
           <div className="quote-actions">
             {step > 1 && (

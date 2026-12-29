@@ -457,13 +457,22 @@
   const panel = host.attachShadow({ mode: "open" });
   panel.innerHTML = `
     <style>
-      :host{all:initial;position:fixed;z-index:2147483646;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));font:14px system-ui;color:#f1f7ff;width:min(420px,100vw - 24px);pointer-events:auto}
+      :host{all:initial;position:fixed;z-index:2147483646;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));font:14px system-ui;color:#f1f7ff;width:min(420px,100vw - 24px,var(--room-x,420px));pointer-events:auto}
+      :host([data-top]){top:max(12px,env(safe-area-inset-top));bottom:auto}
+      :host([data-right]){right:max(12px,env(safe-area-inset-right));left:auto}
       section{box-sizing:border-box;border:1px solid #416384;border-radius:16px;background:#062f56;box-shadow:0 12px 36px #00152d66;padding:20px;max-height:85dvh;overflow:auto}
       h2{font-size:19px;margin:0;letter-spacing:-.4px}span{color:#fff171}
-      p{color:#d4e5f5;line-height:1.5;margin:8px 0 16px}div{display:flex;gap:10px}
+      p{color:#d4e5f5;line-height:1.5;margin:8px 0 16px}div{display:flex;flex-wrap:wrap;gap:10px}
       button{font:600 15px system-ui;min-height:44px;flex:1;border-radius:9px;background:transparent;color:inherit;border:1px solid #829eba;cursor:pointer;padding:0 14px}
       button+button{background:#fff171;border-color:#fff171;color:#002345}button:hover{text-decoration:underline}
       button:focus-visible{outline:3px solid #6de8fc;outline-offset:3px}
+      @media(max-height:500px),(max-width:360px){section{padding:12px}h2{font-size:17px}p{margin-block:6px 12px;line-height:1.35}button{padding-inline:8px}}
+      @media(min-width:480px) and (max-height:420px){
+        :host([data-form]){width:min(620px,100vw - 24px)}
+        :host([data-form]) section{display:grid;grid-template-columns:1fr auto;gap:4px 14px}
+        :host([data-form]) p{margin:0}
+        :host([data-form]) div{grid-area:1/2/3/3;flex-direction:column}
+      }
     </style>
     <section role="dialog" aria-labelledby="prompt" aria-describedby="purpose">
       <h2 id="prompt">${english ? "Help me <span>improve this site?</span>" : "¿Me ayudas a <span>mejorar el sitio?</span>"}</h2>
@@ -472,19 +481,94 @@
       <button type="button" value="yes">${english ? "Accept" : "Aceptar"}</button></div>
     </section>`;
 
+  // Keep the notice non-modal. After native focus scrolling, leave the focused
+  // control and its outline clear, even on fixed-height pages like the CV.
+  function avoidFocus() {
+    const active = document.activeElement;
+    if (
+      !host.isConnected ||
+      !active ||
+      active === host ||
+      active === document.body
+    )
+      return;
+    const form = active.closest("#brief");
+    host.toggleAttribute("data-form", !!form);
+    const field = active.getBoundingClientRect();
+    // Protect the question and the inline error along with the focused input.
+    const label = form && active.labels?.[0];
+    const error = active.matches('[aria-invalid="true"]')
+      ? form?.querySelector(".alert")
+      : null;
+    const hint = error?.getBoundingClientRect() ?? field;
+    const left = Math.min(field.left, hint.left);
+    const right = Math.max(field.right, hint.right);
+    const top = Math.min(
+      field.top,
+      hint.top,
+      label?.getBoundingClientRect().top ?? field.top,
+    );
+    const bottom = Math.max(field.bottom, hint.bottom);
+    const notice = host.getBoundingClientRect();
+    if (
+      left > notice.right + 8 ||
+      right < notice.left - 8 ||
+      top > notice.bottom + 8 ||
+      bottom < notice.top - 8
+    )
+      return;
+    const below = innerHeight - bottom;
+    const after = innerWidth - right;
+    // Tall links (e.g. video covers in landscape) need room beside them.
+    const space = Math.max(left, after) - 24;
+    const gap = notice.height + 24 - Math.max(top, below);
+    const beside = gap > 0 && space >= 240 && !form;
+    const above = top > below;
+    host.toggleAttribute("data-top", above);
+    host.toggleAttribute("data-right", beside && after > left);
+    host.style.setProperty("--room-x", (beside ? space : 420) + "px");
+    if (!beside && gap > 0 && bottom - top + notice.height + 24 < innerHeight) {
+      window.scrollBy({ top: above ? -gap : gap, behavior: "instant" });
+    }
+  }
+  let focusFrame;
+  function onFocus() {
+    cancelAnimationFrame(focusFrame);
+    focusFrame = requestAnimationFrame(avoidFocus);
+  }
+  function onValidation(event) {
+    // Pressing Enter in the invalid input does not cause another focusin.
+    if (event.detail?.action === "error") onFocus();
+  }
+  function showNotice() {
+    host.removeAttribute("data-top");
+    host.removeAttribute("data-right");
+    host.removeAttribute("data-form");
+    host.style.removeProperty("--room-x");
+    document.body.prepend(host);
+    document.addEventListener("focusin", onFocus);
+    document.addEventListener("dz:quote", onValidation);
+    window.addEventListener("resize", onFocus);
+    onFocus();
+  }
+
   let choice = readChoice();
   function apply(next) {
     const previous = choice;
     choice = next;
     host.remove();
+    cancelAnimationFrame(focusFrame);
+    document.removeEventListener("focusin", onFocus);
+    document.removeEventListener("dz:quote", onValidation);
+    window.removeEventListener("resize", onFocus);
     if (previous === next) return;
     if (previous === "yes") revoke();
     else if (next === "yes") start();
-    if (!next) document.body.append(host);
+    if (!next) showNotice();
   }
 
   button.onclick = () => {
-    document.body.append(host);
+    showNotice();
     panel.querySelector("button").focus();
   };
   panel.addEventListener("click", (event) => {
@@ -513,5 +597,5 @@
   window.addEventListener("popstate", cleanLocation, true);
   window.addEventListener("hashchange", cleanLocation, true);
   if (choice === "yes") start();
-  else if (choice !== "no") document.body.append(host);
+  else if (choice !== "no") showNotice();
 })();

@@ -88,6 +88,48 @@ const site = "https://www.danizavala.com",
       await p.locator("[data-privacy] button").waitFor({ state: "attached" });
     };
     const button = (name) => p.getByRole("button", { name, exact: true });
+    async function checkNoticeFocus() {
+      const next = p.locator("#next");
+      await next.evaluate((el) => {
+        el.scrollIntoView({ block: "end", behavior: "instant" });
+        el.focus({ preventScroll: true });
+      });
+      await p.waitForFunction(() => {
+        const el = document.activeElement;
+        const box = el.getBoundingClientRect();
+        return (
+          el.id === "next" &&
+          [box.top + 1, box.bottom - 1].every((y) =>
+            el.contains(document.elementFromPoint(box.x + box.width / 2, y)),
+          )
+        );
+      });
+    }
+    async function checkNoticeAndError() {
+      const viewport = p.viewportSize();
+      await p.setViewportSize({ width: 568, height: 320 });
+      await p.locator('#brief input[value="web"]').press("Space");
+      for (let attempt = 0; attempt < 2; attempt++) {
+        await p.locator("#next").press("Enter");
+        await p.waitForFunction(() => {
+          const field = document.activeElement;
+          const hint = document.querySelector(
+            '#goal-help .warning[data-active="true"]',
+          );
+          const question = field.labels?.[0];
+          if (field.id !== "goal" || !question || !hint) return false;
+          return [question, field, hint].every((el) => {
+            const box = el.getBoundingClientRect();
+            return [box.top + 1, box.bottom - 1].every((y) =>
+              el.contains(document.elementFromPoint(box.x + box.width / 2, y)),
+            );
+          });
+        });
+      }
+      assert.equal(await button("Rechazar").isVisible(), true);
+      assert.equal(requests.length, 0);
+      await p.setViewportSize(viewport);
+    }
     const logs = async () =>
       p.evaluate(() =>
         window.dataLayer
@@ -122,16 +164,53 @@ const site = "https://www.danizavala.com",
           window.dataLayer.some((a) => a[1] === "quote_project_view"),
         );
       await tap('input[value="web"]');
+      if (!consent) {
+        await p.emulateMedia({ forcedColors: "active" });
+        const selected = p.locator("#brief input:checked");
+        assert.equal(
+          await selected.evaluate((el) => getComputedStyle(el).opacity),
+          "1",
+        );
+        await p.emulateMedia({ forcedColors: "none" });
+        await fill("goal", "Automatización ".repeat(4));
+        await tap("#next");
+        assert.match(
+          await p.locator("#quote-error").innerText(),
+          /4 palabras distintas/,
+        );
+      }
       await fill("goal", " ".repeat(480) + "abc def ghi jkl mno pqr stu");
       assert.equal(
         await p.locator("#goal-help output").textContent(),
         "500 / 500",
       );
+      if (!consent) {
+        const expected = (await p.locator("#goal").inputValue()).trim().length;
+        const help = await p.locator("#goal-help .regular").innerText();
+        assert.match(help, new RegExp(`^${expected} de 40`));
+        await tap("#next");
+        assert.equal(await p.locator("#quote-error").innerText(), help);
+      }
       await fill(
         "goal",
         "PrivateGoal A new web page for our small boutique hotel",
       );
       await tap("#next");
+      if (!consent) {
+        for (let attempt = 0; attempt < 2; attempt++) {
+          await tap("#next");
+          assert.equal(
+            await p.evaluate(() => document.activeElement.id),
+            "scope",
+          );
+          assert(
+            await p.locator("#scope-help .alert").evaluate((el) => {
+              const box = el.getBoundingClientRect();
+              return box.top >= 0 && box.bottom <= innerHeight;
+            }),
+          );
+        }
+      }
       await fill("scope", " ".repeat(205) + "abc def ghi jkl mno pqr stu");
       assert.equal(
         await p.locator("#scope-help output").textContent(),
@@ -139,7 +218,16 @@ const site = "https://www.danizavala.com",
       );
       await fill("scope", "PrivateScope online room reservations");
       await p.locator("#when").selectOption("2");
-      await fill("budget", "81732");
+      if (!consent) {
+        await fill("budget", "81,732.50");
+        await tap("#next");
+        assert.equal(
+          await p.evaluate(() => document.activeElement.id),
+          "budget",
+        );
+        assert.equal(await p.locator("#budget").inputValue(), "81,732.50");
+      }
+      await fill("budget", consent ? "81,732.00" : "$81,732");
       await fill("person", "PrivateName");
       await fill("company", "PrivateCompany");
       await fill("email", "invalid");
@@ -147,6 +235,12 @@ const site = "https://www.danizavala.com",
       assert.equal(
         await p.locator("#email").getAttribute("aria-invalid"),
         "true",
+      );
+      assert.equal(
+        await p
+          .getByRole("textbox", { name: /^(Tu correo|Your email)$/ })
+          .count(),
+        1,
       );
       await fill("email", "private+customer@example.org");
       await tap("#next");
@@ -181,6 +275,7 @@ const site = "https://www.danizavala.com",
       assert.equal(target.searchParams.get("text"), result.copy);
       assert.match(result.copy, /Daniel/);
       assert.match(result.copy, /UpdatedName/);
+      assert.match(result.copy, /\$81,732 MXN/);
       assert.match(result.copy, /private\+customer@example.org/);
       assert.doesNotMatch(
         result.queues,
@@ -248,6 +343,8 @@ const site = "https://www.danizavala.com",
       ),
     );
     await button("Aceptar").waitFor();
+    await checkNoticeFocus();
+    await checkNoticeAndError();
     await p
       .locator(".offer")
       .first()
@@ -489,8 +586,34 @@ const site = "https://www.danizavala.com",
     await go("/");
     await p.locator(".contact-email").tap();
     assert.equal(await p.evaluate(() => typeof window.gtag), "undefined");
+    // Unlike viewport zoom, text enlargement can require the compact menu on desktop.
+    for (const home of ["/", "/en"]) {
+      for (const width of [1440, 1024, 390, 320]) {
+        await p.setViewportSize({ width, height: 900 });
+        await go(home);
+        await p.evaluate(async () => {
+          await document.fonts.ready;
+          const sizes = Array.from(
+            document.querySelectorAll("body *:not(svg, svg *)"),
+            (el) => [el, parseFloat(getComputedStyle(el).fontSize)],
+          );
+          for (const [el, size] of sizes) el.style.fontSize = size * 2 + "px";
+        });
+        if (width === 1440) {
+          const talk = await p.locator(".top .btn").boundingBox();
+          assert(talk && talk.x >= 0 && talk.x + talk.width <= width);
+        }
+        assert(await p.locator(".hamburger").isVisible());
+        await p.waitForFunction(
+          (w) => document.documentElement.scrollWidth <= w,
+          width,
+        );
+      }
+    }
     assert.deepEqual(errors, []);
-    console.log("CV isolated, consent withdrawal OK");
+    console.log(
+      "CV isolated, consent withdrawal, text scaling and quote accessibility OK",
+    );
   } finally {
     await b.close();
   }

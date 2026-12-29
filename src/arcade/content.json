@@ -97,7 +97,8 @@
           "Ej. Cada día paso pedidos de correos a una hoja de cálculo. Quiero reducir el trabajo manual.",
           "Ej. Quiero presentar mi nueva colección con tres videos verticales para Instagram."
         ],
-        "goalHint": "Mínimo 40 caracteres",
+        "goalHint": "Mínimo 40 caracteres y 4 palabras distintas",
+        "goalShort": "{count} de 40 caracteres sin espacios extra",
         "next": "Continuar",
         "details": "Define los detalles",
         "questions": [
@@ -164,10 +165,10 @@
         "fromCompany": "de",
         "errors": {
           "service": "Elige un servicio",
-          "goal": "Mín. 40 caracteres y 4 palabras",
+          "goal": "Usa al menos 4 palabras distintas",
           "scope": "Otro detalle, mín. 12 caracteres",
           "when": "Elige un plazo",
-          "budget": "Indica un monto en MXN",
+          "budget": "Usa pesos enteros, ej. 10000",
           "person": "Escribe tu nombre",
           "email": "Escribe un correo válido"
         }
@@ -405,7 +406,8 @@
           "I copy orders from emails to a spreadsheet daily. I want to reduce manual work.",
           "I want to showcase a new collection with three vertical videos for Instagram."
         ],
-        "goalHint": "At least 40 characters",
+        "goalHint": "At least 40 characters and 4 different words",
+        "goalShort": "{count} of 40 characters, excluding extra spaces",
         "next": "Continue",
         "details": "Project details",
         "questions": [
@@ -472,10 +474,10 @@
         "fromCompany": "from",
         "errors": {
           "service": "Choose a service",
-          "goal": "Min. 40 characters and 4 words",
+          "goal": "Use at least 4 different words",
           "scope": "Give a detail in 12+ characters",
           "when": "Choose a timeframe",
-          "budget": "Enter an amount in MXN",
+          "budget": "Use whole pesos, e.g. 10000",
           "person": "Enter your name",
           "email": "Enter a valid email"
         }

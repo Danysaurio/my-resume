@@ -53,7 +53,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #deefff;
+  color: var(--contact-copy);
   min-height: 44px;
   font: 600 16px Space;
   letter-spacing: -0.025em;
@@ -85,6 +85,9 @@
 }
 
 #brief {
+  --error: #ffb5a0;
+  --selected: #193d52;
+  container: quote / inline-size;
   scroll-margin-top: 18px;
   grid-column: 2;
   grid-row: 1/3;
@@ -122,6 +125,7 @@
   margin: 0 4% 0 7%;
 }
 #brief li b {
+  flex: none;
   display: grid;
   place-items: center;
   border: 1px solid #5882a6;
@@ -212,7 +216,7 @@
 }
 #brief .choice input:checked + span {
   color: var(--yellow);
-  background: #193d52;
+  background: var(--selected);
   border-color: var(--yellow);
   box-shadow: inset 0 0 0 1px var(--yellow);
 }
@@ -222,7 +226,7 @@
 #brief .choice input:checked + span i {
   background: var(--yellow);
   border-color: var(--yellow);
-  box-shadow: inset 0 0 0 3px #193d52;
+  box-shadow: inset 0 0 0 3px var(--selected);
 }
 #brief .choice input:focus-visible + span,
 #brief :is(input:not([type="radio"]), button, textarea, select):focus-visible {
@@ -260,6 +264,13 @@
   min-height: 86px;
   height: 86px;
 }
+/* In landscape, leave room for the question and feedback around the input. */
+@media (max-height: 400px) {
+  #brief #goal {
+    min-height: 94px;
+    height: clamp(94px, 30dvh, 116px);
+  }
+}
 #brief ::placeholder {
   color: #a2bdd4;
   opacity: 1;
@@ -273,6 +284,9 @@
   margin: 8px 0 0;
 }
 #brief output {
+  min-width: 9ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 #brief .privacy {
@@ -311,10 +325,11 @@
 }
 #brief .quote-pair input,
 #brief .quote-pair select {
-  height: 51px;
+  min-height: 51px;
 }
 #brief .quote-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   margin: 25px 0 4px;
@@ -416,15 +431,18 @@
 }
 #brief .warning {
   visibility: hidden;
-  color: #ffbeac;
+  color: var(--error);
   font: 600 14px/1.35 Inter;
   letter-spacing: -0.015em;
 }
-#brief .alert .warning {
+#brief .warning[data-active="true"] {
   visibility: visible;
 }
 #brief .alert .regular {
-  visibility: hidden;
+  /* Keep the original label in the accessibility tree during validation. */
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
 }
 #brief .small .warning {
   font-size: 13px;
@@ -435,10 +453,10 @@
 }
 #brief .choices:has([aria-invalid]) .choice span,
 #brief [aria-invalid="true"] {
-  border-color: #ffb5a0;
+  border-color: var(--error);
 }
 #brief [aria-invalid="true"]:focus-visible {
-  outline: 2px solid #ffb5a0;
+  outline: 2px solid var(--error);
   outline-offset: 1px;
 }
 
@@ -618,5 +636,69 @@
   }
   #brief .small {
     font-size: 12px;
+  }
+}
+
+/* The form can get narrow relative to the text even at desktop widths. */
+@container quote (width < 23em) {
+  #brief .quote-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+@container quote (width < 17em) {
+  #brief ol {
+    flex-direction: column;
+    align-items: start;
+    gap: 8px;
+  }
+  #brief li + li:before {
+    display: none;
+  }
+  #brief li b {
+    width: 1.8em;
+  }
+  #brief .choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #brief .small {
+    flex-wrap: wrap;
+  }
+  #brief .quote-actions button {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  /* A native radio keeps its dot when the system suppresses box shadows. */
+  #brief .choice input {
+    opacity: 1;
+    inset: 50% 10px auto auto;
+    transform: translateY(-50%);
+    width: 1.15em;
+    height: 1.15em;
+  }
+  #brief .choice span {
+    padding-right: calc(1.15em + 18px);
+  }
+  #brief .choice i {
+    display: none;
+  }
+  #brief .choice input:checked + span {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  #brief .choice input:focus-visible + span {
+    outline: 3px dashed CanvasText;
+    outline-offset: 2px;
+  }
+  @container quote (width < 24em) {
+    #brief .choice svg {
+      display: none;
+    }
+    #brief .choice span {
+      justify-content: flex-start;
+    }
   }
 }
