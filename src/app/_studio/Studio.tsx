@@ -24,12 +24,17 @@ import {
 } from "@/arcade/projects";
 import { profiles } from "@/arcade/profiles";
 import copy from "@/arcade/content.json";
-import MenuToggle from "../MenuToggle";
+import SiteHeader from "../_navigation/SiteHeader";
 import { Projects, Showcase } from "./Gallery";
 import Videos from "./Videos";
 import QuoteForm from "./QuoteForm";
 import { serviceIds } from "./quoteTopics";
 import MotionToggle from "./MotionToggle";
+import {
+  guidePath,
+  services,
+  serviceIds as servicePages,
+} from "../_guides/catalog";
 import "./studio.css";
 import "./motion.css";
 import "./videos.css";
@@ -371,9 +376,7 @@ function Experiments({ lang }: { lang: Language }) {
   );
 }
 export default function Studio({ lang }: { lang: Language }) {
-  const { studio: t, work, lang: languageLabel } = copy[lang];
-  const en = lang === "en";
-  const otherLang = en ? "es" : "en";
+  const { studio: t, work } = copy[lang];
   const cv = pagePath(lang, "cv");
   const quote = (
     <a href="#contact" className="btn">
@@ -390,6 +393,7 @@ export default function Studio({ lang }: { lang: Language }) {
       <a href="#sobre-mi">{t.about}</a>
     </>
   );
+  const blogLink = <a href={pagePath(lang, "blog")}>{t.blog}</a>;
   const cvLink = (
     <a className="cv" href={cv}>
       {t.cv}
@@ -399,31 +403,7 @@ export default function Studio({ lang }: { lang: Language }) {
   return (
     <>
       <div className="sky" id="home">
-        <header>
-          <nav className="wrap top">
-            <Brand />
-            <div className="links navlinks" id="nav-items">
-              {links}
-            </div>
-            <div className="tools">
-              <MotionToggle labels={t.motion} />
-              <a
-                className="language"
-                href={pagePath(otherLang)}
-                hrefLang={otherLang}
-                aria-label={languageLabel}
-              >
-                {otherLang.toUpperCase()}
-              </a>
-              {cvLink}
-              <a href="#contact" className="btn small">
-                {t.talk}
-                <Plane />
-              </a>
-              <MenuToggle english={en} />
-            </div>
-          </nav>
-        </header>
+        <SiteHeader lang={lang} motion={<MotionToggle labels={t.motion} />} />
         <section className="wrap hero" aria-labelledby="hero-title">
           <div className="lead">
             <a className="hello" href="#sobre-mi">
@@ -467,7 +447,10 @@ export default function Studio({ lang }: { lang: Language }) {
                 </svg>
               </em>
             </h1>
-            <p>{t.intro}</p>
+            <p>
+              <a href={guidePath(lang, "ia")}>{t.automationIntro}</a>{" "}
+              {t.intro}
+            </p>
             <div className="actions">
               {quote}
               <a href="#work" className="plain">
@@ -645,6 +628,7 @@ export default function Studio({ lang }: { lang: Language }) {
             <Brand />
             <nav aria-label={t.footer}>
               {links}
+              {blogLink}
               <a href="#contact">{copy[lang].contact}</a>
               {cvLink}
             </nav>
@@ -652,6 +636,14 @@ export default function Studio({ lang }: { lang: Language }) {
               <TbArrowUp size={22} strokeWidth={1.8} aria-hidden="true" />
             </a>
           </div>
+          <nav className="service-pages" aria-label={t.services}>
+            {servicePages.map((id) => (
+              <a key={id} href={guidePath(lang, id)}>
+                {services[id][lang].title}
+                <Arrow />
+              </a>
+            ))}
+          </nav>
           <div className="footer-bottom">
             <div className="credits">
               <span>© {new Date().getFullYear()} Daniel Zavala</span>

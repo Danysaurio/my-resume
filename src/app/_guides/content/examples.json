@@ -1,0 +1,144 @@
+{
+  "es": {
+    "cases": [
+      [
+        "Pedido",
+        "Quiero dos cajas de café de 12 bolsas para recoger el 14 de marzo de 2027 a las 17:00.",
+        "Preparar borrador",
+        "CAF-12",
+        "2",
+        "14 mar · 17:00",
+        "Falta confirmar con el cliente antes de surtir."
+      ],
+      [
+        "Corrección",
+        "Del pedido anterior, mejor tres cajas.",
+        "Revisar cambio",
+        "Por verificar",
+        "3",
+        "Por verificar",
+        "Vincula el mensaje con el pedido original. Evita crear otra venta."
+      ],
+      [
+        "Consulta",
+        "¿Tienes cajas de café de 24 bolsas?",
+        "Omitir en pedidos",
+        "CAF-24",
+        "—",
+        "—",
+        "Pregunta por disponibilidad. No ha pedido ninguna caja."
+      ],
+      [
+        "Faltan datos",
+        "Apúntame dos cajas de café para mañana.",
+        "Pedir detalles",
+        "Por verificar",
+        "2",
+        "Por verificar",
+        "¿De 12 o de 24 bolsas? Confirma también el día y la hora."
+      ],
+      [
+        "Cancelación",
+        "Cancela el pedido anterior.",
+        "Revisar cancelación",
+        "Por verificar",
+        "—",
+        "—",
+        "Localiza el pedido y revisa si ya salió antes de cancelarlo."
+      ]
+    ],
+    "script": [
+      [
+        "00–05",
+        "¿El mediano me alcanza para veinte? Mira estas dos rebanadas.",
+        "Enseña dos cortes sobre el mismo plato."
+      ],
+      [
+        "05–12",
+        "Salen del mismo pastel. Si sirves una rebanada de este tamaño, te van a salir menos porciones.",
+        "Señala el corte grande y luego el chico."
+      ],
+      [
+        "12–22",
+        "Así cortamos el mediano y así el grande. Aquí puedes comparar cuántas rebanadas te salen de cada uno.",
+        "Inserta la guía real de la pastelería con los tamaños y las porciones verificadas."
+      ],
+      [
+        "22–30",
+        "¿Vas a dar postre aparte? Mándame la fecha y cuántos invitados tienes por WhatsApp. Te ayudo a elegir.",
+        "Muestra el canal de contacto y deja dos segundos para leerlo."
+      ]
+    ]
+  },
+  "en": {
+    "cases": [
+      [
+        "Order",
+        "I want two boxes of 12 coffee bags for pickup on March 14, 2027 at 17:00.",
+        "Prepare draft",
+        "CAF-12",
+        "2",
+        "Mar 14 · 17:00",
+        "Get customer confirmation before fulfillment."
+      ],
+      [
+        "Change",
+        "Make my previous order three boxes instead.",
+        "Review change",
+        "Check",
+        "3",
+        "Check",
+        "Link it to the original order. Avoid a duplicate sale."
+      ],
+      [
+        "Inquiry",
+        "Do you have boxes of 24 coffee bags?",
+        "Skip in orders",
+        "CAF-24",
+        "—",
+        "—",
+        "A stock inquiry. No boxes ordered."
+      ],
+      [
+        "Missing info",
+        "Put me down for two boxes of coffee tomorrow.",
+        "Ask for details",
+        "Check",
+        "2",
+        "Check",
+        "12 or 24 bags? Confirm the date and time too."
+      ],
+      [
+        "Cancel",
+        "Cancel the previous order.",
+        "Review cancellation",
+        "Check",
+        "—",
+        "—",
+        "Find the order and check if it has shipped before canceling."
+      ]
+    ],
+    "script": [
+      [
+        "00–05",
+        "Will the medium cake feed twenty? Take a look at these two slices.",
+        "Show two cuts on the same plate."
+      ],
+      [
+        "05–12",
+        "They come from the same cake. Cut slices this thick and you’ll get fewer servings.",
+        "Point to the thick slice, then the thinner one."
+      ],
+      [
+        "12–22",
+        "Here’s how we cut our medium cake and our large one. Compare how many slices you get from each.",
+        "Insert the bakery’s real serving guide with verified sizes and counts."
+      ],
+      [
+        "22–30",
+        "Serving a second dessert? Send your party date and guest count on WhatsApp. I’ll help you choose.",
+        "Show the contact option for at least two seconds."
+      ]
+    ]
+  }
+}

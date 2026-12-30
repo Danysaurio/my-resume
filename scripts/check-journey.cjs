@@ -83,10 +83,59 @@ const site = "https://www.danizavala.com",
           true,
         );
     });
-    const go = async (path) => {
-      await p.goto(site + path, { waitUntil: "domcontentloaded" });
+    const go = async (path, referer) => {
+      await p.goto(site + path, { waitUntil: "domcontentloaded", referer });
       await p.locator("[data-privacy] button").waitFor({ state: "attached" });
     };
+    async function checkAISources(consent) {
+      const allowed = [
+        ["/blog", "chatgpt.com", "chatgpt.com"],
+        ["/en/blog", "perplexity.ai", "perplexity.ai"],
+      ];
+      const withConsent = [
+        ["/en/blog", "ChatGPT.com", "chatgpt.com", "https://chatgpt.com/"],
+        [
+          "/blog",
+          "perplexity.ai",
+          "perplexity.ai",
+          "https://www.perplexity.ai/",
+        ],
+        ["/blog", "chatgptXcom", ""],
+        ["/en/blog", "perplexity.ai.evil", ""],
+        ["/en/blog", "stranger@example.org", ""],
+      ];
+      for (const [path, source, expected, referer] of consent
+        ? [...allowed, ...withConsent]
+        : allowed) {
+        await go(
+          path +
+            "?utm_source=" +
+            encodeURIComponent(source) +
+            "&utm_content=private-query&email=private%40example.org",
+          referer,
+        );
+        const safe = site + path + (expected ? "?utm_source=" + expected : "");
+        assert.equal(p.url(), safe);
+        if (!consent) {
+          assert.equal(requests.length, 0);
+          assert.equal(
+            await p.evaluate(() => Boolean(window.gtag || window.clarity)),
+            false,
+          );
+          continue;
+        }
+        const { config, queues } = await p.evaluate(() => ({
+          config: window.dataLayer.find((a) => a[0] === "config")[2],
+          queues: JSON.stringify([window.dataLayer, window.clarity?.q]),
+        }));
+        assert.equal(config.page_location, safe);
+        assert.equal(config.page_referrer, referer || "");
+        assert.doesNotMatch(
+          queues,
+          /private-query|example\.org|chatgptXcom|perplexity\.ai\.evil/i,
+        );
+      }
+    }
     const button = (name) => p.getByRole("button", { name, exact: true });
     async function checkNoticeFocus() {
       const next = p.locator("#next");
@@ -105,10 +154,8 @@ const site = "https://www.danizavala.com",
         );
       });
     }
-    async function checkNoticeAndError() {
-      const viewport = p.viewportSize();
-      await p.setViewportSize({ width: 568, height: 320 });
-      await p.locator('#brief input[value="web"]').press("Space");
+    async function checkGoalError() {
+      const field = p.locator("#goal");
       for (let attempt = 0; attempt < 2; attempt++) {
         await p.locator("#next").press("Enter");
         await p.waitForFunction(() => {
@@ -125,28 +172,99 @@ const site = "https://www.danizavala.com",
             );
           });
         });
+        assert.equal(await field.getAttribute("aria-invalid"), "true");
+        assert.equal(
+          await field.getAttribute("aria-errormessage"),
+          "quote-error",
+        );
       }
-      assert.equal(await button("Rechazar").isVisible(), true);
+    }
+    async function checkNoticeAndError() {
+      const viewport = p.viewportSize();
+      for (const home of ["/en", "/"]) {
+        await go(home + "#contact-ia");
+        await p
+          .locator('#brief input[value="ia"]:checked')
+          .waitFor({ state: "attached" });
+        for (const size of [
+          { width: 375, height: 812 },
+          { width: 568, height: 320 },
+        ]) {
+          await p.setViewportSize(size);
+          await checkGoalError();
+          assert.ok(
+            await button(home === "/en" ? "Decline" : "Rechazar").isVisible(),
+          );
+        }
+      }
       assert.equal(requests.length, 0);
       await p.setViewportSize(viewport);
     }
-    const logs = async () =>
-      p.evaluate(() =>
-        window.dataLayer
+    async function checkAutomationGoal(lang) {
+      const goal = p.locator("#goal");
+      const next = p.locator("#next");
+      assert.equal(await goal.getAttribute("minlength"), "15");
+      for (const value of [
+        "   ",
+        "abcde fghij kl",
+        "Automatización AUTOMATIZACIÓN automatización",
+        "Quiero vender, quiero vender.",
+      ]) {
+        await goal.fill(value);
+        await next.tap();
+        assert.equal(await goal.getAttribute("aria-invalid"), "true", value);
+        assert.ok(await goal.evaluate((el) => el.matches(":focus")));
+      }
+      await goal.fill("abcde fghij klm");
+      await next.tap();
+      await p.locator("#scope").waitFor();
+      await p.locator("#prev").tap();
+      const request =
+        lang === "es"
+          ? "Quiero automatizar pedidos por WhatsApp"
+          : "I want to automate WhatsApp orders";
+      await goal.fill(request);
+      await next.tap();
+      await p
+        .locator("#scope")
+        .fill("PrivateScope - sync incoming orders to Excel");
+      await p.locator("#when").selectOption("2");
+      await p.locator("#guideMe").check();
+      await p.locator("#person").fill("PrivateName");
+      await p.locator("#email").fill("private@example.org");
+      await next.tap();
+      const preview = await p.locator("#message").innerText();
+      assert.ok(preview.includes(request));
+      assert.ok(
+        preview.includes(lang === "es" ? "Automatización" : "Automation"),
+      );
+      assert.equal(await p.evaluate(() => window.openCount), 0);
+      const queues = await p.evaluate(() =>
+        JSON.stringify([window.dataLayer, window.clarity?.q]),
+      );
+      assert.ok(!queues.includes(request));
+      assert.doesNotMatch(queues, /PrivateScope|PrivateName|example\.org/);
+    }
+    // A contact view can fire between separate reads. Snapshot both queues together.
+    const snapshot = () =>
+      p.evaluate(() => ({
+        events: window.dataLayer
           .filter((a) => a[0] === "event")
           .map((a) => [a[1], a[2]]),
-      );
+        replay: window.clarity?.q
+          ?.filter((a) => a[0] === "event")
+          .map((a) => a[1]),
+      }));
+    const logs = async () => (await snapshot()).events;
     const check = async (name, fields = {}, count = 1) => {
-      const all = await logs(),
+      const { events: all, replay } = await snapshot(),
         matches = all.filter((a) => a[0] === name);
       assert.equal(matches.length, count, JSON.stringify(all));
       for (const [k, v] of Object.entries(fields))
         assert.equal(matches.at(-1)[1][k], v, JSON.stringify(all));
       assert.deepEqual(
         all.map((a) => a[0]),
-        await p.evaluate(() =>
-          window.clarity.q.filter((a) => a[0] === "event").map((a) => a[1]),
-        ),
+        replay,
       );
       assert(!JSON.stringify(all).match(/@|mailto|danyzavala|utm_/));
     };
@@ -176,10 +294,10 @@ const site = "https://www.danizavala.com",
         await tap("#next");
         assert.match(
           await p.locator("#quote-error").innerText(),
-          /4 palabras distintas/,
+          /3 palabras distintas/,
         );
       }
-      await fill("goal", " ".repeat(480) + "abc def ghi jkl mno pqr stu");
+      await fill("goal", " ".repeat(488) + "abc def ghi jkl mno pqr stu");
       assert.equal(
         await p.locator("#goal-help output").textContent(),
         "500 / 500",
@@ -187,7 +305,7 @@ const site = "https://www.danizavala.com",
       if (!consent) {
         const expected = (await p.locator("#goal").inputValue()).trim().length;
         const help = await p.locator("#goal-help .regular").innerText();
-        assert.match(help, new RegExp(`^${expected} de 40`));
+        assert.match(help, new RegExp(`^${expected} de 15`));
         await tap("#next");
         assert.equal(await p.locator("#quote-error").innerText(), help);
       }
@@ -330,6 +448,8 @@ const site = "https://www.danizavala.com",
         "Quote steps, privacy, corrections and WhatsApp handoff OK",
       );
     }
+    await checkAISources(false);
+    await checkNoticeAndError();
     await go(
       "/?utm_source=instagram&utm_medium=social&utm_campaign=perfil&utm_content=12025550164&email=somebody%40example.org",
     );
@@ -344,7 +464,8 @@ const site = "https://www.danizavala.com",
     );
     await button("Aceptar").waitFor();
     await checkNoticeFocus();
-    await checkNoticeAndError();
+    await p.locator('#brief input[value="web"]').press("Space");
+    await checkGoalError();
     await p
       .locator(".offer")
       .first()
@@ -354,12 +475,18 @@ const site = "https://www.danizavala.com",
     assert.doesNotMatch(p.url(), /12025550164|example.org/);
     await button("Rechazar").click();
     await p.locator(".contact-email").tap();
+    await checkAISources(false);
     assert.equal(requests.length, 0);
     assert.equal(await p.evaluate(() => typeof window.gtag), "undefined");
     await testQuote(
       "/?utm_source=instagram&utm_medium=social&utm_campaign=perfil",
       false,
     );
+    await go("/blog");
+    await p.locator("input[type=search]").fill("private-query");
+    assert.equal(requests.length, 0);
+    assert.equal(await p.evaluate(() => typeof window.gtag), "undefined");
+    await go("/?utm_source=instagram&utm_medium=social&utm_campaign=perfil");
     await button("Privacidad").click();
     await button("Aceptar").click();
     assert.match(
@@ -377,8 +504,80 @@ const site = "https://www.danizavala.com",
       project_name: "catedral",
       cta_location: "hero",
     });
+    await checkAISources(true);
+    console.log(
+      "AI attribution, consent, rejected sources and private fields OK",
+    );
     for (const lang of ["", "/en"]) {
       const home = lang || "/";
+      const locale = lang ? "en" : "es";
+      const posts = require("../src/app/_guides/content/posts.json");
+      const services = require("../src/app/_guides/content/services.json");
+      const servicePrefix = lang ? "/en/services/" : "/servicios/";
+      await go(lang + "/blog");
+      await check("blog_view", { guide_id: "blog" });
+      await p.locator("input[type=search]").fill("private-query");
+      assert.doesNotMatch(
+        await p.evaluate(() =>
+          JSON.stringify([window.dataLayer, window.clarity.q]),
+        ),
+        /87654123|private-query/,
+      );
+      for (const [id, service, service_name] of [
+        ["costos", "ia", "automation"],
+        ["video-con-ia", "videos", "ai_video"],
+        ["guadalajara-en-3d", "3d", "tour_3d"],
+        ["642-pedidos", "apps", "app"],
+      ]) {
+        const article = lang + "/blog/" + posts[id].slug[locale];
+        await go(article);
+        await check("blog_view", { guide_id: id });
+        if (id === "costos") {
+          await p.locator(".tool input").first().fill("87654123");
+          assert.doesNotMatch(
+            await p.evaluate(() =>
+              JSON.stringify([
+                location.href,
+                window.dataLayer,
+                window.clarity.q,
+              ]),
+            ),
+            /87654123|87,654,123|private-query/,
+          );
+        }
+        if (services[service]) {
+          const path = servicePrefix + services[service].slug[locale];
+          await p
+            .locator('main a[href="' + path + '"]')
+            .first()
+            .tap();
+          await p.waitForURL(site + path);
+          await p
+            .locator("[data-privacy] button")
+            .waitFor({ state: "attached" });
+          await check("service_view", { guide_id: service, service_name });
+        }
+        const guide_id = services[service] ? service : id;
+        const cta = p.locator("main .btn").last();
+        await cta.evaluate((a) => {
+          a.addEventListener("click", (event) => event.preventDefault(), {
+            once: true,
+          });
+          a.click();
+        });
+        await check("quote_click", { guide_id, service_name });
+        await cta.tap();
+        await p.waitForURL(site + home + "#contact-" + service);
+        await p
+          .locator('#brief input[value="' + service + '"]:checked')
+          .waitFor({ state: "attached" });
+        await p.waitForFunction(() =>
+          window.dataLayer?.some((a) => a[1] === "contact_view"),
+        );
+        await check("contact_view", { guide_id, service_name });
+        if (service === "ia") await checkAutomationGoal(locale);
+      }
+      console.log(home, "blog → service → quote, consent and attribution OK");
       await testQuote(home, true);
       for (const [i, service_name] of [
         "website",
@@ -600,10 +799,10 @@ const site = "https://www.danizavala.com",
           for (const [el, size] of sizes) el.style.fontSize = size * 2 + "px";
         });
         if (width === 1440) {
-          const talk = await p.locator(".top .btn").boundingBox();
+          const talk = await p.locator(".site-menu .talk").boundingBox();
           assert(talk && talk.x >= 0 && talk.x + talk.width <= width);
         }
-        assert(await p.locator(".hamburger").isVisible());
+        assert(await p.locator(".site-menu .toggle").isVisible());
         await p.waitForFunction(
           (w) => document.documentElement.scrollWidth <= w,
           width,

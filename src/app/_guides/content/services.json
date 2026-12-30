@@ -1,0 +1,101 @@
+{
+  "ia": {
+    "slug": {
+      "es": "automatizacion-ia",
+      "en": "ai-automation"
+    },
+    "related": [
+      "costos",
+      "pedidos-con-ia",
+      "procesos"
+    ],
+    "es": {
+      "title": "Automatización con IA para empresas",
+      "deck": "Ayudo a empresas desde Guadalajara a pasar pedidos de WhatsApp a su hoja de cálculo o sistema de ventas. Primero probamos con mensajes ficticios. Si alguien pide dos cajas y luego escribe «mejor tres», el equipo debe ver un solo pedido corregido y confirmar el cambio antes de tocar inventario.",
+      "heading": "Ensayemos con un cambio de pedido",
+      "example": "Compara el mensaje 2 con el 1. Para corregir la cantidad hace falta recuperar la presentación del café y la hora de entrega del primer mensaje. Si hay dos pedidos abiertos, el equipo debe aclarar cuál cambia.",
+      "scope": "Primero reviso el proceso con tu equipo y preparo un piloto con mensajes ficticios. Para conectar WhatsApp con tu hoja o sistema de ventas, verifico qué integraciones admite y qué permisos podemos usar. Acordamos quién confirma los cambios y cómo recuperar un pedido si falla la conexión.",
+      "ask": "Para cotizar, dime de dónde llegan los mensajes, qué sistema utilizas y cuántos casos atiendes en un día normal. El costo depende del número de conexiones, las reglas y el soporte que necesites. Omite los datos personales.",
+      "cta": "Cotizar mi automatización",
+      "description": "Automatiza pedidos de WhatsApp con Daniel Zavala en Guadalajara. Prueba cómo corregir un pedido antes de conectarlo a Excel o a tu sistema de ventas.",
+      "proof": "En [MenúDigitales](/proyectos/menudigitales#diseno) diseñé las interfaces y desarrollé con el equipo el frontend para web, iOS y Android. Ahí puedes ver cómo un restaurante recibe y gestiona pedidos. La prueba de las cajas de café es una simulación."
+    },
+    "en": {
+      "title": "AI automation for businesses",
+      "deck": "I help businesses move WhatsApp orders into a spreadsheet or sales system. I’m based in Guadalajara, Mexico. We start with sample messages. If a customer changes two boxes to three, the team should see one revised order and confirm the change before updating inventory.",
+      "heading": "Try an order change",
+      "example": "Compare message 2 with message 1. To change the quantity, you need the coffee pack size and pickup time from the first message. If the customer has two open orders, your team needs to clarify which one to update.",
+      "scope": "I review your process with your team and build a pilot using fictional messages. Connecting WhatsApp to your spreadsheet or sales software depends on the integrations and permissions available. We agree on who approves changes and how to recover an order if the connection fails.",
+      "ask": "Tell me the channel, current software and typical daily volume. Pricing depends on connections, rules and support. Omit personal data.",
+      "cta": "Get an automation quote",
+      "description": "Automate WhatsApp orders with Daniel Zavala in Guadalajara, Mexico. Test an order change before connecting WhatsApp to Excel or your sales software.",
+      "proof": "I designed the interfaces for [MenúDigitales](/en/projects/menudigitales#diseno) and worked with the team on the web, iOS and Android frontends. See how a restaurant receives and manages orders there. The coffee order above is a simulation."
+    },
+    "reviewedOn": "2026-12-30"
+  },
+  "videos": {
+    "slug": {
+      "es": "videos-con-ia",
+      "en": "ai-video-production"
+    },
+    "related": [
+      "precio-video",
+      "video-con-ia"
+    ],
+    "es": {
+      "title": "Videos publicitarios con IA para empresas",
+      "deck": "Produzco anuncios con IA desde Guadalajara para Reels, TikTok y Facebook. Me encargo del guion, personaje, voz y edición. En este anuncio de 31 segundos que hice con INGEN para MenúDigitales, el segundo 20 muestra el cambio de precio en la pantalla del producto.",
+      "heading": "Cómo mostrar un cambio de precio en tres segundos",
+      "example": "Elige 0:20 para ver cómo el precio del kilo de huevo pasa de $68 a $72. Lupita es un personaje generado con IA. Los precios y la promoción corresponden a la campaña original.",
+      "scope": "Partimos de una pregunta que tus clientes hacen antes de comprar. Escribo el guion, preparo la voz y el personaje y edito el anuncio con fotos o capturas reales de tu producto. La cotización detalla cuántas versiones recibirás, la duración y el formato de cada una y las rondas de cambios incluidas.",
+      "ask": "Cuéntame qué vendes, quién lo compra, dónde publicarás el anuncio y qué material tienes. Si quieres probar dos inicios distintos o adaptar la pieza a otro formato, lo incluimos en la propuesta y acordamos los derechos de uso.",
+      "cta": "Cotizar un video con IA",
+      "description": "Daniel Zavala produce videos con IA en Guadalajara para Reels, TikTok y Facebook. Mira un anuncio de 31 segundos por escenas y cotiza el tuyo.",
+      "proof": "Produje este anuncio con [INGEN](/proyectos/ingen), el estudio que fundé en Guadalajara. En la [guía del anuncio](/blog/como-hacer-anuncio-video-ia) te explico cómo armé el guion y qué mostrar del producto en cada toma."
+    },
+    "en": {
+      "title": "AI video ads for businesses",
+      "deck": "I produce AI video ads in Guadalajara for Reels, TikTok and Facebook. I handle the script, character, voice and editing. In this 31-second ad I made with INGEN for MenúDigitales, you can see the price change on the product screen at the 20-second mark.",
+      "heading": "How to show a price change in three seconds",
+      "example": "Select 0:20 to see the price of a kilo of eggs change from MXN 68 to MXN 72. Lupita is an AI-generated character. The prices and promotion belong to the original campaign.",
+      "scope": "We start with a question customers ask before buying. I write the script, create the voice and character, and edit the ad using photos or screenshots of your product. The quote specifies the number of versions, the length and format of each one, and the rounds of revisions included.",
+      "ask": "Tell me what you sell, who buys it, where you’ll run the ad and what materials you have. We can include alternate openings or additional formats in the quote and agree on usage rights.",
+      "cta": "Get an AI video quote",
+      "description": "Daniel Zavala produces AI video ads in Guadalajara, Mexico, for Reels, TikTok and Facebook. Watch a 31-second ad scene by scene and request a quote.",
+      "proof": "I produced this ad with [INGEN](/en/projects/ingen), the studio I founded in Guadalajara. My [guide to making the ad](/en/blog/make-an-ai-video-ad) walks you through the script and what to show in each shot."
+    },
+    "reviewedOn": "2026-12-30"
+  },
+  "3d": {
+    "slug": {
+      "es": "recorridos-3d",
+      "en": "3d-tours"
+    },
+    "related": [
+      "guadalajara-en-3d"
+    ],
+    "es": {
+      "title": "Recorridos virtuales 3D para negocios",
+      "deck": "Desarrollo recorridos 3D que tus clientes pueden explorar desde el navegador del celular. [Prueba el modelo de la Catedral de Guadalajara](/catedral) y elige hacia dónde caminar. Para cotizar tu espacio necesito saber qué ruta debe entender el visitante y qué fotos, planos o medidas tienes.",
+      "heading": "Camina por la Catedral de Guadalajara",
+      "example": "Hice este modelo de la Catedral de Guadalajara como proyecto personal. Al moverte, fíjate en qué momento aparece una puerta y cómo cambia tu vista al acercarte.",
+      "scope": "Puedo preparar la ruta, modelar los espacios y montar un recorrido interactivo para la web. Revisamos juntos accesos, giros y puntos de interés antes de dar por terminados los acabados.",
+      "ask": "Dime qué espacio quieres mostrar y dónde está. El presupuesto depende del tamaño del lugar, el nivel de detalle y lo que el visitante necesite hacer durante el recorrido.",
+      "cta": "Cotizar un recorrido 3D",
+      "description": "Recorridos 3D interactivos para explorar tu espacio desde el celular. Prueba el modelo de la Catedral de Guadalajara y cotiza tu recorrido con Daniel Zavala.",
+      "proof": "Si solo quieres que el visitante vea el salón desde la entrada y desde la pista, pueden bastar dos fotos 360° tomadas en esos puntos. Un modelo 3D le permite elegir el camino entre ambos y ver, por ejemplo, dónde tiene que dar vuelta."
+    },
+    "en": {
+      "title": "3D virtual tours for businesses",
+      "deck": "I build interactive 3D tours that customers can explore in a mobile browser. [Try the Guadalajara Cathedral model](/en/catedral) and choose where to walk. For an estimate, tell me which route a visitor needs to understand and what photos, floor plans or measurements you have.",
+      "heading": "Walk through Guadalajara Cathedral",
+      "example": "I created this model of Guadalajara Cathedral as a personal project. As you move, notice when a doorway comes into view and how the view changes as you approach.",
+      "scope": "I can plan the route, model the spaces and build an interactive web tour. We review entrances, turns and landmarks before finalizing materials.",
+      "ask": "Tell me about the space and its location. The quote depends on the size of the venue, the level of detail and what visitors need to do during the tour.",
+      "cta": "Get a 3D tour quote",
+      "description": "Let customers explore your space in 3D from a phone. Try Daniel Zavala’s Guadalajara Cathedral model and request a quote for an interactive web tour.",
+      "proof": "If visitors only need to see a venue from the entrance and the dance floor, two 360° photos from those spots may be enough. With a 3D model, visitors can choose a path between them and see where to turn."
+    },
+    "reviewedOn": "2026-12-30"
+  }
+}

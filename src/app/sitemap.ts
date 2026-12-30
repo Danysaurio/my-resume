@@ -1,9 +1,10 @@
 import { experimentPages, projectSlugs, reviewed } from "@/arcade/projects";
 import type { MetadataRoute } from "next";
-import { languageUrls } from "./seo";
+import { guideIds, reviewedOn } from "./_guides/catalog";
+import { guideLanguages, languageUrls } from "./seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+  const portfolio = [
     undefined,
     "cv" as const,
     ...projectSlugs,
@@ -16,4 +17,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages },
     }));
   });
+  const guides = guideIds.flatMap((id) => {
+    const languages = guideLanguages(id);
+    return [languages.es, languages.en].map((url) => ({
+      url,
+      lastModified: reviewedOn(id),
+      alternates: { languages },
+    }));
+  });
+  return [...portfolio, ...guides];
 }

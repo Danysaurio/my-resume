@@ -26,7 +26,7 @@ export function installMotion(motion, labels) {
     );
   });
   lineLength.observe(greeting);
-  lineLength.observe(one(".top"));
+  lineLength.observe(one(".site-menu nav"));
   const station = one(".station");
   const rig = document.createElement("button"),
     canvas = document.createElement("canvas");
@@ -565,7 +565,7 @@ export function installMotion(motion, labels) {
         ? labels.resume
         : labels.pause;
     motion.title = label;
-    motion.setAttribute("aria-label", label);
+    motion.querySelector("span").textContent = label;
     motion.disabled = reduced.matches;
     if (paused) {
       for (const a of live) a.cancel();

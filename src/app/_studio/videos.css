@@ -211,27 +211,6 @@ html:has(.screening[open]) {
 .services .pixel {
   width: clamp(23px, 2.38vw, 35px);
 }
-.top .navlinks a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-}
-@media (min-width: 1001px) and (max-width: 1270px) {
-  .top .tools .btn {
-    display: none;
-  }
-  .top .navlinks,
-  .top .tools {
-    font-size: 15px;
-    gap: 14px;
-  }
-}
-@media (min-width: 1271px) and (max-width: 1420px) {
-  .top .navlinks,
-  .top .tools {
-    gap: 16px;
-  }
-}
 @media (max-width: 980px) {
   .services .offer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

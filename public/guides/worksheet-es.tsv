@@ -1,0 +1,6 @@
+﻿id	tipo	clave	cajas	fecha	hora	decisión	motivo
+M01	nuevo	CAF-12	2	2027-03-14	17:00	borrador	Datos completos para recolección
+M02	cambio	?	3	?	?	revisar	Vincular al pedido original
+M03	consulta	CAF-24	?	?	?	omitir	Pregunta de disponibilidad
+M04	nuevo	?	2	?	?	revisar	Falta presentación y horario exacto
+M05	cancelación	?	?	?	?	revisar	Confirmar pedido y estado

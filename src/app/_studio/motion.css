@@ -1,32 +1,4 @@
 /* One scene, two landing points. The original artwork stays available without WebGL. */
-.motion-key {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-inline: -8px;
-  border-radius: 50%;
-  color: var(--cyan);
-  position: relative;
-}
-.motion-key::before {
-  position: absolute;
-  content: "";
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid #75bce177;
-}
-.motion-key:hover::before {
-  border-color: currentColor;
-}
-.motion-key svg:last-child,
-.quiet .motion-key svg:first-child {
-  display: none;
-}
-.quiet .motion-key svg:last-child {
-  display: block;
-}
 .quiet {
   scroll-behavior: auto;
 }
@@ -201,19 +173,6 @@
   background: var(--role);
   box-shadow: 0 2px 15px var(--role);
 }
-@media (max-width: 1160px) {
-  .tools {
-    gap: 13px;
-  }
-  .navlinks {
-    gap: 14px;
-  }
-}
-@media (max-width: 1000px) {
-  .tools {
-    gap: 16px;
-  }
-}
 @media (max-width: 780px) {
   #work {
     --bot-size: clamp(114px, 26vw, 150px);
@@ -233,47 +192,19 @@
   }
 }
 @media (max-width: 540px) {
-  .motion-key:before {
-    width: 29px;
-    height: 29px;
-  }
   #work h2 {
     font-size: clamp(30px, 7.7vw, 38px);
   }
 }
-@media (max-width: 420px) {
-  .top .brand {
-    font-size: 18px;
-    gap: 6px;
-  }
-  .top .brand img {
-    width: 26px;
-  }
-}
 @media (max-width: 365px) {
-  .top {
-    width: calc(100% - 24px);
-  }
-  .top .brand {
-    font-size: 15px;
-    gap: 4px;
-  }
-  .top .brand img {
-    width: 22px;
-  }
-  .top .cv .icon {
-    display: none;
-  }
   #work {
     --bot-size: 103px;
   }
 }
 
 /* Keep the full hit area in the layout, including at larger text sizes. */
-.top .brand,
 .hello,
-.caption a,
-.tools .btn {
+.caption a {
   min-height: 44px;
 }
 .caption a {
@@ -302,48 +233,13 @@
   min-width: 0;
   max-width: 100%;
 }
-@container masthead (width <= 62.5em) {
-  .top {
-    height: auto;
-    min-height: 80px;
-    gap: 6px;
-    flex-wrap: wrap;
-    padding-block: 10px;
-  }
-  .top .tools {
-    gap: max(4px, 0.5em);
-    max-width: 100%;
-    margin-left: auto;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-  .tools :is(.motion-key, .language, .cv, .hamburger) {
-    min-width: 44px;
-    min-height: 44px;
-    justify-content: center;
-    margin: 0;
-  }
-  .top:has(.hamburger[aria-expanded="true"]) .navlinks {
-    max-height: calc(100dvh - 100px);
-    overflow: auto;
-    overscroll-behavior: contain;
-  }
-  .top :focus-visible {
-    outline-offset: 0;
-  }
-  .top .brand {
-    white-space: normal;
-    max-width: 100%;
-  }
-}
 @media (max-width: 1000px) {
   .base .brand {
     white-space: normal;
     max-width: 100%;
   }
   .inquire,
-  .base,
-  .top {
+  .base {
     overflow-wrap: anywhere;
   }
   .lead,
@@ -407,16 +303,6 @@
   }
 }
 @media (max-width: 780px) {
-  .top {
-    min-height: 70px;
-    gap: 4px;
-  }
-  .top .tools {
-    gap: 0;
-  }
-  .top .tools .btn {
-    margin-inline: 6px;
-  }
   .hero,
   .workgrid,
   .bio,
@@ -445,9 +331,6 @@
   }
   .short-lines .offer + .offer {
     border-top: 1px solid var(--line);
-  }
-  .short-lines .top .tools {
-    gap: 9px;
   }
   .short-lines .base nav {
     gap: 8px;

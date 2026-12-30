@@ -51,6 +51,10 @@
   ]);
 
   const home = ["/", "/en"].includes(location.pathname);
+  const guideRoutes = new Map(
+    JSON.parse(document.currentScript?.dataset.guideRoutes || "[]"),
+  );
+  const guide = guideRoutes.get(location.pathname);
   const cv = /\/cv$/.test(location.pathname);
   const current = location.pathname.split("/").pop();
   function topic(hash) {
@@ -74,6 +78,8 @@
     if (choice !== "yes") return;
     const fields = {
       funnel_stage: stage,
+      ...(guide ? { guide_id: guide } : {}),
+      ...(home && referringGuide ? { guide_id: referringGuide } : {}),
       service_name: services.get(subject) || projects.get(subject) || "general",
       project_name: projects.has(subject) ? subject : "none",
       cta_location: placement,
@@ -108,6 +114,7 @@
     )
       return "experiments";
     if (el.closest("header")) return "header";
+    if (guide) return services.has(guide) ? "service_page" : "blog";
     if (home) return "hero";
     return cv ? "cv" : "project";
   }
@@ -156,16 +163,23 @@
       return;
     }
     if (el.origin !== location.origin) return;
+    const destination = guideRoutes.get(el.pathname);
+    if (services.has(destination)) {
+      record("service_select", "service", destination, place);
+      return;
+    }
     if (el.matches(".offer, .film-offer")) {
       record("service_select", "service", el.dataset.service, place);
     }
     if (el.hash === "#contact" || el.hash.startsWith("#contact-")) {
-      if (!home && !el.matches(".tour-quote, .client-close")) return;
+      if (!home && !guide && !el.matches(".tour-quote, .client-close")) return;
       const subject =
         topic(el.hash) || el.dataset.service || (home ? "" : current);
       const isTour = el.matches(".tour-quote");
       // Keep generic navigation distinct from an explicit quote request.
-      const similar = el.matches(".similar, .clip-quote, .client-close");
+      const similar =
+        (guide && !!topic(el.hash)) ||
+        el.matches(".similar, .clip-quote, .client-close");
       record(
         isTour ? "tour_quote_click" : similar ? "quote_click" : "contact_open",
         "inquiry",
@@ -306,7 +320,7 @@
   // Never let free text reach SDKs that read location.href independently.
   const campaigns = {
     utm_source:
-      /^(instagram|ig|tiktok|threads|linkedin|youtube|github|facebook|google|verificacion)$/,
+      /^(instagram|ig|tiktok|threads|linkedin|youtube|github|facebook|google|chatgpt\.com|perplexity\.ai|verificacion)$/,
     utm_medium: /^(social|organic|referral|bio|qa)$/,
     utm_campaign: /^(perfil|catedral_3d|cv|web|apps|videos|automatizacion)$/,
     utm_content:
@@ -333,13 +347,18 @@
   // Clarity reads the original document.referrer, which replaceState cannot
   // sanitize. Skip replay on this document if it could expose a private URL.
   const referrer = document.referrer ? new URL(document.referrer) : null;
+  const referringGuide =
+    referrer?.origin === location.origin
+      ? guideRoutes.get(referrer.pathname)
+      : undefined;
   const allowReplay =
     !referrer ||
     (referrer.origin === location.origin
       ? publicPage(referrer).href === referrer.href &&
-        /^\/(?:en\/?|(?:en\/)?(?:cv|catedral|experiments|victoria)|experimentacion|(?:en\/projects|proyectos)\/(?:menudigitales|denticita|merkurio|vicoria|ingen)|(?:experimentacion|en\/experiments)\/victoria)?$/.test(
-          referrer.pathname,
-        )
+        (referringGuide !== undefined ||
+          /^\/(?:en\/?|(?:en\/)?(?:cv|catedral|experiments|victoria)|experimentacion|(?:en\/projects|proyectos)\/(?:menudigitales|denticita|merkurio|vicoria|ingen)|(?:experimentacion|en\/experiments)\/victoria)?$/.test(
+            referrer.pathname,
+          ))
       : referrer.href === referrer.origin + "/");
 
   function cleanLocation() {
@@ -399,6 +418,14 @@
         load("https://www.clarity.ms/tag/" + clarityId);
       }
       initialized = true;
+      if (guide) {
+        record(
+          services.has(guide) ? "service_view" : "blog_view",
+          "explore",
+          guide,
+          services.has(guide) ? "service_page" : "blog",
+        );
+      }
       if (projects.has(current))
         record("project_view", "project", current, "project");
     } else {

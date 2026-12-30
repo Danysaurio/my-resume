@@ -1,3 +1,11 @@
+import {
+  guidePath,
+  guideCopy,
+  isPost,
+  posts,
+  reviewedOn,
+  type GuideId,
+} from "./_guides/catalog";
 import type { Metadata } from "next";
 import {
   names,
@@ -17,12 +25,12 @@ export const personId = siteOrigin + "/#daniel";
 
 const home = {
   es: [
-    "Daniel Zavala · Web, apps, recorridos 3D y videos con IA",
-    "Creo páginas web, tiendas en línea, apps, recorridos 3D y videos con IA desde Guadalajara. Explora mis proyectos y cuéntame qué necesita tu negocio.",
+    "Daniel Zavala | Automatización con IA y desarrollo web",
+    "Automatizo pedidos y atención al cliente con IA desde Guadalajara. Desarrollo sitios web, apps y recorridos 3D, y produzco anuncios con IA. Cotiza tu proyecto.",
   ],
   en: [
-    "Daniel Zavala · Websites, apps, 3D tours and AI videos",
-    "I build websites, online stores, apps, 3D tours and AI videos in Guadalajara, Mexico. Explore my work and tell me about your project.",
+    "Daniel Zavala | AI automation and web development",
+    "I automate orders and customer support with AI in Guadalajara, Mexico. Explore my websites, apps, 3D tours and AI video ads, or request a quote.",
   ],
 };
 
@@ -250,6 +258,64 @@ export function articleSchema(lang: Language, slug: ProjectSlug) {
                       : ["Web"],
                 }),
           }),
+    },
+  };
+}
+
+export function guideLanguages(id: GuideId) {
+  const es = siteOrigin + guidePath("es", id);
+  return { es, en: siteOrigin + guidePath("en", id), "x-default": es };
+}
+
+export function guideImage(lang: Language, id: GuideId) {
+  return (
+    siteOrigin +
+    "/guides/social/" +
+    (lang === "es" ? "es-MX" : "en") +
+    "-" +
+    id +
+    ".jpg"
+  );
+}
+
+export function guideMetadata(lang: Language, id: GuideId): Metadata {
+  const languages = guideLanguages(id),
+    url = languages[lang];
+  const { title, description } = guideCopy(lang, id);
+  const image = {
+    url: guideImage(lang, id),
+    width: 1200,
+    height: 630,
+    alt: title,
+  };
+  return {
+    title,
+    description,
+    authors: [
+      { name: "Daniel Zavala", url: siteOrigin + pagePath(lang) + "#sobre-mi" },
+    ],
+    alternates: { canonical: url, languages },
+    openGraph: {
+      ...(isPost(id)
+        ? {
+            type: "article" as const,
+            publishedTime: posts[id].publishedOn,
+            modifiedTime: reviewedOn(id),
+          }
+        : { type: "website" as const }),
+      title,
+      description,
+      url,
+      siteName: "Daniel Zavala",
+      locale: lang === "es" ? "es_MX" : "en_US",
+      alternateLocale: [lang === "es" ? "en_US" : "es_MX"],
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
     },
   };
 }

@@ -1,0 +1,62 @@
+{
+  "es": {
+    "title": "Calculadora de tiempo ahorrado al automatizar pedidos",
+    "deck": "Un restaurante registró 642 pedidos reales en 30 días. Los tiempos son simulados. Cámbialos para estimar tu propio ahorro.",
+    "intro": "Un restaurante registró [642 pedidos por $149,530 MXN en 30 días](/proyectos/menudigitales#impacto) con MenúDigitales. Para estimar el tiempo que podrías recuperar, cambia los segundos de captura, revisión y corrección. El ejemplo arroja 7 h 49 min con tiempos simulados. El dato observado es el volumen de pedidos y su importe.",
+    "seo": "Calculadora de tiempo ahorrado al automatizar pedidos",
+    "description": "Usa 642 pedidos reales de un restaurante y tiempos simulados para estimar cuántas horas ahorrarías. Cambia la captura, revisión y correcciones.",
+    "alt": "Pizza en un horno de leña",
+    "action": "Cotizar una app para pedidos",
+    "pitch": "¿Copias el mismo pedido en dos sistemas?",
+    "offer": "Puedo diseñar una app para que cocina, caja y reparto trabajen sobre el mismo pedido. Cuéntame dónde se vuelve a capturar, qué sistema usas y qué cambia cuando un cliente corrige algo.",
+    "body": [
+      "Aplica los segundos de revisión a cada pedido y suma minutos extra solo en los que necesitan correcciones. Sustituye los valores de ejemplo por los de un mes de tu negocio.",
+      "@calculator",
+      "Imagina a un cliente que lleva dos años pidiendo los viernes. Ayer marcaba por teléfono. Hoy abre el menú y manda su pedido por WhatsApp. En el tablero aparece una venta por el canal nuevo. Para saber si vendiste una pizza más, tendrías que mirar también cuántos pedidos dejaste de recibir por teléfono.",
+      "Hay una pregunta que puedes contestar con mucha menos incertidumbre. ¿Cuántas veces tuvo que escribir alguien «mitad pepperoni, mitad margarita» antes de que empezaran a prepararla?",
+      "##1. Sigue un pedido hasta la cocina",
+      "Abre el ejemplo de La Leña. Haz un pedido y mira lo que recibe el restaurante. Es un negocio simulado para que puedas probar el recorrido sin pagar ni mandar mensajes. Los 642 pedidos corresponden a otro restaurante, un cliente real.",
+      "@sample",
+      "Ahora haz lo mismo en tu negocio con una orden de prueba, fuera del horario de mayor carga. Pide una pizza con un cambio de ingrediente. Observa quién lee el mensaje, quién lo pasa a caja y quién se lo comunica a cocina. Cronometra solo los segundos de trabajo de esas personas. Deja fuera el tiempo que el cliente tarda en contestar y los minutos que la pizza pasa en el horno.",
+      "Anota en qué paso se perdió el cambio de ingrediente. Si el pedido llega completo y el error aparece al volverlo a escribir en caja, empezaría pasando ese dato directamente a caja. Agregar un chatbot al inicio dejaría el mismo error al final.",
+      "##2. Ponle números a un turno",
+      "Con los valores de ejemplo, cada pedido recupera 55 segundos. Multiplicados por 642 dan 588.5 minutos. Cuarenta correcciones de tres minutos consumen otros 120. Al final quedan 468.5 minutos, unas 7 horas con 49 minutos en 30 días. Es tiempo disponible para otras tareas. El dinero que sale de tu cuenta por nómina puede ser exactamente el mismo.",
+      "##3. Separa los pedidos fáciles de los que se atoran",
+      "Haz una segunda medición con pedidos del viernes por la noche. Registra la hora, el canal de entrada, los segundos de captura, los minutos extra y el motivo de la corrección. Incluye también pedidos que terminen cancelados para que el trabajo invertido en ellos no desaparezca del cálculo.",
+      "Ordena los motivos por minutos acumulados. Diez cambios de domicilio de cuatro minutos pesan más que treinta correcciones de salsa de veinte segundos. Si solo tienes presupuesto para resolver uno, ya sabes cuál probar primero.",
+      "##4. Elige la intervención más pequeña que puedas medir",
+      "Si faltan tamaños, prueba un selector obligatorio. Si los tamaños llegan bien pero alguien vuelve a capturarlos, conecta el menú con la caja. Si la gente pide «la familiar de siempre, pero sin cebolla en una mitad», ahí sí probaría IA para preparar una propuesta que la persona en caja pueda confirmar.",
+      "Repite la medición en turnos parecidos. Si baja el tiempo pero suben las pizzas que toca volver a preparar, revisa las instrucciones especiales antes de extender el cambio a todas las sucursales. Para mí, una buena prueba termina con dos cifras que el equipo puede verificar por su cuenta. Minutos recuperados y pedidos que hubo que rehacer."
+    ]
+  },
+  "en": {
+    "title": "Order automation time savings calculator",
+    "deck": "One restaurant recorded 642 orders in 30 days. The times are hypothetical. Replace them with yours to estimate potential savings.",
+    "intro": "One restaurant recorded [642 orders worth MXN 149,530 in 30 days](/en/projects/menudigitales#impacto) with MenúDigitales. Adjust entry, review and correction times to estimate potential savings. The example returns 7 hours 49 minutes using hypothetical times. The observed figures are order count and value.",
+    "seo": "Order automation time savings calculator",
+    "description": "Use a restaurant’s 642 real orders and hypothetical times to estimate potential time savings. Adjust manual entry, review and corrections.",
+    "alt": "Pizza in a wood-fired oven",
+    "action": "Get an order app quote",
+    "pitch": "Entering the same order twice?",
+    "offer": "I can build an app that lets the kitchen, register and delivery team share an order. Tell me where you retype it, what software you use and how you handle changes.",
+    "body": [
+      "Apply review time to every order and add extra minutes only for orders that need corrections. Replace the examples with a month of your own figures.",
+      "@calculator",
+      "Consider a regular who orders every Friday. Yesterday they called. Today they use the menu and send a WhatsApp message. The dashboard records a new digital order. To tell whether you sold an extra pizza you also need to check the phone channel.",
+      "Here’s something you can measure directly. How many times did someone type “half pepperoni, half margherita” before the kitchen started cooking?",
+      "##1. Follow an order to the kitchen",
+      "Try ordering from La Leña and look at what the restaurant receives. It’s a simulation with no payments or real messages. The 642 orders came from a different restaurant, a real customer.",
+      "@sample",
+      "Place a test order in your own shop outside the rush. Change one ingredient. Watch who reads the message, enters it at the register and passes it to the kitchen. Time only the staff’s active work. Exclude waiting for a customer’s reply and cooking time.",
+      "Record where the ingredient change got lost. If the order arrived intact and the mistake happened during re-entry, start with the register. Adding a chatbot would leave that error in place.",
+      "##2. Measure one shift",
+      "At the example values you save 55 seconds per order. Across 642 orders that’s 588.5 minutes. Forty corrections at three minutes each consume 120 minutes, leaving 468.5 minutes, about 7 hours and 49 minutes over 30 days. Staff can use that time elsewhere even if payroll stays the same.",
+      "##3. Separate simple orders from exceptions",
+      "Measure a Friday evening too. Record the time, channel, entry seconds, extra minutes and reason for each correction. Include cancellations so their handling time stays in the calculation.",
+      "Rank issues by total minutes. Ten address changes at four minutes each take longer than thirty sauce corrections at twenty seconds each. If you can fix one issue, start with the bigger time cost.",
+      "##4. Pick a change you can measure",
+      "If sizes are missing, try a required selector. If the sizes arrive correctly and get retyped, connect the menu and register. If customers ask for “the usual family size, but no onions on one half,” try using AI to prepare a draft for the cashier.",
+      "Repeat the measurement on comparable shifts. If handling time falls while remakes rise, revisit special instructions before rolling out. Track both staff minutes recovered and orders that needed to be remade."
+    ]
+  }
+}

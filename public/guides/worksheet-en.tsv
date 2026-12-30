@@ -1,0 +1,6 @@
+﻿id	type	SKU	boxes	date	time	decision	reason
+M01	new	CAF-12	2	2027-03-14	17:00	draft	Complete pickup details
+M02	change	?	3	?	?	review	Match existing order
+M03	inquiry	CAF-24	?	?	?	skip	Stock question
+M04	new	?	2	?	?	review	Pack size and pickup time missing
+M05	cancellation	?	?	?	?	review	Verify order and status

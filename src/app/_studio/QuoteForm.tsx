@@ -30,6 +30,8 @@ type Field = keyof Labels["errors"];
 type Step = 1 | 2 | 3;
 const icons = [TbBrowser, TbCube, TbDeviceMobile, TbRobot, TbVideo];
 const clean = (value: string) => value.trim().replace(/\s+/gu, " ");
+const minGoalLength = 15;
+const minGoalWords = 3;
 
 // Accept common MXN notation without rounding cents or stripping arbitrary text.
 function wholePesos(value: string) {
@@ -97,7 +99,9 @@ export default function QuoteForm({
   // The browser's 500-character limit counts every keystroke. Explain when
   // extra whitespace makes that count differ from the required minimum.
   const goalHelp =
-    goal.length >= 40 && objective.length < 40 ? goalShort : t.goalHint;
+    goal.length >= minGoalLength && objective.length < minGoalLength
+      ? goalShort
+      : t.goalHint;
 
   useEffect(() => {
     function applyTopic() {
@@ -172,12 +176,12 @@ export default function QuoteForm({
   function advance() {
     if (step === 1) {
       if (!service) return invalid("service");
-      if (objective.length < 40) return invalid("goal", goalShort);
+      if (objective.length < minGoalLength) return invalid("goal", goalShort);
       const words = objective
         .normalize()
         .toLowerCase()
         .match(/\p{L}[\p{L}\p{M}\p{N}]*/gu);
-      if (new Set(words).size < 4) return invalid("goal");
+      if (new Set(words).size < minGoalWords) return invalid("goal");
       signal("complete");
       move(2);
       return;
@@ -392,7 +396,7 @@ export default function QuoteForm({
             <textarea
               id="goal"
               required
-              minLength={40}
+              minLength={minGoalLength}
               maxLength={500}
               rows={4}
               value={goal}

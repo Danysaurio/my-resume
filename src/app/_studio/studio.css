@@ -108,11 +108,8 @@ img {
   width: var(--wrap);
   margin-inline: auto;
 }
-.top,
 .brand,
-.tools,
 .cv,
-.navlinks,
 .btn,
 .plain,
 .actions,
@@ -140,12 +137,10 @@ img {
   fill: none;
   transition: transform 0.18s ease-out;
 }
-.top,
 .pair {
   justify-content: space-between;
   gap: 22px;
 }
-.top,
 .btn,
 .plain,
 .brand,
@@ -182,14 +177,6 @@ img {
   background-size: 44px 44px;
   mask-image: linear-gradient(100deg, #0003 10%, #0009 50%, black);
 }
-.sky > header {
-  container: masthead / inline-size;
-}
-.top {
-  height: 94px;
-  position: relative;
-  z-index: 5;
-}
 .brand {
   font-size: 23px;
   font-weight: 700;
@@ -200,11 +187,6 @@ img {
 .brand img {
   width: 36px;
 }
-.navlinks,
-.tools {
-  font-size: 16px;
-  gap: clamp(21px, 2.45vw, 40px);
-}
 .cv,
 .plain {
   min-height: 44px;
@@ -214,9 +196,6 @@ img {
 }
 .cv svg {
   width: 16px;
-}
-.tools {
-  gap: 26px;
 }
 .btn,
 .plain {
@@ -242,26 +221,10 @@ img {
   box-shadow: none;
   transform: translateY(3px);
 }
-.btn.small {
-  box-shadow: none;
-  color: var(--white);
-  background: #02284b;
-  border: 1px solid #7ea5c8;
-  min-height: 45px;
-  font-size: 16px;
-  padding: 0 18px;
-}
-.btn.small:hover {
-  color: var(--yellow);
-  border-color: var(--yellow);
-}
 .plain:hover .icon,
 .cv:hover .icon,
 .offer:hover .icon {
   transform: translate(2px, -2px);
-}
-.hamburger {
-  display: none;
 }
 .hero {
   position: relative;
@@ -343,6 +306,15 @@ p {
   margin: 37px 0 35px;
   max-width: min(90%, 490px);
   line-height: 1.57;
+}
+.lead p a {
+  text-decoration: underline;
+  text-decoration-color: var(--cyan);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+.lead p a:hover {
+  text-decoration-color: currentColor;
 }
 .actions {
   gap: 30px;
@@ -749,10 +721,6 @@ h3 {
   .offer {
     gap: 10px;
   }
-  .tools,
-  .navlinks {
-    gap: 20px;
-  }
   .actions {
     gap: 20px;
   }
@@ -765,40 +733,6 @@ h3 {
   }
   .caption {
     font-size: 16px;
-  }
-}
-/* At 16px this is 1000px. Text-only zoom also needs the compact menu. */
-@container masthead (width <= 62.5em) {
-  .top {
-    height: 80px;
-  }
-  .hamburger {
-    display: grid;
-    width: 38px;
-    height: 44px;
-    place-items: center;
-    font-size: 21px;
-  }
-  .navlinks {
-    display: none;
-  }
-  .top:has(.hamburger[aria-expanded="true"]) .navlinks {
-    position: absolute;
-    display: flex;
-    align-items: stretch;
-    flex-direction: column;
-    gap: 0;
-    top: 100%;
-    left: 0;
-    right: 0;
-    padding: 10px 20px;
-    background: #052746;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    box-shadow: 0 18px 35px #00132888;
-  }
-  .navlinks a {
-    padding: 14px 0;
   }
 }
 @media (max-width: 1000px) {
@@ -868,27 +802,12 @@ h3 {
       radial-gradient(ellipse 85% 42% at 50% 75%, #0f518a, transparent 95%),
       #002345;
   }
-  .top {
-    height: 70px;
-    gap: 10px;
-  }
   .brand {
     font-size: 20px;
     gap: 8px;
   }
   .brand img {
     width: 30px;
-  }
-  .tools {
-    gap: 16px;
-  }
-  .small.btn {
-    min-height: 38px;
-    font-size: 14px;
-    padding: 0 12px;
-  }
-  .hamburger {
-    width: 31px;
   }
   .lead,
   .display {
@@ -1044,12 +963,6 @@ h3 {
   .cv .icon {
     width: 14px;
   }
-  .tools {
-    gap: 12px;
-  }
-  .tools .btn {
-    display: none;
-  }
   .arrows {
     inset-inline: 0;
   }
@@ -1167,35 +1080,13 @@ h3 {
 .base a:hover {
   color: var(--yellow);
 }
-.hamburger[aria-expanded="false"] svg:last-child,
-.hamburger[aria-expanded="true"] svg:first-child {
-  display: none;
-}
-.language {
-  font-size: 14px;
-  color: var(--cyan);
-  display: grid;
-  place-items: center;
-  min-height: 44px;
-  min-width: 44px;
-  margin-inline: -6px;
-}
-.brand,
-.tools {
+.brand {
   flex-shrink: 0;
-}
-.top {
-  gap: 14px;
 }
 :lang(en) .lead h1 {
   font-size: clamp(37px, 4.6vw, 66px);
 }
 @media (min-width: 1001px) and (max-width: 1150px) {
-  .navlinks,
-  .tools {
-    gap: 14px;
-    font-size: 15px;
-  }
   .brand {
     font-size: 21px;
   }
@@ -1215,9 +1106,6 @@ h3 {
   }
 }
 @media (max-width: 365px) {
-  .tools {
-    gap: 8px;
-  }
   .brand {
     font-size: 18px;
   }
@@ -1356,7 +1244,7 @@ h3 {
   flex-wrap: wrap;
   justify-content: center;
   min-width: 0;
-  gap: clamp(20px, 3vw, 50px);
+  gap: clamp(16px, 2.2vw, 34px);
   margin-inline: auto;
   font: 500 16px Space;
   letter-spacing: -0.02em;
@@ -1505,5 +1393,26 @@ h3 {
   .credits span + span {
     border: 0;
     padding: 0;
+  }
+}
+
+.base .service-pages {
+  padding-block: 12px;
+  border-bottom: 1px solid #264563;
+  gap: 4px 28px;
+}
+.base .service-pages a {
+  gap: 6px;
+  color: var(--soft);
+  font-size: 15px;
+}
+.base .service-pages a:hover {
+  color: var(--yellow);
+}
+@media (max-width: 780px) {
+  .base .service-pages {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

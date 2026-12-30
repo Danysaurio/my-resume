@@ -1,0 +1,62 @@
+{
+  "es": {
+    "title": "¿Cuánto cuesta hacer un video publicitario con IA en México?",
+    "deck": "Compara dos ofertas de terceros, de Jesús Nieto y Pixelio. ¿Cuánto cuesta cada video si compras diez y solo publicas dos?",
+    "intro": "Jesús Nieto anuncia un video vertical de hasta 60 segundos por $3,500 MXN. Pixelio ofrece diez piezas de 10 a 15 segundos desde $15,500 MXN más IVA. Son referencias de terceros. Para comparar propuestas, divide el costo total entre los videos que sí vas a publicar.",
+    "seo": "Cuánto cuesta un video publicitario con IA en México",
+    "description": "Compara precios de Jesús Nieto y Pixelio para videos con IA en México. Calcula el costo por pieza publicada y prepara tu solicitud de cotización.",
+    "brief": "Vendo ___ y quiero que la gente ___. Necesito un video vertical de 30 segundos, dos aperturas distintas y un corte de 10 segundos. Entrego fotos de producto y logotipo.\n\nCotiza por separado guion, personaje, voz, edición, subtítulos y versiones. ¿Cuántos archivos y revisiones incluye? ¿Puedo usarlo en anuncios pagados? ¿Cuánto cuesta cambiar un precio después de la entrega?",
+    "body": [
+      "##Qué compras en cada caso",
+      "@offers",
+      "Con el paquete de Pixelio, $15,500 entre diez da $1,550 MXN por video antes de IVA. Si solo publicas dos, cada pieza que usas te cuesta $7,750 MXN antes de IVA. Prueba ahora cuántos cortes te sirven si necesitas más de quince segundos para mostrar el producto.",
+      "@unit",
+      "@early",
+      "##Cómo decidir si necesitas 10, 15 o 30 segundos",
+      "En el anuncio que produje con INGEN para MenúDigitales, Lupita recibe preguntas de precios mientras despacha. La situación ocupa los primeros diez segundos. Después vemos el catálogo y el teléfono. Cerca del segundo veinte aparece una tarjeta con el precio del huevo y el número cambia mientras ella explica que puede actualizarlo.",
+      "@scene",
+      "Si la audiencia ya conoce el catálogo, probaría una pieza de diez segundos con una sola idea. Abriría con «¿Volvió a subir el huevo?», mostraría el cambio de precio y cerraría invitando a ver el menú. Si el público nunca ha usado un catálogo digital, conservaría la historia completa. Primero necesita entender por qué la tendera está recibiendo tantos mensajes.",
+      "Pedir los dos cortes desde el guion permite preparar los planos que van a compartir. Si el mensaje importante se oye únicamente al final de una frase larga, recortar quince segundos del video terminado podría dejarte sin una apertura que tenga sentido.",
+      "##Lo que encarece una toma que parece sencilla",
+      "Piensa en una marca de café. Una presentadora puede explicar la diferencia entre dos mezclas sin tocar el empaque. Si tiene que levantar la bolsa, girarla y mostrar la etiqueta con el peso correcto, cada cambio de ángulo obliga a revisar el logotipo, la forma y el texto. Si ya tienes la bolsa, yo grabaría ese acercamiento con un celular y reservaría la IA para la presentadora y el entorno.",
+      "También separaría el precio y la promoción de la voz del personaje cuando cambian cada semana. Una tarjeta de texto editable te permite actualizar un precio sin volver a producir una frase hablada. Pide por escrito si esa tarjeta se entrega editable o si cada actualización se cotiza por separado.",
+      "##Pide que te separen tres tipos de versión",
+      "Un formato cambia el encuadre. La misma historia puede entregarse vertical y cuadrada. Una variante cambia el mensaje, por ejemplo la primera pregunta del anuncio. Una pieza nueva podría tener otro personaje, otra objeción y otra demostración. Dos proveedores pueden decir «te entrego seis videos» y estar pensando en cantidades muy distintas de trabajo creativo.",
+      "Para comparar, dibuja una fila por archivo y escribe apertura, duración, proporción, idioma y destino. Marca cuáles comparten voz y cuáles requieren grabar o generar otra intervención. Pregunta qué cuenta como una ronda de revisión y qué pasa si el producto cambia después de aprobar el guion.",
+      "##Este es el mensaje que enviaría a producción",
+      "@brief",
+      "Antes de autorizar la producción completa, pediría revisar la voz, un encuadre del personaje y el momento donde se comprueba la promesa del anuncio. Para mi ejemplo del café sería la etiqueta legible. Si esa prueba falla, aún estás a tiempo de resolverla con una foto del producto y ajustar el presupuesto."
+    ],
+    "offer": "Para cotizar tu video, cuéntame qué vendes, qué material tienes y cuántas versiones vas a publicar. Te detallo el guion, la producción, los formatos y las revisiones que incluiría."
+  },
+  "en": {
+    "title": "How much does an AI video ad cost in Mexico?",
+    "deck": "Compare offers from Jesús Nieto and Pixelio. What does each ad cost if you buy ten and only publish two?",
+    "intro": "Jesús Nieto lists one vertical video of up to 60 seconds for MXN 3,500. Pixelio offers ten 10–15 second clips from MXN 15,500 plus VAT. These are third-party prices. Compare quotes by dividing the total by the number of videos you actually plan to publish.",
+    "seo": "AI video ad production costs in Mexico",
+    "description": "Compare AI video ad prices from Jesús Nieto and Pixelio in Mexico. Calculate the cost per published video and use the brief to request your own quotes.",
+    "brief": "I sell ___ and want customers to ___. I need one vertical 30-second ad, two alternate openings and a 10-second cut. I supply product photos and logo.\n\nSeparate script, character, voice, editing, captions and variations. How many files and revisions are included? What paid usage is allowed? What will a later price update cost?",
+    "body": [
+      "##What each offer buys",
+      "@offers",
+      "Pixelio’s MXN 15,500 package works out to MXN 1,550 per video before VAT. Publish only two clips and each one effectively costs MXN 7,750 before VAT. Consider how many clips you can use if you need more than fifteen seconds to demonstrate the product.",
+      "@unit",
+      "@early",
+      "##Choosing 10, 15 or 30 seconds",
+      "In the MenúDigitales ad I produced with INGEN, Lupita fields price questions while serving customers. That situation fills ten seconds. Then we see a catalog and phone. Around second twenty the egg price changes as she explains updating it.",
+      "@scene",
+      "For an audience familiar with the catalog I’d try a ten-second cut. Open with “Egg prices went up again?”, show the update and invite people to view the menu. An unfamiliar audience could use the fuller story about why the shopkeeper receives so many messages.",
+      "Plan both cuts before production to share shots. If the key point arrives at the end of a long sentence, trimming the finished piece might leave you without a coherent opening.",
+      "##What makes a simple shot expensive",
+      "Imagine a coffee presenter explaining two blends without touching the packaging. Now ask them to lift a bag, turn it and show the correct weight. Each angle requires checking the logo, bag shape and lettering. I’d shoot the real close-up on a phone and use AI for the presenter and setting.",
+      "Keep frequently changing prices out of the spoken lines. An editable price card lets you update an offer without generating speech again. Ask whether the card comes as an editable file or each update is a separate job.",
+      "##Separate three kinds of deliverables",
+      "A format changes framing. A variation changes the opening message. A new creative may require another presenter, objection and demonstration. Two quotes promising six videos could involve very different work.",
+      "List one row per file with opening, duration, aspect ratio, language and destination. Mark which share voice tracks and which need new speech. Ask what counts as a revision and how changes after script approval are billed.",
+      "##A production request you can copy",
+      "@brief",
+      "Before authorizing the entire production, review the voice, one frame of the presenter and the moment that proves the product claim. For the coffee example, that’s a legible label. If it fails, there’s still time to switch to a real photo and adjust the budget."
+    ],
+    "offer": "For a quote, tell me what you sell, what footage or photos you have and how many versions you plan to publish. I’ll itemize the script, production, formats and revisions."
+  }
+}

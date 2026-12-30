@@ -3,9 +3,18 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import FontPreloads from "./FontPreloads";
 import JsonLd from "./JsonLd";
+import { guideIds, guidePath } from "./_guides/catalog";
 import { personId } from "./seo";
 import { siteOrigin } from "@/arcade/site.mjs";
 import type { Language } from "@/arcade/projects";
+
+// Share only known editorial paths with the consent-gated measurement script.
+const guideRoutes = JSON.stringify(
+  guideIds.flatMap((id) => [
+    [guidePath("es", id), id],
+    [guidePath("en", id), id],
+  ]),
+);
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -30,6 +39,9 @@ const personJsonLd = {
     "Design Systems",
     "Web Accessibility",
     "UI Engineering",
+    "AI automation",
+    "AI video production",
+    "Interactive 3D web experiences",
   ],
   sameAs: Object.values(profiles),
 };
@@ -62,7 +74,11 @@ export default function SiteLayout({
         <FontPreloads />
         <JsonLd data={personJsonLd} />
         {children}
-        <Script src="/measurement.js" strategy="afterInteractive" />
+        <Script
+          src="/measurement.js"
+          strategy="afterInteractive"
+          data-guide-routes={guideRoutes}
+        />
       </body>
     </html>
   );

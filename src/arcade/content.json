@@ -1,6 +1,7 @@
 {
   "es": {
     "studio": {
+      "blog": "Blog",
       "services": "Servicios",
       "experiments": "Experimentos",
       "about": "Sobre mí",
@@ -9,7 +10,8 @@
       "hello": "¡Hola, soy Daniel!",
       "headline": "Tu negocio en",
       "accent": "otra dimensión.",
-      "intro": "Creo páginas web, apps, recorridos 3D y videos con IA para que tus clientes conozcan tu negocio y compren desde su celular.",
+      "automationIntro": "Ayudo a empresas a automatizar pedidos y atención al cliente con IA.",
+      "intro": "También desarrollo sitios web, apps, recorridos 3D y anuncios con IA.",
       "quote": "Cuéntame tu proyecto",
       "seeWork": "Ver proyectos",
       "networks": "Redes sociales",
@@ -97,8 +99,8 @@
           "Ej. Cada día paso pedidos de correos a una hoja de cálculo. Quiero reducir el trabajo manual.",
           "Ej. Quiero presentar mi nueva colección con tres videos verticales para Instagram."
         ],
-        "goalHint": "Mínimo 40 caracteres y 4 palabras distintas",
-        "goalShort": "{count} de 40 caracteres sin espacios extra",
+        "goalHint": "Mínimo 15 caracteres y 3 palabras distintas",
+        "goalShort": "{count} de 15 caracteres sin espacios extra",
         "next": "Continuar",
         "details": "Define los detalles",
         "questions": [
@@ -165,7 +167,7 @@
         "fromCompany": "de",
         "errors": {
           "service": "Elige un servicio",
-          "goal": "Usa al menos 4 palabras distintas",
+          "goal": "Usa al menos 3 palabras distintas",
           "scope": "Otro detalle, mín. 12 caracteres",
           "when": "Elige un plazo",
           "budget": "Usa pesos enteros, ej. 10000",
@@ -310,6 +312,7 @@
   },
   "en": {
     "studio": {
+      "blog": "Blog",
       "services": "Services",
       "experiments": "Experiments",
       "about": "About me",
@@ -318,7 +321,8 @@
       "hello": "Hi, I’m Daniel!",
       "headline": "Your business,",
       "accent": "in a new dimension.",
-      "intro": "I build websites, apps, 3D tours and AI videos so customers can discover your business and shop from their phones.",
+      "automationIntro": "I help businesses automate order processing and customer support with AI.",
+      "intro": "I also build websites, apps and 3D tours, and produce AI video ads.",
       "quote": "Tell me about your project",
       "seeWork": "See my work",
       "networks": "Social media",
@@ -406,8 +410,8 @@
           "I copy orders from emails to a spreadsheet daily. I want to reduce manual work.",
           "I want to showcase a new collection with three vertical videos for Instagram."
         ],
-        "goalHint": "At least 40 characters and 4 different words",
-        "goalShort": "{count} of 40 characters, excluding extra spaces",
+        "goalHint": "At least 15 characters and 3 different words",
+        "goalShort": "{count} of 15 characters, excluding extra spaces",
         "next": "Continue",
         "details": "Project details",
         "questions": [
@@ -474,7 +478,7 @@
         "fromCompany": "from",
         "errors": {
           "service": "Choose a service",
-          "goal": "Use at least 4 different words",
+          "goal": "Use at least 3 different words",
           "scope": "Give a detail in 12+ characters",
           "when": "Choose a timeframe",
           "budget": "Use whole pesos, e.g. 10000",

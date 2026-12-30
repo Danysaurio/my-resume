@@ -1,0 +1,128 @@
+{
+  "costos": {
+    "slug": {
+      "es": "cuanto-cuesta-implementar-ia-mexico",
+      "en": "ai-implementation-cost-mexico"
+    },
+    "service": "ia",
+    "topic": 2,
+    "related": [
+      "contratar",
+      "procesos"
+    ],
+    "publishedOn": "2026-12-30",
+    "reviewedOn": "2026-12-30"
+  },
+  "procesos": {
+    "slug": {
+      "es": "procesos-automatizar-con-ia",
+      "en": "what-to-automate-with-ai"
+    },
+    "service": "ia",
+    "topic": 1,
+    "related": [
+      "pedidos-con-ia",
+      "642-pedidos"
+    ],
+    "publishedOn": "2026-12-30",
+    "reviewedOn": "2026-12-30"
+  },
+  "precio-video": {
+    "slug": {
+      "es": "cuanto-cuesta-video-publicitario-ia",
+      "en": "ai-video-ad-cost"
+    },
+    "service": "videos",
+    "topic": 2,
+    "related": [
+      "video-con-ia",
+      "contratar"
+    ],
+    "publishedOn": "2026-12-30",
+    "reviewedOn": "2026-12-30"
+  },
+  "contratar": {
+    "slug": {
+      "es": "cuando-contratar-experto-ia",
+      "en": "when-to-hire-an-ai-expert"
+    },
+    "service": "ia",
+    "topic": 2,
+    "related": [
+      "costos",
+      "elegir"
+    ],
+    "publishedOn": "2026-12-30",
+    "reviewedOn": "2026-12-30"
+  },
+  "elegir": {
+    "slug": {
+      "es": "chatbot-agente-ia-o-app",
+      "en": "chatbot-ai-agent-or-app"
+    },
+    "service": "ia",
+    "topic": 1,
+    "related": [
+      "procesos",
+      "costos"
+    ],
+    "publishedOn": "2026-12-30",
+    "reviewedOn": "2026-12-30"
+  },
+  "pedidos-con-ia": {
+    "slug": {
+      "es": "pedidos-whatsapp-excel-ia",
+      "en": "whatsapp-orders-excel-ai"
+    },
+    "service": "ia",
+    "topic": 1,
+    "related": [
+      "642-pedidos",
+      "costos"
+    ],
+    "publishedOn": "2026-12-30",
+    "reviewedOn": "2026-12-30"
+  },
+  "video-con-ia": {
+    "slug": {
+      "es": "como-hacer-anuncio-video-ia",
+      "en": "make-an-ai-video-ad"
+    },
+    "service": "videos",
+    "topic": 1,
+    "related": [
+      "precio-video",
+      "contratar"
+    ],
+    "publishedOn": "2026-12-30",
+    "reviewedOn": "2026-12-30"
+  },
+  "642-pedidos": {
+    "slug": {
+      "es": "calculadora-ahorro-tiempo-pedidos",
+      "en": "order-automation-time-calculator"
+    },
+    "service": "apps",
+    "topic": 2,
+    "related": [
+      "pedidos-con-ia",
+      "procesos"
+    ],
+    "publishedOn": "2026-12-30",
+    "reviewedOn": "2026-12-30"
+  },
+  "guadalajara-en-3d": {
+    "slug": {
+      "es": "recorrido-virtual-3d-fotos-medidas",
+      "en": "3d-virtual-tour-photos-measurements"
+    },
+    "service": "3d",
+    "topic": 3,
+    "related": [
+      "contratar",
+      "video-con-ia"
+    ],
+    "publishedOn": "2026-12-30",
+    "reviewedOn": "2026-12-30"
+  }
+}

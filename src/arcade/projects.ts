@@ -13,7 +13,7 @@ export type Language = "es" | "en";
 
 // Editorial review dates, independent of builds and customer reporting periods.
 export const reviewed = {
-  home: "2026-12-24",
+  home: "2026-12-30",
   cv: "2026-12-21",
   experiments: "2026-12-22",
   victoria: "2026-12-21",
@@ -27,7 +27,8 @@ export const reviewed = {
 export const ingenArticle =
   "https://www.ingen.mx/blog/sitio-web-exportador-idioma-cliente";
 
-export function pagePath(lang: Language, slug?: PortfolioPage) {
+export function pagePath(lang: Language, slug?: PortfolioPage | "blog") {
+  if (slug === "blog") return lang === "en" ? "/en/blog" : "/blog";
   if (!slug) return lang === "en" ? "/en" : "/";
   if (slug === "cv") return lang === "en" ? "/en/cv" : "/cv";
   if (slug === "experiments" || slug === "victoria") {
