@@ -1,0 +1,42 @@
+*{box-sizing:border-box}body{margin:0;background:#292b21;color:#fffdf8;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+:root{--gap:clamp(20px,3.5vw,56px);--low:calc(max(22px,4.6vh) + env(safe-area-inset-bottom))}
+main,#view,.shade,#loader{position:absolute;inset:0;width:100%;height:100%}
+main{isolation:isolate}#view{cursor:grab;touch-action:none;outline:0;display:block}#view:active{cursor:grabbing}
+.shade,header,footer{pointer-events:none}.shade{background:linear-gradient(#16170f87,transparent 21%,transparent 74%,#1010077d)}
+header,footer{position:absolute;display:flex;align-items:center;justify-content:space-between;left:max(var(--gap),env(safe-area-inset-left));right:max(var(--gap),env(safe-area-inset-right))}
+header{top:calc(max(19px,4vh) + env(safe-area-inset-top))}footer{bottom:var(--low)}
+.brand,.actions,#help,button{display:flex;align-items:center;gap:10px}
+.brand,h1,h2,#loader div{font:400 clamp(28px,2.65vw,40px)/1 Georgia,serif;letter-spacing:-.04em;margin:0;text-shadow:0 2px 15px #17180b55}
+svg:not(#layout){width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.brand svg:not(#layout){width:36px;height:51px;stroke-width:1.2}
+small{font:500 12px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;display:block;letter-spacing:.055em}.brand small{margin-top:5px}
+h1{margin-top:4px;font-size:clamp(35px,3.6vw,57px)}.room small{text-shadow:0 1px 8px #0009}
+button,#help,#message{border-radius:42px;background:#21251977;color:inherit;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);border:1px solid #fff5;pointer-events:auto}
+button{cursor:pointer;justify-content:center;font:500 14px inherit;font-family:inherit;padding:0;width:46px;height:46px;touch-action:manipulation}
+button:hover{background:#212519bd}button:focus-visible{outline:3px solid #eeb56e;outline-offset:4px}
+#info{font-size:21px}#mapBtn{width:auto;padding:0 20px;font-size:14px}
+#help,#message{position:absolute;left:50%;transform:translateX(-50%);font-size:13px;white-space:nowrap;padding:12px 20px;pointer-events:none;transition:opacity .6s}
+#help i{height:15px;border-left:1px solid #fff6;margin:0 6px}#help strong{font-size:12px;letter-spacing:.04em;margin-right:3px}
+#message{bottom:26%;opacity:0}.phone,#pad,[hidden]{display:none!important}
+#loader{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px;background:#292d21}
+progress{accent-color:#f4f3da;height:4px;width:145px}
+dialog{border:0;background:#faf8f1;color:#333629;border-radius:22px;padding:28px;width:min(425px,92vw);max-height:92dvh}
+dialog::backdrop{background:#11170970;backdrop-filter:blur(6px)}
+dialog .close{float:right;width:36px;height:36px;background:#e6e6dc;font-size:26px}
+h2{font-size:30px;text-shadow:none;padding-right:38px}dialog p{line-height:1.5}dialog small{letter-spacing:0;color:#636559;font-size:13px}
+#drawing{position:relative;width:min(100%,45vh);margin:15px auto}
+#layout{width:100%;display:block}
+#drawing button{position:absolute;transform:translate(-50%,-50%);background:#fffc;color:#292d21;width:auto;padding:0 10px;font-size:13px;height:32px;border:1px solid #211f0e30}
+#drawing button[aria-current=true],#drawing button:hover{background:#414e35;color:white}
+@media(pointer:coarse),(max-width:680px){
+ #pad{position:absolute;bottom:var(--low);left:max(var(--gap),env(safe-area-inset-left));width:116px;height:116px;display:grid!important;place-items:center;background:#181b1542;border:1px solid #fffa;border-radius:100%;touch-action:none;backdrop-filter:blur(4px)}
+ #knob{background:#fffdf5dd;box-shadow:0 1px 7px #0003;width:46px;height:46px;border-radius:50%;pointer-events:none}
+ .desktop{display:none}.phone{display:block!important}
+ footer{justify-content:end}.room{position:absolute;right:0;bottom:65px;text-align:right}
+ #help{bottom:154px;width:max-content;display:block;font-size:12px;text-align:center;line-height:1.5;padding:8px 16px}#help i{display:none}
+ .brand{font-size:26px;gap:6px}.brand svg:not(#layout){width:25px;height:39px}.brand small{font-size:10px}
+ .actions{gap:6px}#mapBtn{padding:0 12px;gap:6px}
+ h1{font-size:32px}button{width:42px;height:42px}
+}
+@media(max-height:530px){#help,.room small,.brand small{display:none}.room{bottom:53px}h1{font-size:26px}#pad{width:96px;height:96px}#drawing{width:min(280px,71vw)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

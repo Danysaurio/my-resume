@@ -305,6 +305,14 @@ function Experiments({ lang }: { lang: Language }) {
   const experiments = pagePath(lang, "experiments");
   const games = [
     {
+      src: "/experiments/casa-olivo/cover.webp",
+      name: "Casa Olivo",
+      badge: lang === "en" ? "3D tour" : "Recorrido 3D",
+      url: lang === "en" ? "/en/casa-olivo" : "/casa-olivo",
+      width: 1400,
+      height: 975,
+    },
+    {
       src: cathedral,
       name: t.cathedral,
       url: lang === "en" ? "/en/catedral" : "/catedral",
@@ -343,7 +351,7 @@ function Experiments({ lang }: { lang: Language }) {
           </a>
         </div>
         <div className="games">
-          {games.map(({ src, name, url, width, height }) => (
+          {games.map(({ src, name, url, width, height, badge }) => (
             <a
               className="game"
               key={name}
@@ -357,12 +365,9 @@ function Experiments({ lang }: { lang: Language }) {
                   alt=""
                   width={width}
                   height={height}
-                  sizes={
-                    src === cathedral
-                      ? heroSizes
-                      : "(max-width: 780px) 90vw, min(29vw, 400px)"
-                  }
+                  sizes="(max-width: 780px) 90vw, min(43vw, 613px)"
                 />
+                {badge && <span className="tour-badge">{badge}</span>}
               </figure>
               <h3>
                 {name}

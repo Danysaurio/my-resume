@@ -663,8 +663,8 @@ h3 {
 }
 .games {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px 25px;
   margin-top: 40px;
 }
 .game figure {
@@ -677,7 +677,23 @@ h3 {
 .game:hover img {
   transform: scale(1.04);
 }
-.game:first-child img {
+.game:nth-child(n + 3) figure {
+  aspect-ratio: 16 / 9;
+}
+.game figure {
+  position: relative;
+}
+.tour-badge {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  background: #021e3aeb;
+  color: var(--cyan);
+  border-radius: 24px;
+  padding: 7px 14px;
+  font: 600 14px Inter, sans-serif;
+}
+.game:nth-child(2) img {
   object-fit: contain;
   padding: 5%;
 }

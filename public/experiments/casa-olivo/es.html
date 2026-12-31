@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Casa Olivo · Visita en 3D</title>
+<meta property="og:title" content="Casa Olivo · Visita en 3D">
+<meta property="og:image" content="https://www.danizavala.com/experiments/casa-olivo/cover.webp">
+<meta name="description" content="Camina por Casa Olivo y descubre la sala, la terraza y la alberca desde tu celular.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#272a20">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/experiments/casa-olivo/style.css">
+</head>
+<body>
+<main id="tour">
+<canvas id="view" tabindex="0" aria-label="Recorrido libre. Usa WASD o las flechas para caminar. Arrastra para mirar."></canvas>
+<div class="shade"></div>
+<header>
+ <div class="brand"><svg viewBox="0 0 40 54" aria-hidden="true"><path d="M4 52Q16 34 21 22L28 11M10 42 9 28m8 2 14-9M12 40l13-6"/><g fill="currentColor" stroke="none"><path d="M10 35Q0 28 6 13Q14 21 10 35M18 28Q10 18 18 5Q24 16 18 28M24 18Q24 5 37 1Q33 13 24 18M19 29Q28 16 40 17Q33 28 19 29M12 40Q24 29 37 33Q27 42 12 40"/><ellipse cx="24" cy="44" rx="4" ry="3" transform="rotate(-35 24 44)"/></g></svg>
+ <div>Casa Olivo<small>Zapopan, Jalisco</small></div></div>
+ <div class="actions"><button id="mapBtn" aria-label="Abrir plano" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 20V4h18v16H3ZM3 13h6m4 0h8M15 4v5m0 4v3m-6 0v4"/></svg>Plano</button>
+ <button id="full" aria-label="Pantalla completa" title="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div>
+</header>
+<div id="message" role="status"></div>
+<footer>
+ <div class="room"><small>Recorrido 3D</small><h1>Sala</h1></div>
+ <div id="help"><span class="desktop"><strong>W A S D</strong> para caminar</span><span class="phone">Usa el control para caminar</span><i></i>Arrastra para mirar</div>
+ <div class="actions"><button id="start" aria-label="Volver a la entrada" title="Volver a la entrada"><svg viewBox="0 0 24 24"><path d="M4 10 12 3l8 7v10H4ZM10 20v-7h4v7"/></svg></button>
+ <button id="info" aria-label="Ayuda" title="Ayuda">?</button></div>
+</footer>
+<div id="pad" aria-label="Control de movimiento"><div id="knob"></div></div>
+</main>
+<div id="loader"><div>Casa Olivo</div><small>Preparando recorrido 3D…</small><progress></progress></div>
+<dialog id="plan">
+ <button class="close" aria-label="Cerrar plano">×</button>
+ <h2>Plano de la casa</h2><p>Elige un espacio para ir directamente.</p>
+ <div id="drawing">
+ <svg viewBox="-6.4 -11.5 18.6 19.9" id="layout">
+ <path d="M-6-11.1H11.8V0H8V8H-6Z" fill="#eee9dd" stroke="#504f41" stroke-width=".16"/>
+ <path d="M-6-11.1H5.2V0H-6Z" fill="#dfe4d1"/>
+ <rect x="-4.4" y="-7.9" width="7.6" height="6" fill="#9ec8c4"/>
+ <circle cx="-.41" cy="-4.97" r="1.24" fill="#73825c"/>
+ <path d="M5.2-5.32V-11.1M5.2-1.2V0H6.32M7.1 0H8M5.2-6.5H6M7.3-6.5H11.8M-6 0h1.8M1 0h1.6" fill="none" stroke="#575747" stroke-width=".16"/>
+ <g id="blocks" fill="#cfc5b2"></g>
+ <g id="you"><path d="M0 0 -1.02-1.64Q0-2.19 1.02-1.64Z" fill="#345832" opacity=".42"/><circle r=".307" fill="#345832" stroke="white" stroke-width=".08"/></g>
+ </svg>
+ </div>
+ <small>La marca verde indica tu posición y hacia dónde miras.</small>
+</dialog>
+<dialog id="instructions">
+ <button class="close" aria-label="Cerrar ayuda">×</button><h2>Cómo recorrer la casa</h2>
+ <p><b>Camina</b> con WASD, las flechas o el control circular en tu celular. Toca el piso para caminar hasta ahí.</p>
+ <p><b>Mira alrededor</b> arrastrando con el ratón o con el dedo. Con Q y E puedes girar.</p>
+ <p>Abre el <b>plano</b> para saltar a otra habitación o usa el botón de casa para regresar al inicio.</p>
+ <small>Casa Olivo es una vivienda ficticia. La distribución y las dimensiones son ilustrativas.</small>
+</dialog>
+<script src="/experiments/casa-olivo/app.js"></script>
+</body></html>
